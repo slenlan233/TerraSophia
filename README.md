@@ -6,7 +6,7 @@ Grid Scientist is an offline browser lab for studying how an autonomous agent di
 
 ## 开始实验
 
-下载并解压仓库，双击 [index.html](index.html) 选择一代，或直接打开 [grid_scientist_v5.html](grid_scientist_v5.html) 运行 V5。GitHub 文件页展示源码，请在本地浏览器打开下载的文件。
+下载并解压仓库，双击 [index.html](index.html) 选择一代，或直接打开 [grid_scientist_v6.html](grid_scientist_v6.html) 运行 V6。GitHub 文件页展示源码，请在本地浏览器打开下载的文件。
 
 ## 演化史
 
@@ -17,9 +17,10 @@ Grid Scientist is an offline browser lab for studying how an autonomous agent di
 | `v3` | [潮汐原野](grid_scientist_v3.html) | 风、雨季和过去的状态怎样影响原野生长？ |
 | `v4` | [河海之间](grid_scientist_v4.html) | 沿河走向海口，地势、水分和盐分如何变化？ |
 | `v5` | [未知之海](grid_scientist_v5.html) | 让世界自行演化，观测站会主动研究什么？ |
+| `v6` | [隐流图谱](grid_scientist_v6.html) | 从有限的观测中，能否推断看不见的流动？ |
 
 本仓库按留存的版本快照逐代重建。每个标签包含当代和此前的网页，提交日期是整理日期。大型实验存档、运行数据库与缓存另存。
 
 ## 从源码构建
 
-V1 至 V4 的源码就在 HTML 内。V5 起，每代的模块位于对应的版本目录。在仓库根目录运行 `node build_v5.js` 可重新生成 V5 的独立网页。
+V1 至 V4 的源码就在 HTML 内。V5 起，每代的模块位于对应的版本目录。在仓库根目录运行 `node build_v6.js` 可重新生成 V6 的独立网页。
