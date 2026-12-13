@@ -1,0 +1,66 @@
+'use strict'
+// Policy statistics use independent, randomly stratified one-hour re-measurements.
+// Neither the strategy nor the compiler receives the scoring fixture.
+const arms=['cheap','horizon','plan','high','operator']
+function choosePlan(stats,context,prior=[]){
+ const table=stats[context]||{},total=sum(Object.values(table).map(v=>v.n))
+ const options=arms.filter(k=>k!=='operator'||prior.some(p=>p.operator)).map(policy=>{
+  const v=table[policy],bonus=.12*Math.sqrt(Math.log(total+2)/(v?.n||1))
+  return {policy,n:v?.n||0,score:v?v.reward/v.n+bonus:2+bonus}
+ }).sort((a,b)=>b.score-a.score)
+ const previous=prior.filter(v=>v.context===context&&v.utility>0).sort((a,b)=>b.utility-a.utility)[0]
+ return {options,policy:options[0].policy,parent:previous?.id||null}
+}
+// Bounded experiment language. No access to names, callbacks or loops supplied by the caller.
+function validatePlan(t,depth=0){
+ check(depth<=3&&Array.isArray(t),'决策深度超限')
+ if(t[0]==='partition'){check(t.length===2&&arms.includes(t[1]));return 40}
+ check(t.length===4&&t[0]==='ifGap'&&Number.isFinite(t[1])&&t[1]>=0)
+ return 4+Math.max(validatePlan(t[2],depth+1),validatePlan(t[3],depth+1))
+}
+function runAdaptive(i,read,stats,prior,noise,seed,t=null){
+ const context=noise<1.5?'low':noise<4?'medium':'high'
+ const pick=choosePlan(stats,context,prior),trace=[]
+ // A disagreement branch can change both the search algorithm and the precision.
+ const leaf=p=>['partition',p]
+ t=t||((pick.policy==='plan'||pick.policy==='horizon')?
+  ['ifGap',.5*noise,leaf(pick.policy),leaf(pick.options[1].policy)]:leaf(pick.policy))
+ check(validatePlan(t)<=44,'工作流成本超限')
+ let node=t,fee=0
+ while(node[0]==='ifGap'){
+  const observed=read(operationsFor(i,0,24,1,.0001),61),gap=ambiguity(observed).gap
+  fee+=observed.cost;trace.push({gap,threshold:node[1],observed})
+  node=node[gap>node[1]?2:3]
+ }
+ const candidates=node[1]==='operator'?prior.filter(p=>p.context===context&&p.operator):[]
+ const packet=synthesize(i,read,{policy:node[1],prior:candidates.length?candidates:prior,budget:40,seed})
+ const r=rng(seed),hold=[],err=[],base=[]
+ const parts=packet.records.filter(q=>packet.windows.some(([l,h])=>q.start===l&&q.end===h)).slice(-packet.windows.length)
+ // Predict one-hour label fluxes from the frozen interval-average reconstruction.
+ for(let j=0;j<8;j++){
+  const h=j*3+Math.floor(3*r()),p=parts.find(v=>v.start<=h&&v.end>h)
+  const v=read(operationsFor(i,h,h+1,1,.0001),701+j)
+  fee+=v.cost;hold.push(v)
+  v.dye.forEach((row,l)=>row.forEach((a,k)=>{
+   if(l!==k){err.push(a-p.dye[l][k]/(p.end-p.start));base.push(a)}
+  }))
+ }
+ const repeatError=rms8(err),loss=sum(err.map(Math.abs))/(sum(base)+.00001)
+ const total=packet.cost+fee,utility=1-Math.min(2,loss)-.04*total/76
+ const bucket=stats[context]??={},v=bucket[pick.policy]??={n:0,reward:0}
+ v.n++;v.reward+=utility
+ return {...packet,total,repeatError,utility,context,pick,tree:t,trace,hold,loss}
+}
+function pathStudy(lab,w,i){
+ const b=lab.book,prior=b.procedures
+ const id=Math.max(b.paths.at(-1)?.id||0,...prior.map(p=>p.id))+1
+ const packet=runAdaptive(i,(ops,n)=>assayProgram(w,ops,n),b.strategy,prior,w.instrument+1,hash(w.day^i^id))
+ const {utility,tree,repeatError,windows,policy,context,pick}=packet
+ const method={id,operator:learnOperator(packet.hold),design:packet.design?.windows,parent:packet.inherited||null,windows,tree,context,policy,programs:packet.records.map(v=>v.ops),utility,repeatError,day:w.day}
+ prior.push(method)
+ lab.charge(packet.total,'methods')
+ const result={...packet,id,day:w.day,i,parent:b.processes.at(-1)?.version}
+ b.paths.push(result)
+ b.notes.push({day:w.day,i,text:'示踪 #'+id+' · '+pick.policy+' → '+policy+' · '+windows.length+' 段，逐时留测相对差 '+pct(packet.loss)})
+ return result
+}

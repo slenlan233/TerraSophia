@@ -5,3 +5,16 @@
 .env*
 node_modules/
 __pycache__/
+_site/
+.venv/
+*.log
+*.tmp
+*.pem
+*.key
+*.db
+*.db-*
+*.gs*
+.cache/
+.DS_Store
+Thumbs.db
+playwright-report/
