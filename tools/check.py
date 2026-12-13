@@ -35,6 +35,15 @@ with sync_playwright() as pw:
   for route,selector in [('about','article h2'),('records','.shelf a')]:
    visit(p,base+'?'+route)
    p.wait_for_selector(selector)
+   if route=='about':
+    for width in (1440,390):
+     p.set_viewport_size(dict(width=width,height=900))
+     for word in ['天文学','Astronomy']:
+      assert word in p.locator('article').inner_text()
+      assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+      assert p.locator('article img').evaluate_all('async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.length===2}')
+      p.locator('#lang').click()
+    p.set_viewport_size(dict(width=1440,height=900))
   visit(p,base)
   for item in p.evaluate('Object.keys(library)'):
    visit(p,base+'?read='+item)

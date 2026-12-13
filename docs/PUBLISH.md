@@ -17,7 +17,7 @@ python -m http.server 8080 --directory _site --bind 127.0.0.1
 
 ## 添加下一代
 
-1. 从 main 创建干净的独立工作分支 release/v11。把经审阅的发行文件放在仓库外的新目录，例如 ../V11。按已有约定提供 grid_scientist_v11.html、build_v11.js、v11/ 源模块和 research/V11_REPORT.md。导入器只取 js、mjs、html、css 模块。其他资源、测试或运行站须逐项检查后单独纳入。确认构建脚本可在仅有模块和构建器的临时目录运行。
+1. 从 main 创建干净的独立工作分支 release/v11。把经审阅的发行文件放在仓库外的新目录，例如 ../V11。按已有约定提供 grid_scientist_v11.html、build_v11.js、v11/ 源模块和 research/V11_REPORT.md。导入后，网页、模块、构建器放入 lab/，报告放入 research/。导入器只取 js、mjs、html、css 模块。其他资源、测试或运行站须逐项检查后单独纳入。确认构建脚本可在仅有模块和构建器的临时目录运行。
 2. 在输入目录写 edition.tsv，和 museum/versions.tsv 一样为 UTF-8 单行、竖线分隔。依次写版本号 v11、中文名、英文名、中文方法、英文方法、中文结果及限制、英文结果及限制、报告文件名去掉 .md、性能及单位。每个结论提供协议与证据，未测填 —。手工审查个人信息、外部代码授权、下载和网络请求。旧版存档只保留在独立归档。
 3. 执行以下命令，每步成功再继续。检查 git diff --cached，阅读新源码后再运行任何新脚本。检查 tools/site.py 的存储命名和默认地图是否仍适用。若新版本用不同存储 API，新增适配和测试，避免影响旧版。请用全新浏览器配置检查保存与恢复。
 
@@ -35,7 +35,7 @@ python tools/check.py --site
 5. 合并经审阅的改动到 main 后，再打标签并上传。GitHub CLI 仅在创建 Release 时需要，使用 gh auth login 通过浏览器授权。若推送冲突先核查远端，禁止强制更新。
 
 ```sh
-git add museum/guide.tsv README.md README.en.md CHANGELOG.md releases/v11.md museum/shots/v11.png
+git add museum/guide.tsv README.md README.en.md CHANGELOG.md docs/releases/v11.md museum/shots/v11.png
 python tools/audit.py
 git diff --cached --stat
 git commit -m "Archive V11 and update the museum"
@@ -44,7 +44,7 @@ git merge --ff-only release/v11
 git fetch origin --tags
 git tag -a v11 -m "TerraSophia V11"
 git push --atomic origin main refs/tags/v11
-gh release create v11 --verify-tag --title "TerraSophia V11" --notes-file releases/v11.md
+gh release create v11 --verify-tag --title "TerraSophia V11" --notes-file docs/releases/v11.md
 ```
 
 GitHub Actions 的 Museum 工作流在 main 更新后构建。检查部署日志，再用线上目录测试新页面、截图、报告和存档。若发布大附件，先在独立目录核实来源、授权、隐私及 SHA-256。禁止直接发布运行数据库和自动档。

@@ -1,30 +1,21 @@
-Could a researcher infer seasons from rain, temperature and soil moisture without a calendar? [Grid Scientist](research/ORIGIN.md) began with a small experimental world. As the environment changes, failed forecasts can change what the researcher measures next. The current scientist runs on algorithms alone, with no LLM or API key. Future architectures could compete under the same observation constraints.
+Could a scientist discover seasons from temperature, soil and leaves without ever seeing a calendar?
 
-![Mountains and seas](museum/shots/v10.png)
+TerraSophia began as Grid Scientist, a world of just 81 cells. Light up a few neighbours and the scientist has to predict whether the centre will light up next. With only a few experiments to spend, it also has to decide which cells to change.
 
-## The observation boundary
+![Rivers, woodland and the research panel](museum/shots/v10.png)
 
-```mermaid
-flowchart LR
- A[Sun and atmosphere] --> B[Water and soil heat]
- B <--> C[Habitats and communities]
- B --> D[Limited stations]
- C --> D
- D --> E[Hypotheses and design]
- E --> F[Register forecast]
- F --> G[Score on arrival]
- G --> E
- E --> H[Budgeted probes and branches]
- H --> D
-```
+## One rainstorm, two perspectives
 
-The [engine](v10/) owns hidden state. The observatory exposes limited calls and the evaluator can consult truth separately. This is a software convention. A local user can inspect source and memory. Regional aggregates may mix in held-out cells. Weather can resemble a short seasonal cycle. Results concern these simulators only.
+Follow rain down a hillside. Some soaks into soil, some reaches a stream, and some evaporates in the sun. Whether a meadow stays damp today depends on yesterday’s weather, the soil underfoot and water arriving from nearby ground.
 
-In the [64-column holdout](research/holdout_v9.json), simple sampling beat the default planner in both noise groups. [Decadal runs](research/V10_SHANHAI.md) document recovery across segments. The V9 R66 incident remains unresolved. Large maps can exhaust memory. Next tests should vary climate, ablate mechanisms at equal cost and evaluate long-run recovery under resource limits.
+The scientist sees less than you do. It relies on station readings and has to choose where to spend a limited budget. If the river is at the same level at dawn and dusk, could it have risen at noon? One more reading might change the answer.
 
-## Run and reproduce
+As the world grows richer, can the scientist ask better questions, notice its mistakes and carry what it learns to unfamiliar landscapes?
 
-1. Visit the museum or extract the source and open index.html. V1–V4 embed their source. Later editions pair a version directory with a Node.js 24 builder. Run `node build_v10.js` in a copy because it replaces the built page.
-2. In V10 start evolution (演化), pause time and start research (自主科研). Record a pending forecast, resume time and inspect the scientific history (科学史). Export a complete save before switching browsers. Closing the tab stops the simulation.
-3. With Python 3.11+ and Node 24, run `python tools/verify.py --science` for selected checks in temporary directories. Run `node holdout_v9.js` in a copy to compare with research/holdout_v9.json. For guarded Windows runs install psutil and pywin32 and use the [station commands](README_V10.md) with a fresh label.
-4. The inherited ten commits and tags reconstruct snapshots using archival dates. Two V10 packages were catalogued later. Early entries describe implemented capabilities. Original reports and laboratory interfaces are in Chinese.
+## Follow a forecast
+
+[Open the latest world](https://slenlan233.github.io/TerraSophia/v10.html). Start evolution (演化) to gather readings. Pause time, enable research (自主科研) and pick a pending forecast. Resume evolution and check the result in the research history (科学史).
+
+[About the project](https://slenlan233.github.io/TerraSophia/?about) · [Start with 81 cells](https://slenlan233.github.io/TerraSophia/v1.html) · [Development notes](https://slenlan233.github.io/TerraSophia/?records)
+
+For offline use, extract the repository and open [lab/index.html](lab/index.html). The current scientist runs without a language model or API key. See the [local station guide](lab/README_V10.md) for longer studies.

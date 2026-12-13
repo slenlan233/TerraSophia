@@ -21,3 +21,15 @@ A 向 B 运出 3 单位，当天 B 又返还 3 单位。两个库存的日变化
 In V1 compare interventions with the centre held fixed, then flip only the centre. Two centre states and nine neighbour counts give 18 possible designs. Expected information gain subtracts expected posterior entropy from current entropy. A concentrated posterior can still miss an out-of-family rule.
 
 In later worlds track storage changes across a specified boundary. Equal daily endpoints can hide opposing transfers. V9 scores absolute edge errors summed over directed edges, divided by total true transported mass. Reserve truth for scoring. Split fitting, selection and prospective testing in time, compare equal budgets, and report dependent samples as such. The software interface separates observations from state by convention. Running arbitrary code in the same browser offers no security boundary.
+
+## 运行架构
+
+```text
+  日照、风雨 → 水和热的流动 ↔ 土壤、植物与动物
+                       ↓
+                    测站读数 ←── 选择补测地点
+                       ↓             ↑
+                   比较不同解释 ──────┘
+                       ↓
+              写下预测 → 等待新读数 → 修正解释
+```

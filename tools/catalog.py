@@ -24,7 +24,7 @@ for v in data:
 """
  if k.startswith('v10-stage'):note+='补录版本，请使用标签内 '+v['src']+'。Use this path inside the supplemental tag.\n\n'
  if k in ['v1','v2','v3','v4']:note+='早期条目以源码和浏览器启动检查为据，构想文件提供历史背景。Early entries describe implementation and launch checks only.\n\n'
- save('releases/'+k+'.md',note)
+ save('docs/releases/'+k+'.md',note)
  log+='\n'+note
 save('CHANGELOG.md',log)
 for i,name in enumerate(['README.md','README.en.md']):
@@ -33,11 +33,7 @@ for i,name in enumerate(['README.md','README.en.md']):
  table=t('|版本|世界与研究方法|','|Edition|World and method|')+'\n|---|---|\n'
  for v in data:
   table+=f"|[{v['label']} · {v['display'][i]}]({url}{v['id']}.html)|{v['method'][i]}|\n"
- graph=' → '.join(v['title'][i] for v in data)
- flow='\n'.join('  E'+str(j)+'["'+v['label']+' · '+v['display'][i]+'"]'+(' --> E'+str(j+1) if j+1<len(data) else '') for j,v in enumerate(data))
- save(name,f"""<img src="museum/mark.svg" width="60" alt="TerraSophia">
-
-# TerraSophia · 山海求知
+ save(name,f"""# TerraSophia · 山海求知
 
 [演化博物馆 / Museum]({url})　·　[启动 / Launch {latest.upper()}]({url}{latest}.html)　·　[中文](README.md) / [English](README.en.md)
 
@@ -46,14 +42,11 @@ for i,name in enumerate(['README.md','README.en.md']):
 
 {intro}
 
-## {t('版本演化','Version history')}
-
-```mermaid
-flowchart TD
-{flow}
-```
+<details>
+<summary>{t('查看历代版本与研究方法','Browse editions and research methods')}</summary>
 
 {table}
+</details>
 
-[CHANGELOG](CHANGELOG.md) · [History](docs/History.md) · [Methods](docs/Methods.md) · [SHA-256](history/SHA256SUMS) · [Release guide](PUBLISH.md)
+[CHANGELOG](CHANGELOG.md) · [History](docs/History.md) · [Methods](docs/Methods.md) · [SHA-256](history/SHA256SUMS) · [Release guide](docs/PUBLISH.md)
 """)

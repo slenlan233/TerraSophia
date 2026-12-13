@@ -14,7 +14,7 @@ Inspect build and ig to compare neighbourhoods. Inference is bounded by the rule
 
 **历史计时 / Historical timing**　未见统一性能基准 / No comparable benchmark archived.
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v1.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v1.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/ORIGIN.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v1.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v1.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/ORIGIN.md)
 
 早期条目以源码和浏览器启动检查为据，构想文件提供历史背景。Early entries describe implementation and launch checks only.
 
@@ -31,7 +31,7 @@ Expansion revises weights within a programmed family.
 
 **历史计时 / Historical timing**　未见统一性能基准 / No comparable benchmark archived.
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v2.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v2.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/ORIGIN.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v2.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v2.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/ORIGIN.md)
 
 早期条目以源码和浏览器启动检查为据，构想文件提供历史背景。Early entries describe implementation and launch checks only.
 
@@ -48,7 +48,7 @@ Separate scoring in grade cannot establish the cause of hidden forcing.
 
 **历史计时 / Historical timing**　未见统一性能基准 / No comparable benchmark archived.
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v3.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v3.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/ORIGIN.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v3.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v3.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/ORIGIN.md)
 
 早期条目以源码和浏览器启动检查为据，构想文件提供历史背景。Early entries describe implementation and launch checks only.
 
@@ -65,7 +65,7 @@ study tracks rule losses. Spatially linked cells are dependent.
 
 **历史计时 / Historical timing**　未见统一性能基准 / No comparable benchmark archived.
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v4.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v4.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/ORIGIN.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v4.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v4.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/ORIGIN.md)
 
 早期条目以源码和浏览器启动检查为据，构想文件提供历史背景。Early entries describe implementation and launch checks only.
 
@@ -82,7 +82,7 @@ Across 12 response-bench seeds, active sampling showed little advantage under hi
 
 **历史计时 / Historical timing**　2.46–16.24 ms/step · simulation only
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v5.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v5.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V5说明与实验记录.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v5.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v5.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V5说明与实验记录.md)
 
 
 ## v6 · 隐流图谱 / Hidden currents
@@ -97,7 +97,7 @@ Five of six sources fell within one cell on four added hard seeds. Kernel and sa
 
 **历史计时 / Historical timing**　2.53 ms/day · 64×48
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v6.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v6.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V6说明与实验记录.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v6.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v6.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V6说明与实验记录.md)
 
 
 ## v7 · 四时无历 / Seasons without calendars
@@ -112,7 +112,7 @@ Seed 9, round 8 temperature skill fell from 0.143 to −0.511 with prior knowled
 
 **历史计时 / Historical timing**　11.67 ms/day · 64×48
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v7.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v7.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V7科学方法与实测记录.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v7.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v7.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V7科学方法与实测记录.md)
 
 
 ## v8 · 循流寻律 / Following fluxes
@@ -127,7 +127,7 @@ Across six paired tests the same four worlds showed residuals with heat on and o
 
 **历史计时 / Historical timing**　48.75 ms/day · 64×48
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v8.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v8.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V8科学方法与实测记录.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v8.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v8.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V8科学方法与实测记录.md)
 
 
 ## v9 · 溯源之径 / Tracing paths
@@ -142,7 +142,7 @@ Mean path error on 32 ordinary columns was 7.09% by default versus 6.23% for coa
 
 **历史计时 / Historical timing**　19.20 ms/day · 64×48
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v9.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v9.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V9实测与性能.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v9.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v9.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V9实测与性能.md)
 
 
 ## v10-stage1 · 十年之约 · 一期 / Decadal study I
@@ -191,4 +191,4 @@ Seed 31042 ran 3,650 days in four segments. 728 completed tests do not imply 728
 
 **历史计时 / Historical timing**　495.81 s · 565 MiB
 
-[运行 / Run](https://slenlan233.github.io/TerraSophia/v10.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/grid_scientist_v10.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V10_SHANHAI.md)
+[运行 / Run](https://slenlan233.github.io/TerraSophia/v10.html) · [源码 / Source](https://github.com/slenlan233/TerraSophia/blob/main/lab/grid_scientist_v10.html) · [记录 / Record](https://github.com/slenlan233/TerraSophia/blob/main/research/V10_SHANHAI.md)
