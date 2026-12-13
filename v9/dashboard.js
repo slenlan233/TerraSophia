@@ -1,0 +1,191 @@
+'use strict'
+const workerSource=document.currentScript.textContent.split('// END SCIENCE ENGINE')[0]
+const url9=URL.createObjectURL(new Blob([workerSource+'\n})();'],{type:'text/javascript'}))
+let host,serial=0,epoch=0,stopAt=0,stepping=false,runToken=0,detail='',lastDraw=0
+const waiting=new Map(),perf9={fps:null,long:0,times:[],refresh:0},lastPanes=new Map()
+let ticks9=0,tick9=performance.now()
+function count9(t){
+ ticks9++
+ if(t-tick9>1000){
+  perf9.fps=round(1000*ticks9/(t-tick9));tick9=t;ticks9=0
+  if(w&&tab===11)renderPerf()
+ }
+ requestAnimationFrame(count9)
+}
+requestAnimationFrame(count9)
+try{new PerformanceObserver(l=>perf9.long+=l.getEntries().length).observe({type:'longtask'})}catch{perf9.long=null}
+const freeLabel=()=>obs.credit.mode==='free'?'自由探索':obs.credit.balance+' 可用'
+function runningLabel(){
+ if(!w)return
+ $('runState').textContent='D'+w.day+'  ·  '+(runMode?(runMode==='play'?'自然演化':'自主科研'):stepping?'完成本步后暂停':'已暂停')
+ $('workState').textContent=detail||(obs.waiting?'经费不足，继续观测':obs.pending?'#'+obs.pending.id+' '+pretty(obs.pending.k)+' · 前瞻 '+obs.pending.steps+'/5':'等待选题')
+ $('wallet').textContent=freeLabel()+'  /  已用 '+obs.book.spent
+}
+function viewPacket(p){
+ const s=p.science,b=s.book,world=p.world,full=p.full
+ if(full){
+  w=Object.create(World.prototype);obs={book:{papers:[],paths:[]},readings(i){return stampFeatures(sense(w,i),this.book.latent,this.book.defs)}}
+  branch=null;lastPanes.clear();pastStamp=null;textureKey=null;perf9.times=[]
+ }else{
+  const hist=w.history
+  hist.push(...world.history)
+  if(hist.length>244){hist.shift();if(archiveFrame>0)archiveFrame--}
+  world.history=hist
+  const series=w.series
+  if(series.at(-1)?.day===world.day)series.pop()
+  series.push(...world.series);if(series.length>2000)series.shift()
+  world.series=series
+ }
+ Object.assign(w,world);delete s.book
+ for(const [k,v] of Object.entries(w.point))if(!w.a[k])w.a[k]={[w.selected]:v}
+ if(w.selected!==sel&&!full)requestPoint()
+
+ if(b.papers){
+  const stale=new Set(b.stale)
+  if(!full)b.papers=obs.book.papers.concat(b.papers)
+  for(const v of b.papers)v.stale=stale.has(v.id)
+ }
+ if(!full&&b.processes)b.processes=obs.book.processes.concat(b.processes)
+ if(!full&&b.paths)b.paths=obs.book.paths.concat(b.paths)
+ Object.assign(obs.book,b);Object.assign(obs,s)
+ if(p.update){
+  const t=obs.twin,x=p.update
+  t.first=x.first;t.actual=x.actual
+  if(x.n>t.history.length)t.history.push(x.last)
+ }
+ Object.assign(perf9,p.perf)
+ if(p.perf.task==='step'){
+  perf9.times.push(performance.now());if(perf9.times.length>40)perf9.times.shift()
+  perf9.step=p.result.ms
+ }
+ if(full){
+  sel=p.perf.task==='undo'?sel:p.result
+  if(p.perf.task!=='undo')setup()
+  syncCredit()
+ }
+ if(p.perf.task==='fork'||p.perf.task==='advance'){
+  const r=p.result;branch={...r,receipt:()=>r,read:()=>r.reading}
+ }
+ if(p.perf.task==='edit'){branch=null;textureKey=null}
+ if(p.perf.task==='credit')syncCredit()
+ if(full||p.perf.task!=='step'||performance.now()-lastDraw>90||!runMode)refresh()
+ else runningLabel()
+}
+function command9(op,args={}){
+ const id=++serial
+ return new Promise((resolve,reject)=>{
+  if(waiting.size>=6){reject(Error('任务队列已满'));return}
+  waiting.set(id,{resolve,reject,op})
+  const view={sel,layer:$('layer').value}
+  if((op==='credit'||op==='init')&&host.team?.length!==args.threads){
+   const ports=[],team=[]
+   for(let j=0;j<args.threads;j++){
+    const ch=new MessageChannel(),worker=new Worker(url9)
+    team.push(worker);ports.push(ch.port1)
+    worker.postMessage({op:'connect',port:ch.port2},[ch.port2])
+   }
+   const old=host.team||[]
+   host.team=team
+   const item=waiting.get(id)
+   const owner=host
+   item.resolve=x=>{old.forEach(w=>w.terminate());resolve(x)}
+   item.reject=e=>{team.forEach(w=>w.terminate());owner.team=old;reject(e)}
+   host.postMessage({op,id,view,...args,ports},ports);return
+  }
+  host.postMessage({op,id,view,...args})
+ })
+}
+function listen(worker){
+ worker.onerror=e=>{if(worker!==host)return;pause();for(const p of waiting.values())p.reject(Error(e.message));waiting.clear();say(e.message)}
+ worker.onmessage=({data:p})=>{
+  if(worker!==host)return
+  if(p.stage){detail=p.stage+' · '+p.j+' / '+p.n;$('stageName').textContent=detail;runningLabel();return}
+  const entry=waiting.get(p.id);if(!entry)return
+  waiting.delete(p.id);detail=''
+  if(p.error){entry.reject(Error(p.error));return}
+  try{if(p.world)viewPacket(p);entry.resolve(p.result)}catch(e){console.error(e);entry.reject(e)}
+ }
+}
+function toolCall(name,args={}){return command9('tool',{name,args})}
+async function auxiliary(op,args){
+ const version=epoch,u=new Worker(url9)
+ try{
+  return await new Promise((ok,no)=>{
+   u.onmessage=e=>e.data.error||version!==epoch?no(Error(e.data.error||'世界已变更')):ok(e.data.result)
+   u.onerror=e=>no(Error(e.message));u.postMessage({op,args,id:1})
+  })
+ }finally{u.terminate()}
+}
+function picker(id,rows,key){
+ const el=$(id),old=el.value
+ const stamp=rows.length+'-'+rows.at(-1)?.[key]+'-'+rows.at(-1)?.day
+ if(el.dataset.stamp===stamp)return
+ el.dataset.stamp=stamp
+ el.innerHTML='<option value="">跟踪最新</option>'+rows.slice().reverse().map(x=>'<option value="'+x[key]+'">#'+x[key]+'　D'+x.day+'</option>').join('')
+ if(old&&rows.some(v=>v[key]===+old))el.value=old
+}
+const taskLabel={investigate_balance:'开放收支',research_paths:'路径辨识',forecast_patch:'理论推演',study_system:'概念归纳',infer_field:'潜在场',food_test:'生态扰动'}
+function renderMethods(){
+ const b=obs.book,days=b.decisions,last=days.at(-1)
+ $('agenda').innerHTML=last?'<div class="lead"><small>D'+last.day+'　策略选择 · 公开测量</small><h3>'+ (taskLabel[last.selected]||'保留预算，检验次日模型')+'</h3>'+last.choices.slice(0,4).map(q=>line(taskLabel[q.name],fmt(q.score,2)+' 分 · 预留 '+q.cost)).join('')+'<small>结合环境变化、预测偏差、证据时效及成本。分数超过 0.82 且可支付才追加专项实验。</small></div>':'等待公开站积累观测'
+ const h=b.blind
+ $('blindResult').innerHTML=h?'<div class="lead"><b>D'+h.day+'　'+(h.memory?'支持回流型记忆':'尚无回流证据')+'</b><small>累计缺口 X 可以来自隐藏储库，也可能是延迟边界。仅凭读数无法区分。</small></div>'+h.candidates.map(v=>line((v.keys.join(' + ')||'常偏差')+'　复核 RMSE',fmt(v.test,5))).join(''):''
+ picker('methodVersion',b.paths,'id')
+ const m=b.paths.find(x=>x.id===+$('methodVersion').value)||b.paths.at(-1)
+ if(!m){$('pathView').innerHTML='<small>暂无分时测量。选中西部站点可在独立湿柱上启动。</small>';return}
+ const names={sample:'取样',advance:'推进',label:'重标记',measure:'精度',mean:'均值',median:'中位数',repeat:'重复'}
+ const html=(m.design?line('双窗试测 · 前 / 后半日分歧',m.design.risks.map(x=>fmt(x,3)).join(' / '))+line('动态规划 · 评估转移数',m.design.tried)+line('误差代理 / 次优预算',fmt(m.design.loss,4)+' / '+fmt(m.design.runner,4)):'')+m.programs.map(v=>'<p>'+v.map(([op,n])=>names[op]+(n??'')).join(' → ')+'</p>').join('')
+ $('pathView').innerHTML='<h3>收支 '+(m.parent?'#'+m.parent:'未测')+' → 路径 #'+m.id+' · '+(m.inherited?'复用方法 #'+m.inherited:'现场搜索')+'</h3>'+
+ stats([[m.windows.length,'测量区间'],[m.cost+4*m.windows.length,'含复测成本'],[fmt(m.repeatError,5),'复测 RMSE / mm']])+
+ '<div class="timeline9">'+m.windows.map(([l,r])=>'<span style="flex:'+(r-l)+'" title="'+l+' – '+r+' h">'+l+'</span>').join('')+'</div><small>0 至 24 小时 · 每段起点重新标记</small>'+
+ '<details><summary>执行程序及内部推演</summary>'+html+m.decisions.map(v=>line(v.lo+'–'+v.hi+' h → '+v.m+' h',fmt(v.gain,3)+' 估值 · 实测差 '+fmt(v.difference,3))).join('')+'</details>'+
+ networkSVG(nodes8,m.links)+'<small>七色独立标记的区间转移量之和，单位 mm。复测只检验重复性。</small><h3>可辨识性 · 中转解释仍相容</h3>'+
+ (m.ambiguity.map(v=>line([v.i,v.j,v.k].map(j=>nodes8[m.keys[j]][2]).join(' → '),fmt(v.via,5)+' mm')).join('')||'<small>未检出超过噪声的二跳项，仍不能断言路径唯一。</small>')+
+ '<small>以两次半强度交换估计潜在中转，未取得直接通量真值。</small><h3>方法记录</h3>'+b.procedures.slice(-8).reverse().map(x=>line('D'+x.day+' · #'+x.id+'　'+x.windows.length+' 段',x.utility>0?'候选复用 '+fmt(x.utility,4):'暂缓复用')).join('')
+}
+function renderFood(){
+ const f=w.food
+ const nodes={f:[305,212,'树木'],g:[52,40,'牧草'],legume:[184,40,'豆科'],herb:[313,40,'草花'],sedge:[450,40,'莎草'],deer:[93,126,'鹿群'],hare:[286,126,'兔群'],wolf:[55,216,'狼群'],fox:[194,216,'狐群'],soilC:[405,234,'有机碳'],fungus:[292,350,'腐生菌'],anaerobe:[452,350,'厌氧群'],algae:[51,350,'藻类'],grazer:[170,350,'浮游动物']}
+ const links=Object.entries(f?.flows||{}).map(([key,value])=>{const [from,to]=key.split('>');return {from,to,value}})
+ $('foodTruth').innerHTML='<small>自然实账 · D'+w.day+'　全图均值 g C/m²/d</small>'+networkSVG(nodes,links)+
+ '<details><summary>实际转移量与各库存量</summary>'+links.map(v=>line(nodes[v.from][2]+' → '+nodes[v.to][2],v.value.toExponential(3))).join('')+
+ Object.entries(f?.stocks||{}).map(([k,v])=>line(nodes[k.slice(0,-1)][2]+' · g C/m²',v.toExponential(3))).join('')+'</details><small>摄食按总摄入，排泄另列。图中省略大气交换与呼吸。</small>'
+ const trials=obs.book.eco,by=new Map()
+ for(const e of trials)by.set(e.target,e)
+ const inferred=[]
+ for(const e of by.values())for(const effect of e.effects)if(effect.n>=2&&effect.support>effect.n*.5&&effect.m>0)inferred.push({from:effect.k,to:e.target,value:effect.m})
+ $('foodGuess').innerHTML='<h3>研究者 · 候选消耗关系</h3>'+(inferred.length?networkSVG(nodes,inferred):'<small>尚无重复释放证据。</small>')+
+ '<small>等环境样本中将目标碳库移除 75% 或移出该类全部动物群，观察其他种群一日后的差。释放也可能来自竞争减弱。此图不读取实际摄食量。</small>'+
+ trials.slice(-6).reverse().map(e=>'<div><b>D'+e.day+'　减少 '+pretty(e.target)+'</b>'+e.effects.map(v=>line(pretty(v.k)+' · '+v.sign+' '+v.support+'/'+v.n,v.m.toExponential(3)+' g C/m²')).join('')+'</div>').join('')
+}
+function renderPerf(){
+ const p=perf9,tm=p.times,h=p.physical||{}
+ $('performanceReadings').innerHTML=stats([[p.fps??'—','rAF / 秒'],[fmt(p.step,1),'日步 ms'],[tm.length>1?fmt(1000*(tm.length-1)/(tm.at(-1)-tm[0]),2):'—','日 / 秒 · 含等待']])+
+ line('世界 + 选题 Worker',p.workers+' · 队列 '+waiting.size)+line('最近科研 / 选题 ms',fmt(p.research,1)+' / '+fmt(p.rank,1))+
+ line('大气 / 水平水流 ms',fmt(h.air,2)+' / '+fmt(h.water,2))+line('垂直柱 / 生命 ms',fmt(h.column,2)+' / '+fmt(h.life,2))+
+ line('界面更新 ms / 长任务',fmt(p.refresh,2)+' / '+(p.long??'不可用'))+line('图层包 / 回溯场估算 MiB',fmt(p.bytes/1048576,2)+' / '+fmt(p.checkpoints*w.N*fields.length*8/1048576,1))+
+ line('站点帧 / 论文',obs.frames.length+' / '+obs.book.papers.length)+line('CPU · JS Float64',navigator.gpu?'可见 GPU 接口 · 未启用':'未检测到 GPU 接口')+
+ '<small>rAF 为浏览器回调频率。图层包不含知识增量。浏览器无法提供系统利用率。</small>'
+ $('expense').innerHTML=line('当前余额',freeLabel())+line('已执行研究调整',obs.book.funding?.length||0)+Object.entries(obs.book.charges).map(([k,v])=>line(taskLabel[k]||k,v)).join('')
+}
+function readCredit(id){
+ const get=x=>+$(id+x).value
+ return {mode:$(id+'Mode').value,initial:get('Funds'),period:get('Period'),amount:get('Amount'),cap:get('Cap')}
+}
+function syncCredit(){
+ const r=obs.credit
+ $('liveMode').value=r.mode;$('livePeriod').value=r.period;$('liveCap').value=r.cap;$('liveAmount').value=r.amount;$('liveFunds').value=0
+ $('threads').value=perf9.workers-1
+}
+
+let viewPending=false
+function requestPoint(){
+ if(viewPending)return
+ viewPending=true
+ setTimeout(async()=>{
+  try{if(w&&(sel!==w.selected||$('layer').value!==w.layer))await command9('view')}
+  catch(e){say(e.message)}
+  finally{viewPending=false;if(w&&(sel!==w.selected||$('layer').value!==w.layer))requestPoint()}
+ },30)
+}
+function terminate9(u){if(u){u.team?.forEach(t=>t.terminate());u.terminate()}}
