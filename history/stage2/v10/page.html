@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid Scientist V10 · 十年之约 · 万象求真</title>
+<style>
+:root{color-scheme:dark;--bg:#0a171a;--panel:#112427;--edge:#294044;--dim:#9bb7b6;--ink:#e5f2e9;--mint:#a3e5be;--gold:#f2cc85}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 25% 0,#152f30,transparent 65%),var(--bg);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1640px,97%);margin:auto;padding-bottom:28px}
+header,.row,.spread,nav,.controls,.tools,.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding:15px 0 13px}
+h1,h2,h3,p{margin:0}
+h1{font:600 23px Georgia,"SimSun",serif;letter-spacing:.08em}h1 em{color:var(--mint);font-size:18px}
+h2{font-size:17px}h3{font-size:14px}
+.brand{display:flex;align-items:center;gap:12px}.brand small{letter-spacing:.16em;font:11px Consolas;color:var(--mint)}
+button,input,select,a{color:inherit;font:inherit}
+button,select,input[type=number],a{border:1px solid #355054;border-radius:7px;padding:6px 11px;background:#183034;cursor:pointer;transition:background .14s}
+button:hover,select:hover,a:hover{background:#25464a;border-color:#619085}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gold)}
+button.on,.primary{color:#0c3027;font-weight:600;background:var(--mint);border-color:var(--mint)}
+button.primary:hover,button.on:hover{background:#c3f2d3;color:#10362b}nav button.on:hover{color:#10362b}
+button:disabled{opacity:.44;cursor:default}
+a{text-decoration:none}input[type=number]{width:82px;cursor:text}small,.muted,.key,label{font-size:12px;color:var(--dim)}
+b,output,.mono{font-variant-numeric:tabular-nums}
+.box{background:var(--panel);border:1px solid var(--edge);border-radius:13px;min-width:0}
+.controls{padding:10px 14px;margin-bottom:12px;gap:14px}
+.season{font-size:16px;font-weight:bold}.weather{display:flex;align-items:center;gap:9px}.weather i{font-style:normal;font-size:22px;color:var(--gold)}
+.grow{flex:1}.divide{height:26px;width:1px;background:var(--edge)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,29%,425px);gap:12px;align-items:start}
+.mapbox{padding:10px}.maphead{padding:0 2px 9px}.maphead button,.maphead select,.small{font-size:13px;padding:5px 9px}
+.stage{position:relative;overflow:hidden;border-radius:7px;background:#0c2022}
+#map{width:100%;height:auto;display:block;touch-action:none;image-rendering:pixelated;cursor:crosshair}
+.hud{position:absolute;font:12px/1.5 Consolas,"Microsoft YaHei",sans-serif;pointer-events:none;background:#0b2025df;border:1px solid #ffffff24;padding:4px 9px;border-radius:6px;bottom:9px;left:9px}
+#north{bottom:auto;top:10px;left:auto;right:10px;text-align:center;font-size:13px}
+#hover{display:none;position:absolute;background:#081c20ed;border:1px solid #537776;padding:6px 10px;border-radius:6px;pointer-events:none;font-size:12px}
+.key{padding:9px 3px;gap:12px}.key i,.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.tools{gap:5px;border-top:1px solid var(--edge);padding-top:10px}
+.tools button{padding:6px 9px;font-size:13px;display:flex;align-items:center;gap:5px}
+.tools svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#toolnote{padding:7px 2px 0;display:block}
+nav{padding:0 12px;border-bottom:1px solid var(--edge);gap:16px}
+nav button,nav button.on{padding:13px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--dim)}
+nav button.on{border-color:var(--mint);color:var(--mint)}
+.pane{padding:15px}.pane>*+*{margin-top:12px}
+.gold{color:var(--gold)}.mint{color:var(--mint)}.fine{font-size:13px;line-height:1.7;color:#b8ceca}
+.lead{background:linear-gradient(115deg,#1c3c38,#163033);border:1px solid #335651;border-radius:9px;padding:12px}
+.lead p{margin:6px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-block:1px solid var(--edge);padding:10px 0}
+.metrics b{font-size:19px;display:block;line-height:1.3;font-weight:500}
+.meter{display:grid;grid-template-columns:60px 1fr 45px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.track{background:#284145;height:6px;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;border-radius:8px}
+.meter output{text-align:right}
+.line,.entry,.task{padding:9px 0;border-bottom:1px solid var(--edge)}.line:last-child,.entry:last-child,.task:last-child{border:0}
+.entry{display:flex;align-items:baseline;gap:10px;font-size:13px}.entry time{white-space:nowrap;font-size:12px;color:var(--dim)}
+.entry button,.link{border:0;background:none;color:var(--mint);padding:0;font-size:12px;white-space:nowrap}
+.entry span{flex:1}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.bottom section{padding:15px}
+#chart{display:block;width:100%;height:130px;margin-top:6px}
+#events{max-height:192px;overflow:auto;padding-right:6px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mint)}details p{margin:8px 0}
+#manual{padding:12px 16px}
+#toast{position:fixed;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);background:#d8f2dc;color:#112c25;box-shadow:0 5px 32px #0006;padding:10px 20px;border-radius:10px;max-width:95%;width:max-content;pointer-events:none}
+.rule{border-left:3px solid var(--gold);background:#0b1c20;padding:10px 11px;font-size:14px;line-height:1.8}
+.sliders label{display:grid;grid-template-columns:65px 1fr 37px;gap:6px;margin:5px 0}.sliders input{width:100%;accent-color:var(--mint)}
+.sliders output{text-align:right}.task b{font-size:13px}
+dialog{width:min(450px,94%);border:1px solid #527674;border-radius:14px;background:#12282b;color:var(--ink);padding:22px}dialog::backdrop{background:#031014b0}dialog p{margin:12px 0 18px;white-space:pre-line}
+[hidden]{display:none!important}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.controls{gap:7px}.tools{gap:6px}.bottom{grid-template-columns:1fr}.divide{display:none}.brand{width:100%}.grow{flex:0}header{padding-top:10px}}
+@media(max-width:580px){main{width:96%}.row,.controls{gap:5px}button,select,a,input[type=number]{font-size:13px;padding:6px 8px}.mapbox{padding:6px}.tools button{padding:5px 7px}.key{gap:6px 10px}.maphead .row{gap:3px}.hud{font-size:10px;padding:2px 4px}#north{display:none}.season{font-size:14px}.controls{padding:9px}#forecast{width:100%}.pane{padding:12px}.maphead button{padding:5px 7px}}
+
+:root{--mint:#8ee5c0;--bg:#081617;--panel:#102327;--edge:#284044;--gold:#ffd286}
+html{scrollbar-gutter:stable}main{width:min(1580px,96%)}body{font-size:14px}
+header{padding:17px 0}.layout{grid-template-columns:minmax(0,1fr) clamp(370px,32%,482px)}
+h1 em{font-style:normal}.brand small{letter-spacing:.13em}.brand svg{width:46px}
+button,select,input[type=number],a{font-size:13px;padding:7px 10px}button{white-space:nowrap}
+.graphite{background:#0a1b1e;color:var(--dim);border-color:var(--edge)}
+.controls{gap:12px}.controls strong{font-weight:500}.controls .row{gap:5px}
+#map{width:100%;touch-action:none;image-rendering:auto}
+#inset{position:absolute;right:10px;bottom:10px;width:17%;border:1px solid #d6eee9;cursor:pointer;background:#0c3031}
+#north{top:8px}.maphead select{min-width:110px}
+#quick{display:flex;gap:5px;flex-wrap:wrap}#quick button{font-size:12px;padding:5px 9px}
+#tools button{font-size:12px;padding:5px 8px}
+aside{overflow:hidden}
+nav{justify-content:space-between;gap:4px}nav button{font-size:14px;padding:13px 1px}nav button.on,nav button:hover{color:var(--mint);background:none;border-bottom-color:var(--mint)}
+nav button.on:hover{background:none;color:var(--mint)}
+.pane{padding:15px 17px}.pane section+section,.panel>*+*,.block{margin-top:12px}
+.pane>.row{gap:6px}.lead{background:linear-gradient(135deg,#1c433a,#112f30)}
+.lead h2{font-size:20px;font-weight:600}.lead p{color:#c7e1d4}.lead .rule{font-family:Consolas,"Microsoft YaHei",sans-serif;font-size:14px;overflow-wrap:anywhere}
+.label{font:11px/1.6 Consolas,"Microsoft YaHei",sans-serif;color:var(--mint);letter-spacing:.1em}
+.chip{font-size:11px;color:var(--mint);border:1px solid #406758;padding:2px 7px;border-radius:5px}
+.pill{display:inline-block;border-radius:5px;background:#224339;color:#aef4cd;font-size:12px;padding:2px 6px}
+.warn{color:#ffbc98;background:#422e2c}.soft{color:#b2cdce;background:#253a40}
+.queue{display:grid;grid-template-columns:22px 1fr 60px;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--edge)}
+.queue b{font-size:13px}.queue small{display:block}.queue button{font-size:12px;padding:4px 7px}
+#queue{max-height:236px;overflow:auto;padding-right:4px}
+.mono,.rule{font-family:Consolas,"Microsoft YaHei",monospace;font-variant-numeric:tabular-nums}
+#trace{width:100%;height:78px;display:block;margin-top:5px}
+#progress{height:4px;background:#284544;border-radius:5px;margin-top:10px}#progress i{display:block;background:var(--mint);height:100%}
+#trend{display:block;width:100%;height:145px}
+#events{max-height:220px}.bottom{grid-template-columns:1.13fr 1fr}.bottom .box{overflow:hidden}
+#paper,#results{overflow-wrap:anywhere}.rule{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:6px 3px;text-align:right;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}th{font-weight:400;color:var(--dim)}
+#network{width:100%;display:block;background:#0a191d;border-radius:8px}#paperId{max-width:100%}
+#side input{width:76px}#side label{display:flex;align-items:center;gap:2px}
+#duo{width:100%;height:110px;display:block;image-rendering:pixelated}
+.scroll{max-height:220px;overflow:auto}
+dialog{max-height:90vh}dialog label{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+#note{color:var(--dim);font-size:12px;padding:8px 0}
+@media(max-width:1070px){.layout{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}aside{scroll-margin-top:10px}}
+@media(max-width:620px){.pane{padding:12px}#quick{display:none}.controls{gap:7px}nav button{font-size:13px}.brand{width:auto}.brand svg{width:32px}.brand small{font-size:9px}h1{font-size:19px}.maphead{gap:4px}.maphead select{min-width:75px}.maphead h3{display:none}.maphead button{font-size:12px}.controls .grow{display:none}header .row{flex-wrap:wrap}.metrics b{font-size:16px}}
+nav#tabs{display:grid;grid-template-columns:repeat(8,auto);gap:4px}
+#tabs button{font-size:13px;padding:12px 0}
+#doors{display:grid;grid-template-columns:1fr 1fr;margin:10px 0;gap:8px}
+#doors button{padding:11px 4px;color:#c7c2ff;background:linear-gradient(110deg,#2c314a,#1a2a38);border-color:#44476b}
+#doors button+button{color:var(--mint);background:linear-gradient(110deg,#16433f,#143234);border-color:#37625a}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;color:#adcbcc;font:12px/1.8 monospace}
+.quad canvas{width:100%;display:block;image-rendering:pixelated;border:1px solid #335558;border-radius:5px}
+#horizons{margin:12px 0;font-size:12px;gap:5px}#horizons button{padding:6px 9px}
+#profile{width:100%}
+#expression{width:100%;color:#c4fbd6;background:#081719;border:1px solid var(--edge);padding:10px}
+#variants .on,#horizons .on{background:#453b26;color:#ffdf98;border-color:var(--gold)}
+#sources,#flowchart,#defs{overflow-wrap:anywhere}
+#settings{max-height:94vh;overflow:auto}
+@media(max-width:480px){nav#tabs{grid-template-columns:repeat(4,1fr)}#tabs button{padding:7px 0}}
+#quick{padding:1px 0 10px;gap:6px}#quick .here{background:#224c47;border-color:#6ea99d;color:#b4f3d3}
+#tabs button{font-size:12px}#tabs button:last-child{color:#ffd399}
+.compass{border:1px solid #715c40;background:linear-gradient(110deg,#3a3424,#162a2b);color:#ffdc99;white-space:normal;width:100%;text-align:left;line-height:1.7}
+.compass:hover{background:#443e2e;color:#fff}
+.archives{display:grid;grid-template-columns:1.1fr 1.15fr 1.15fr;gap:24px}
+#chronicle{margin-top:14px}#past,#localGraph,#era,#ribbon{width:100%}#past{image-rendering:pixelated;border-radius:8px}#era{accent-color:var(--mint)}
+#budgetBox .line,.archives .line{font-size:12px}
+.stratum{margin:2px 0;padding:7px 10px;border-left:3px solid #96d2df;font-size:12px}
+#system .rule{overflow-wrap:anywhere}#system details{margin:14px 0}
+@media(max-width:850px){.archives{grid-template-columns:1fr}#tabs{padding-inline:6px}}
+
+:root{--panel:#10232b;--edge:#28464e;--gold:#ffd292;--mint:#84e6c1}
+body{background:radial-gradient(ellipse at 23% 0,#163339,transparent 66%),#07141b}
+#tabs{padding:5px 11px 0}nav#tabs{grid-template-columns:repeat(5,1fr);gap:0 5px}
+#tabs button{padding:8px 0}#tabs button:last-child{grid-column:span 2}
+.action8{width:100%;background:linear-gradient(120deg,#133e46,#18312e);border-color:#39726c;white-space:normal;text-align:left;line-height:1.7;padding:12px 15px}
+.action8 b{font-size:16px;color:#acffe3}.action8 small{display:block;color:#c2dce2}
+.compass{margin-top:7px}
+#cycleDiagram svg{width:100%;display:block;background:linear-gradient(#0a1b29,#0b2828);border:1px solid #2a4650;border-radius:10px}
+#cycleSummary,#processForecast,#cycleAudit{overflow-wrap:anywhere}
+#diurnal{margin-top:12px}.clocks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.clocks canvas{display:block;width:100%;height:auto}
+#account8{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:13px}
+#account8 .line{border-bottom:1px solid var(--edge)}
+#side small{line-height:1.7}
+@media(max-width:650px){.clocks,#account8{grid-template-columns:1fr}#tabs button{font-size:11px}#side .pane{padding:12px}#tabs{padding:4px}}
+
+#live{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;color:#b6ced1;font-size:13px;margin:10px 5px}
+#live b{color:#89e9c3}#wallet{margin-left:auto;color:#ffda91}
+nav#tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}#tabs button:last-child{grid-column:auto}
+#tabs button:nth-child(10){color:#ffdc92}#tabs button.on,#tabs button.on:hover{color:#a2e9cb;background:#21423e;border-bottom-color:#a2e9cb}#tabs button:not(.on):hover{color:#d6fff5;background:#24534b}
+.credit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.credit input,.credit select{display:block;width:100%;margin-top:4px}
+.credit label{font-size:13px;color:#aac8c0}
+#pathView svg,#foodTruth svg,#foodGuess svg{width:100%;background:#0b2027;border-radius:12px}
+#pathView,#foodGuess,#foodTruth,#agenda{display:grid;gap:9px;overflow-wrap:anywhere}
+#methodVersion,#netVersion{max-width:100%}
+.timeline9{display:flex;gap:2px}.timeline9 span{background:#306a66;height:28px;border-radius:3px;text-align:center;line-height:28px;font-size:11px;color:#c6ffe6;overflow:hidden}.timeline9 span:nth-child(2n){background:#36556a}
+@media(max-width:630px){nav#tabs{grid-template-columns:repeat(4,1fr)}#wallet{margin-left:0}#live{font-size:12px}}
+nav#tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+#tabs button:nth-child(n+13){color:#ffda9a}
+#health10{margin-left:auto}#wallet{margin-left:0}
+#micro10{width:min(100%,320px);margin:16px auto 3px;image-rendering:pixelated;border-radius:9px}
+#gpuReport,#archive10{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace}
+#protect10 button,#cross10 button{margin:5px 0}
+#recent10 article{padding:10px 0 10px 12px;border-left:2px solid #366865}
+#recent10 time{color:#9bdac9;display:block;font:12px monospace}
+#section10>div{border-left:3px solid #5b9caf;padding:10px 12px;background:#102f38;margin:3px 0}
+#section10>div:nth-child(n+3){border-left-color:#deae67;background:#342f28}
+#guard10{padding:10px;background:#7b3f25;color:#fff;border-radius:10px}
+</style></head><body>
+<main>
+<header><div class="brand"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#92e4c3" stroke-width="1.45"><circle cx="24" cy="24" r="21"/><path d="M4 24q5-4 10-10l8 9 7-8 14 11M6 30q8-5 18 0t17 0M10 35q5-4 14 0t13 0M21 40q4-1 9 1"/><circle cx="24" cy="10" r="2.6" stroke="none" fill="#f5ca88"/></svg><div><h1>十年之约 <em>X</em>　万象求真</h1><small>GRID SCIENTIST　/　DECADE OBSERVATORY</small></div></div>
+<div class="row"><small id="worldName"></small><button id="configure">世界设置</button><button id="save">存档</button><button id="load">读档</button><button id="help">指南</button><button id="costBtn">经费与性能</button></div></header>
+<div class="box controls">
+<div class="row"><button class="primary" id="play">▶ 演化</button><button id="tick">+ 1 天</button><select id="speed" aria-label="演化速度"><option value="780">1×</option><option value="260">3×</option><option value="98">8×</option><option value="0">全速</option></select><button id="undo">↶ 回溯</button></div>
+<span class="divide"></span><b class="season" id="date"></b><span id="weather" class="weather"></span><span id="tide"></span><span class="grow"></span>
+<div class="row"><button id="round" title="登记一个问题并完成未来五天检验">研究一轮</button><button id="auto" class="primary">◎ 自主科研</button></div>
+</div>
+<div id="guard10" hidden></div><div id="live"><b id="runState"></b><span id="workState"></span><span id="wallet"></span><button class="link" id="health10">保护设置</button><button class="link" id="meterBtn">运行监控 ↗</button></div><div class="layout">
+<section class="box mapbox">
+<div class="spread maphead"><div class="row"><h3>流域图</h3><select id="layer" aria-label="观测图层"></select><button id="stations" title="显示公开与保留观测站">站点</button></div><div class="row"><button id="goto">异象 ↗</button><button id="minus">−</button><button id="zoom" title="恢复全图">1×</button><button id="plus">＋</button></div></div>
+<div id="quick" class="row"><button data-view="earth">地表</button><button data-view="sky">风云</button><button data-view="flow">降雨</button><button data-view="pool">汇流</button><button data-view="leaf">物候</button><button data-view="classes">算法分区</button><button data-view="sediment">悬沙</button><button id="auditJump">收支与剖面 ↓</button></div><div class="stage"><canvas id="map" width="1280" height="960" tabindex="0" aria-label="可缩放地图，方向键移动选区"></canvas><span class="hud" id="coord"></span><span class="hud" id="north">▲ N</span><canvas id="inset" width="180" height="135" hidden></canvas><span id="hover"></span></div>
+<div class="key" id="legend"></div>
+<div class="tools" id="tools"></div><div id="toolnote" class="muted"></div>
+</section>
+<aside class="box" id="side">
+<nav id="tabs"><button>科学家</button><button>样方</button><button>分叉实验</button><button>知识库</button><button>评估</button><button>隐变量</button><button>理论世界</button><button>新概念</button><button>通量网络</button><button>方法台</button><button>食物网</button><button>运行监控</button><button>科学史</button><button>长期保护</button><button>多尺度</button></nav>
+<section class="pane" id="scientist">
+<button class="action8" id="focusBalance"></button><button class="compass" id="openSystem"></button><div id="summary"></div><div id="doors" class="row"><button id="openPhi"></button><button id="openTwin">◩ 理论世界 ↗</button></div><div class="lead" id="active"></div>
+<div class="spread"><h3>研究队列</h3><small id="survey"></small></div>
+<div id="queue"></div>
+<div class="row"><select id="target" aria-label="选择研究对象"></select><button id="start">登记课题</button></div>
+<details><summary>自行提出可检验公式</summary><p class="fine">预测目标为上方选定的次日读数。二元目标将结果限制在 0–1。</p><div class="row block"><input type="number" id="intercept" value="0" step=".01" aria-label="常数项"> + <input type="number" id="slope" value="1" step=".1" aria-label="系数"> × <select id="factor" aria-label="解释变量"></select></div><button id="manual" class="block">冻结人工预测</button><h3>数学表达式 · JSON</h3><textarea id="expression" rows="3" spellcheck="false">["mul","m",["sub",1,"s"]]</textarea><small id="grammar"></small><div class="row"><button id="define">定义局地变量</button><button id="submitAst">登记次日公式</button><button id="dimBtn">检查量纲</button></div><div id="unitNote" class="fine"></div><div id="defs"></div></details>
+</section>
+<section class="pane" id="sample" hidden><div id="cell" class="panel"></div><div class="row"><button id="branchHere">在这里分叉</button><button id="locate">下一处地标</button></div><div id="ledger" class="fine"></div></section>
+<section class="pane" id="lab" hidden>
+<h2>同源对照实验</h2><p class="fine">复制当前世界两次。A 保持原样，B 只改选中的变量。此处的对照分支可能提前显示未来，只用于探索。两条路径按相同日期和坐标生成外部扰动。不会推进主世界。</p>
+<div class="row"><label>测量<select id="response"></select></label><label>干预<select id="action"></select></label></div>
+<div class="row"><label>设为<input id="dose" type="number" value="0.9" min="0" max="1" step=".05"></label><label>半径<select id="radius"><option>0</option><option>1</option><option>2</option><option>3</option></select></label></div>
+<div class="row"><button class="primary" id="fork">复制并干预</button><button id="oneDay">+ 1 天</button><button id="fiveDays">+ 5 天</button></div>
+<button class="block" id="series">三档剂量 × 三地 · 追踪 5 天</button><div id="doseTable"></div><button id="pulseBtn" class="block">定量补水 +12 mm · 追踪 8 天</button><div id="pulseOutput"></div><div id="experiment" class="panel"></div><canvas id="duo" width="480" height="155" hidden></canvas>
+<details><summary>分叉历史</summary><div id="trials" class="scroll"></div></details>
+</section>
+<section class="pane" id="library" hidden><div class="spread"><h2>证据与理论</h2><button id="export">导出档案 ↓</button></div>
+<canvas id="network" width="620" height="196"></canvas>
+<small>按登记时间排列。青色为本轮支持，橙色为失配，灰色为未解或待复核。连线表示模型实际引用。</small>
+<label><input id="follow" type="checkbox" checked> 跟踪最新论文</label><select id="paperId" aria-label="理论版本"></select><div id="paper" class="panel"></div><div id="curveBox"><small>五日验证 · <span class="mint">模型</span> / <span class="gold">实测</span>　局地目标取公开站均值</small><canvas id="trace" width="580" height="126"></canvas></div>
+<div class="row"><button id="errors">定位误差</button><button id="retry">重新检验</button></div>
+<div id="unsolved"></div></section>
+<section class="pane" id="bench" hidden>
+<h2>生态世界留区测试</h2><p class="fine">三个陌生世界，四种建模设置。同一批公开站拟合，在东部连续六日检验次日预测。</p><div class="row"><button id="eco">开始生态对照</button><button id="ecoOut">导出 ↓</button></div><div id="ablate"></div><h2>数值对照台</h2><p class="fine">独立的连续响应实验，比较三种取样与建模策略。每组共用前 12 个输入、噪声序列与盲测点。误差越小越好。</p>
+<div class="row"><label>种子数<input id="reps" type="number" value="6" min="2" max="40"></label><label>读数<select id="budget"><option>24</option><option selected>48</option><option>72</option></select></label></div>
+<div class="row"><button class="primary" id="batch">运行批量对照</button><button id="batchOut">导出明细 ↓</button></div>
+<div id="results" class="panel"></div><div id="liveScores"></div></section>
+<section id="latent" class="pane" hidden>
+<div class="spread"><h2>寻找遗漏的变量</h2><button id="scan">重新筛查</button></div>
+<p class="fine">用已测量的环境量解释空间差异，再寻找反复出现的偏差。每个 Ψ 都是从偏差中拟合的一张新地图。</p>
+<div id="variants" class="row"></div><div id="evidence"></div><canvas id="profile" width="580" height="114"></canvas><div id="sources"></div>
+<h3>换向量热 · 深部通量竞争解释</h3><button id="heatTest10">理想样柱复测 · 最多 98 单位</button><div id="heatResult10"></div>
+</section>
+<section id="twin" class="pane" hidden>
+<div class="spread"><h2>理论世界</h2><select aria-label="预测变量" id="field"></select></div>
+<div class="row"><button id="anchor">取公开站</button><button class="primary" id="launch">冻结并推演 96 天</button></div>
+<p class="fine" id="origin"></p><div id="duality" hidden>
+<div class="quad"><div>观测 <span id="truthDate"></span><canvas id="real"></canvas></div><div>推演 <span id="futureDate"></span><canvas id="forecast"></canvas></div><div>绝对误差<canvas id="residual"></canvas></div><div>模型间分歧<canvas id="uncertainty"></canvas></div></div>
+<div class="row" id="horizons"><span>预览</span><button>1</button><button>5</button><button>30</button><button>96</button><button id="sync">跟随实测</button></div>
+<div id="processForecast"></div><div id="validation"></div>
+<button id="verify" class="block">推进主世界至预览日</button>
+<div id="flowchart"></div></div>
+</section><section id="system" class="pane" hidden>
+<div class="spread"><h2>概念与定律</h2><button id="study">重新研究</button></div><div id="concept"></div>
+<canvas id="ribbon" width="660" height="48"></canvas><div id="mechanisms"></div></section><section id="exchanges" class="pane" hidden>
+<div class="spread"><h2>水从哪里来，又往哪里去？</h2><button id="investigate">再做一组实验</button></div>
+<div class="row"><select aria-label="网络版本" id="netVersion"></select><small id="netChange"></small></div><div class="row" id="flowMode"><button data-flow="0">研究者推断</button><button data-flow="1">自然实账</button><button data-flow="2">热交换</button></div>
+<div class="row" id="pulseView"><button data-flow="3">示踪去向</button><button data-flow="4">同柱实账</button><select id="duration8" aria-label="示踪时长"><option value="0">1 小时</option><option value="1">6 小时</option><option value="2" selected>24 小时</option></select></div><div id="cycleDiagram"></div><div id="pulseInfo"></div><button id="chaseBtn">在选中公开点做示踪 · 12</button><div id="cycleSummary"></div><div id="cycleAudit"></div>
+</section>
+<section id="methods" class="pane" hidden><div class="spread"><h2>科研方法工作台</h2><button id="runPath">分时测量</button></div>
+<div id="agenda"></div><details><summary>盲柱 · 检验未知记忆</summary><p class="fine">独立台架只提供进水指令和可见储量。用不同脉冲间隔检验累计收支缺口是否能预测回流。</p><button id="blindTest">建模与复核 · 36</button><div id="blindResult"></div></details><select id="methodVersion" aria-label="方法版本"></select><div id="pathView"></div></section>
+<section id="food" class="pane" hidden><div class="spread"><h2>食物网与碳流</h2><button id="runFood">配对减量 · 18</button></div>
+<button id="groupTest">群落移除实验 · 24</button><div id="foodTruth"></div><div id="foodGuess"></div></section>
+<section id="performance9" class="pane" hidden><h2>经费与运行监控</h2><div id="performanceReadings"></div>
+<details><summary>计算后端实验 · 周期扩散</summary><small>单独的计算分支，主世界继续使用双精度 CPU。每次 65,536 个值，1 或 128 步。GPU 使用可用适配器，单次上传和回读。</small><button id="kernel10">对比 JS、Wasm、SIMD 与 WebGPU</button><div id="bench10"></div></details>
+<div class="credit"><label>经费模式<select id="liveMode"><option value="renew">持续补给</option><option value="fixed">固定预算</option><option value="free">自由探索</option></select></label>
+<label>追加额度<input type="number" min="0" value="0" id="liveFunds"></label>
+<label>周期 / 模拟日<input type="number" min="1" value="30" id="livePeriod"></label>
+<label>每期补给<input type="number" min="0" value="800" id="liveAmount"></label>
+<label>结余上限 · 0 不限<input type="number" min="0" value="0" id="liveCap"></label><label>选题线程<select id="threads"><option value="0">节能 · 同世界线程</option><option value="2" selected>平衡 · 2</option><option value="4">并行 · 4</option></select></label></div>
+<div class="row"><button class="primary" id="apply">应用并追加</button><button id="import8">读取 V8 存档</button></div>
+<small>切换模式保留余额，追加为 0 即不增资。持续模式从变更日重新计时。经费是虚拟成本，余额不足时继续观测和到期核验。</small>
+<div id="expense"></div><label>运行至第几个模拟日后暂停 · 0 不限<input type="number" id="until" min="0" value="0"></label></section>
+<section id="science10" class="pane" hidden><h2>科学史 · 实测轨迹</h2>
+<div id="milestones"></div>
+<h3>前瞻检验 · 同一研究对象</h3>
+<label>观测量 <select id="growthKey"></select></label>
+<div id="growth10"></div>
+<small>横向按发表日排列。青线为公开技能分，金线为独立留区技能分，仅人类可见。零线对应持续性预测。缺失值留空，样本和环境难度随时间变化。</small>
+<h3>实验方法的继承</h3>
+<div id="lineage10"></div>
+<details><summary>从冷档查阅更早的实验</summary>
+<div class="row"><button id="historyRoot10">最近一段</button><button id="historyPrev10" disabled>前一段</button></div>
+<div id="historyRange10"></div><div id="historyList10"></div>
+<small>每次读取一段归档，保留当前页，最多列出 160 条摘要。归档日可能晚于实验日期。</small></details>
+<h3>研究方法的学习记录</h3><div id="arms"></div><h3>冻结世界的预报检验</h3><div id="coupling"></div>
+<h3>近期事件</h3><select id="topic10"><option value="">全部方向</option><option>支持</option><option>失配</option><option>示踪</option><option>分类</option><option>干预</option></select><div id="recent10"></div></section>
+<section id="protect10" class="pane" hidden><h2>长程运行保护</h2><div id="limits10"></div>
+<div class="credit">
+<label>每隔多少模拟日存档<input id="persistDays" min="1" max="3650" type="number"></label>
+<label>真实时间间隔 · 秒<input id="persistSecs" min="10" max="86400" type="number"></label>
+<label>应用估计预算 · MiB<input id="ram10" type="number" min="192" max="1024"></label>
+<label>全库冷档限额 · MiB<input id="disk10" type="number" min="32" max="8192"></label></div>
+<div class="row"><button id="safetyApply" class="primary">应用保护参数</button><button id="retry10">立即自动存档</button></div>
+<small>先到的间隔生效。内存按活动对象估算，无法约束系统提交量或读取整机负荷。达到警戒线会减少并发并尝试保存。写入失败时停止推进，保留当前数据。</small>
+<h3>本机恢复点</h3><div class="row"><button id="heads10">列出存档</button><button id="import9">迁入 V9</button></div><div id="gens10"></div>
+<h3>独立进度文件</h3><div class="row"><button id="portable10">导出 .gs10</button><button id="restoreFile">恢复文件</button><input type="file" id="read10" accept=".gs10,.gs10all" hidden></div>
+<small>仅导入自己生成的可信文件。文件包含可继续科研的世界和活跃知识，已归档证据按本机链地址关联，跨机时请另存冷档。</small>
+<h3>冷档索引</h3><div class="row"><button id="cold10">查最近一段</button><button id="older10" disabled>更早</button><button id="segment10" disabled>导出本段</button><button id="allCold">流式备份全链</button><button id="roots10">其他历史链</button></div><div id="chains10"></div><div id="archive10"></div>
+</section>
+<section id="cross10" class="pane" hidden><h2>垂直剖面</h2><div id="section10"></div>
+<h3>亚格汇流实验</h3><label><input type="checkbox" id="openPatch10" checked> 按相邻父格提供水位和来水浓度</label><div class="row"><select id="refine"><option>4</option><option selected>8</option><option>16</option><option>32</option></select><button id="patch10">冻结选中格 · 推演 6 h</button></div>
+<canvas id="micro10" width="320" height="320" hidden></canvas><div id="patchFacts"></div><small>单向局部试验。父格地形坡度和水量决定初态，可选择封闭边界或相邻父格强迫。追踪水、盐、氮和显热的实际通量。</small>
+</section>
+</aside>
+</div>
+<section class="box pane" id="chronicle">
+<div class="spread"><h2>自然档案　<small id="histDate"></small></h2><div class="row"><select id="histField" aria-label="历史项目"></select><button id="present">最近</button></div></div>
+<div class="archives"><div><canvas id="past" width="420" height="315"></canvas><input type="range" id="era" value="0" min="0" max="0" aria-label="历史日期"><small>每 30 天留一帧 · 地图上的选点同步定位</small></div>
+<div><h3 id="seasonNow"></h3><div id="section"></div><canvas id="localGraph" width="580" height="128"></canvas><small>选区历史 · <span class="mint">树冠</span> / <span class="gold">展叶</span> / <span style="color:#86c2fb">表土饱和度</span></small></div>
+<div><h3>独立审计　<small>全图每平方米日均</small></h3><div id="budgetBox"></div></div></div></section>
+<section class="box pane" id="diurnal"><div class="spread"><h2>一昼夜的热响应</h2><small id="clock8"></small></div>
+<div class="clocks"><div><small>各步结束时的平均温度 °C　<span class="gold">陆地</span> / <span style="color:#8dc9ff">海面</span></small><canvas id="thermalPlot" width="680" height="156"></canvas></div><div><small>中纬行各步中点 · 大气顶水平短波 W/m²</small><canvas id="sunPlot" width="680" height="156"></canvas></div></div><div id="account8"></div></section><div class="bottom"><section class="box"><div class="spread"><h3>流域脉搏　<small>最近 96 天</small></h3><div class="row"><select id="curve" aria-label="历史指标"></select><button class="link" id="csv">CSV ↓</button></div></div><canvas id="trend" width="780" height="175"></canvas><div id="numbers" class="key"></div></section>
+<section class="box"><div class="spread"><h3>考察纪事</h3><small id="resources"></small></div><div id="events"></div></section></div>
+<details id="manualGuide" class="box pane fine"><summary>观测指南与证据边界</summary>
+<p>选「自主科研」后打开「方法台」，从本轮证据查看复测与分段。通量、论文与方法可固定版本。切换面板不改变运行模式。初次进入时已有 36 天观测，研究员从这些记录中选题。世界设置可以从零开始。演化只推进时间并完成已登记的验证。自主科研会持续选题、拟合、验证、再选题。研究一轮会推进到一次验证结束。每年 365 个物理日，起点为春分附近。播放速度只调节步间等待时间。</p>
+<p>点击「隐变量」查看空间筛查，再选「理论世界」。在西部陆地点选起点，冻结方程后可以立即检查未来的预测，推进主世界逐日核验。右侧误差只会在相应日期到来时出现。理论世界不会从演化中途读取真值。重新冻结会替换当前轨迹，检验摘要保留在研究档案中。</p><p>先看地图，点选地块查看样方。滚轮缩放，拖动平移，点击缩略图跳转。外海按潮位和风调节水深。定位异象可访问淡水泉、盐泉、渗流带与矿脉。草花、莎草和腐生菌具有可迁移的碳储量。图标表示超过样方检出限。草地的耐旱型和速生型竞争，野火沿风扩散，鹿群择食，狼群追猎。</p>
+<p>研究员只能调用有限的当前与历史观测。局地目标在西部固定站拟合，中间留有缓冲带，最东侧约 20% 留给评估器。公开区汇总量没有跨区分数。每轮先按时间留出训练末段筛选候选，再冻结模型，连续 5 天用当日观测预测次日。周期模型额外在起点一次性预测未来 5 天。地图误差只覆盖有真实验证记录的站点。</p>
+<p>技能分 = 1 − 模型均方误差 / 持续性基线均方误差，基线直接沿用上一天。分数低于 0 说明模型更差。二元任务还看平衡准确率和 Brier 分数。基线没有误差或缺少正负样本时保留判断。短窗支持仅表示这段时期有预测价值。权重由筛选误差和复杂度折算，不是校准后的正确概率。</p>
+<p>直接干预主世界会清除当前理论推演并中止未完成的前瞻验证。回溯恢复最近的生态和知识快照，关闭临时分叉。自动存档轮换三代，手动位另存。科研前瞻和理论推演随检查点恢复，回溯栈、临时实验分叉和对照台不随存档恢复。长期保护页可导出独立进度文件。重建前请先存档。</p>
+</details>
+</main>
+<dialog id="startup"><small>GRID SCIENTIST IX　/　观测站</small><h2>建立自然历史</h2><p id="stageName"></p><progress style="width:100%;accent-color:#8ee5c0"></progress><button id="cancelStart">取消</button></dialog>
+<dialog id="settings"><h2>生成陌生世界</h2><label>气候<select id="preset"></select></label><label>格距<select id="dx"><option value="10000">10 km</option><option value="20000" selected>20 km</option><option value="40000">40 km</option></select></label><label>规模<select id="size"></select></label><label>规律结构<select id="mode"><option value="0">基础 · 单频潮位</option><option value="1" selected>复合 · 耦合与多频</option><option value="2">隐场 · 地下效应</option></select></label><label>观测仪器<select id="instrument"><option value="0">标准 · 精确读数</option><option value="1">噪声 · 随机误差</option><option value="2">稀疏 · 偏置与噪声</option></select></label><label>方法迁移<select id="carry"><option value="0">从零研究</option><option value="1">沿用曾获支持的搜索阶数</option></select></label><label>最低子步<select id="sub"><option value="8">8 · 标准</option><option value="12">12 · 精细</option><option value="24">24 · 比对</option></select></label>
+<label>干预权限<select id="limited"><option value="0">理想分叉</option><option value="1">有限 · 仅定量补水</option></select></label>
+<label>水动力步长<select id="adaptiveFlow"><option value="0">基础 · 通量限幅</option><option value="1">自适应 · CFL ≤ 0.22</option></select></label>
+<label>观测前自然史<select id="spin"><option value="0">从初始状态开始</option><option value="365">先演化一年</option><option value="1095">先演化三年</option></select></label>
+<details><summary>初始科研资源</summary><div class="credit"><label>经费模式<select id="newMode"><option value="renew">持续补给</option><option value="fixed">固定预算</option><option value="free">自由探索</option></select></label>
+<label>初始额度<input type="number" min="0" value="24000" id="newFunds"></label>
+<label>周期 / 模拟日<input type="number" min="1" value="30" id="newPeriod"></label>
+<label>每期补给<input type="number" min="0" value="800" id="newAmount"></label>
+<label>结余上限 · 0 不限<input type="number" min="0" value="0" id="newCap"></label></div></details><label>种子<input type="number" id="seed" min="0" max="4294967295" value="42"></label><label>初始观测<select id="warm"><option value="36">观测 36 天</option><option value="192">观测 192 天</option><option value="730">观测两年 · 较慢</option><option value="0">从零开始</option></select></label><p class="fine">将替换当前世界和未保存的研究进度，不影响本地存档。</p><div class="row"><button id="new" class="primary">生成世界</button><button id="dice">随机种子</button><button id="cancel">取消</button></div></dialog>
+<div id="toast" hidden role="status"></div>
+<!-- V10 -->
+</body></html>
