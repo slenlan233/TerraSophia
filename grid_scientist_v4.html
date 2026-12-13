@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮汐原野 IV · 河海之间</title>
+<style>
+:root{color-scheme:dark;--bg:#0a171a;--panel:#112427;--edge:#294044;--dim:#9bb7b6;--ink:#e5f2e9;--mint:#a3e5be;--gold:#f2cc85}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 25% 0,#152f30,transparent 65%),var(--bg);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1640px,97%);margin:auto;padding-bottom:28px}
+header,.row,.spread,nav,.controls,.tools,.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding:15px 0 13px}
+h1,h2,h3,p{margin:0}
+h1{font:600 23px Georgia,"SimSun",serif;letter-spacing:.08em}h1 em{color:var(--mint);font-size:18px}
+h2{font-size:17px}h3{font-size:14px}
+.brand{display:flex;align-items:center;gap:12px}.brand small{letter-spacing:.16em;font:11px Consolas;color:var(--mint)}
+button,input,select,a{color:inherit;font:inherit}
+button,select,input[type=number],a{border:1px solid #355054;border-radius:7px;padding:6px 11px;background:#183034;cursor:pointer;transition:background .14s}
+button:hover,select:hover,a:hover{background:#25464a;border-color:#619085}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gold)}
+button.on,.primary{color:#0c3027;font-weight:600;background:var(--mint);border-color:var(--mint)}
+button.primary:hover,button.on:hover{background:#c3f2d3;color:#10362b}nav button.on:hover{color:#10362b}
+button:disabled{opacity:.44;cursor:default}
+a{text-decoration:none}input[type=number]{width:82px;cursor:text}small,.muted,.key,label{font-size:12px;color:var(--dim)}
+b,output,.mono{font-variant-numeric:tabular-nums}
+.box{background:var(--panel);border:1px solid var(--edge);border-radius:13px;min-width:0}
+.controls{padding:10px 14px;margin-bottom:12px;gap:14px}
+.season{font-size:16px;font-weight:bold}.weather{display:flex;align-items:center;gap:9px}.weather i{font-style:normal;font-size:22px;color:var(--gold)}
+.grow{flex:1}.divide{height:26px;width:1px;background:var(--edge)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,29%,425px);gap:12px;align-items:start}
+.mapbox{padding:10px}.maphead{padding:0 2px 9px}.maphead button,.maphead select,.small{font-size:13px;padding:5px 9px}
+.stage{position:relative;overflow:hidden;border-radius:7px;background:#0c2022}
+#map{width:100%;height:auto;display:block;touch-action:none;image-rendering:pixelated;cursor:crosshair}
+.hud{position:absolute;font:12px/1.5 Consolas,"Microsoft YaHei",sans-serif;pointer-events:none;background:#0b2025df;border:1px solid #ffffff24;padding:4px 9px;border-radius:6px;bottom:9px;left:9px}
+#north{bottom:auto;top:10px;left:auto;right:10px;text-align:center;font-size:13px}
+#hover{display:none;position:absolute;background:#081c20ed;border:1px solid #537776;padding:6px 10px;border-radius:6px;pointer-events:none;font-size:12px}
+.key{padding:9px 3px;gap:12px}.key i,.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.tools{gap:5px;border-top:1px solid var(--edge);padding-top:10px}
+.tools button{padding:6px 9px;font-size:13px;display:flex;align-items:center;gap:5px}
+.tools svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#toolnote{padding:7px 2px 0;display:block}
+nav{padding:0 12px;border-bottom:1px solid var(--edge);gap:16px}
+nav button,nav button.on{padding:13px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--dim)}
+nav button.on{border-color:var(--mint);color:var(--mint)}
+.pane{padding:15px}.pane>*+*{margin-top:12px}
+.gold{color:var(--gold)}.mint{color:var(--mint)}.fine{font-size:13px;line-height:1.7;color:#b8ceca}
+.lead{background:linear-gradient(115deg,#1c3c38,#163033);border:1px solid #335651;border-radius:9px;padding:12px}
+.lead p{margin:6px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-block:1px solid var(--edge);padding:10px 0}
+.metrics b{font-size:19px;display:block;line-height:1.3;font-weight:500}
+.meter{display:grid;grid-template-columns:60px 1fr 45px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.track{background:#284145;height:6px;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;border-radius:8px}
+.meter output{text-align:right}
+.line,.entry,.task{padding:9px 0;border-bottom:1px solid var(--edge)}.line:last-child,.entry:last-child,.task:last-child{border:0}
+.entry{display:flex;align-items:baseline;gap:10px;font-size:13px}.entry time{white-space:nowrap;font-size:12px;color:var(--dim)}
+.entry button,.link{border:0;background:none;color:var(--mint);padding:0;font-size:12px;white-space:nowrap}
+.entry span{flex:1}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.bottom section{padding:15px}
+#chart{display:block;width:100%;height:130px;margin-top:6px}
+#events{max-height:192px;overflow:auto;padding-right:6px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mint)}details p{margin:8px 0}
+#manual{padding:12px 16px}
+#toast{position:fixed;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);background:#d8f2dc;color:#112c25;box-shadow:0 5px 32px #0006;padding:10px 20px;border-radius:10px;max-width:95%;width:max-content;pointer-events:none}
+.rule{border-left:3px solid var(--gold);background:#0b1c20;padding:10px 11px;font-size:14px;line-height:1.8}
+.sliders label{display:grid;grid-template-columns:65px 1fr 37px;gap:6px;margin:5px 0}.sliders input{width:100%;accent-color:var(--mint)}
+.sliders output{text-align:right}.task b{font-size:13px}
+dialog{width:min(450px,94%);border:1px solid #527674;border-radius:14px;background:#12282b;color:var(--ink);padding:22px}dialog::backdrop{background:#031014b0}dialog p{margin:12px 0 18px;white-space:pre-line}
+[hidden]{display:none!important}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.controls{gap:7px}.tools{gap:6px}.bottom{grid-template-columns:1fr}.divide{display:none}.brand{width:100%}.grow{flex:0}header{padding-top:10px}}
+@media(max-width:580px){main{width:96%}.row,.controls{gap:5px}button,select,a,input[type=number]{font-size:13px;padding:6px 8px}.mapbox{padding:6px}.tools button{padding:5px 7px}.key{gap:6px 10px}.maphead .row{gap:3px}.hud{font-size:10px;padding:2px 4px}#north{display:none}.season{font-size:14px}.controls{padding:9px}#forecast{width:100%}.pane{padding:12px}.maphead button{padding:5px 7px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#a3e5be" stroke-width="1.7"><circle cx="22" cy="22" r="20"/><path d="M4 26 16 12l7 9 6-7 11 13M9 31q6-5 13-1t13 0M13 35q4-3 10 0t8 0M13 16l4 2 2-2"/><circle cx="26" cy="9" r="2" fill="#f2cc85" stroke="none"/></svg>
+<div><h1>潮汐原野 <em>IV</em></h1><small>GRID SCIENTIST　/　河海之间</small></div></div>
+<div class="row"><select id="preset" aria-label="地貌"><option>河口森林</option><option>季风泽国</option><option>赤岩旱谷</option><option>冰川松岭</option></select>
+<label>种子 <input id="seed" type="number" value="42" min="0" max="4294967295"></label>
+<button id="new">重建</button><button id="roll" title="使用随机种子重建">⚄ 换世界</button>
+<button id="save">存档</button><button id="load">读档</button><a href="grid_scientist_v3.html" target="_blank" rel="noopener">V3 ↗</a></div>
+</header>
+<div class="controls box">
+<div class="row"><button id="play" class="primary">▶ 演化</button><button id="step">+ 1 天</button><select id="speed" aria-label="速度"><option value="850">1×</option><option value="300">3×</option><option value="100">8×</option></select><button id="undo" title="撤回最近一次干预或回到前一天">↶ 回溯</button></div>
+<div class="divide"></div><span class="season" id="date"></span><span id="weather" class="weather"></span><span id="tide"></span><span class="grow"></span><small id="forecast"></small>
+</div>
+<div class="layout">
+<section class="box mapbox">
+<div class="spread maphead">
+<div class="row"><h3 id="region"></h3><select id="layer" aria-label="图层"><option>生态全景</option><option>地势与河网</option><option>土壤水分</option><option>温度</option><option>盐分</option><option>土壤肥力</option><option>野火风险</option><option>物候分布</option><option>理论偏差</option></select></div>
+<div class="row"><button id="minus" aria-label="缩小">−</button><button id="zoom">1×</button><button id="plus" aria-label="放大">＋</button><button id="find">定位异象</button></div>
+</div>
+<div class="stage"><canvas tabindex="0" id="map" width="1152" height="768" aria-label="原野地图，可用方向键移动选区，回车使用工具"></canvas><span class="hud" id="coord"></span><span class="hud" id="north">▲<br>N</span><span id="hover"></span></div>
+<div class="key" id="legend"></div>
+<div class="tools" id="tools"></div><small id="toolnote"></small>
+</section>
+<aside class="box">
+<nav id="tabs"><button class="on">野外观察</button><button>研究站</button><button>探索手册</button></nav>
+<section class="pane" id="field"></section>
+<section class="pane" id="lab" hidden>
+<div class="spread"><h2>物候实验室</h2><select id="species" aria-label="研究物种"></select></div>
+<p id="intro" class="fine"></p>
+<div id="model"></div>
+<div class="row"><button id="sample">采集选区</button><button class="primary" id="auto">自主研究 ×12</button><button id="single">一步</button></div>
+<div class="fine" id="why"></div>
+<details id="manualLab"><summary>对照实验台 · 自定义培养条件</summary><div class="sliders" id="sliders"></div><div class="row"><button id="copy">抄录选区</button><button id="test">测量一次</button></div><p id="prediction" class="fine"></p></details>
+<div class="row"><button id="seal">提交盲测</button><button id="overlay">查看分布</button><button id="restart" class="link">重做课题</button></div>
+<p id="grade" class="fine"></p>
+<details><summary>实验记录与方法</summary><p class="fine">每块陆地都保有三种生物的休眠体。显现需要两个环境条件同时满足。培养读数有 5% 的翻转概率。研究员用野外样本和单变量对照筛选公式，按历史误差排序。盲测按无噪声真值评分。每课题有 96 次测量机会。</p><div id="history" class="fine"></div></details>
+</section>
+<section class="pane" id="book" hidden></section>
+</aside>
+</div>
+<div class="bottom">
+<section class="box"><div class="spread"><h3>流域脉搏　<small>近 96 天</small></h3><button class="link" id="csv">导出每日数据 ↓</button></div><div id="trends" class="key"></div><canvas width="720" height="150" id="chart" aria-label="植被与动物趋势"></canvas><small id="numbers"></small></section>
+<section class="box"><div class="spread"><h3>野外纪事</h3><small>点击坐标回到事件现场</small></div><div id="events"></div></section>
+</div>
+<details class="box fine" id="manual"><summary>观测指南 · 世界如何运转</summary>
+<p>三种物候生物显现后会影响次日生态。蓝星花促进牧草生长，琥珀菌回补肥力，雾灯兰在温暖多云时凝水。全景中的花丛是抽样标记，完整范围请查看物候分布。</p><p>每年 96 天，每季 24 天，潮汐以 12 天为周期。风会影响火势和播种，寒冷地区积雪，融水沿坡汇流。海水沿低岸入侵，海盐随降水淋洗。河道和外海是持续的水源。这里是简化的生态模拟，温度单位为 °C，其他环境读数多为相对指数。</p>
+<p>草地固土，树林遮阴保湿，动物会择食、繁殖、衰老。狼捕食鹿，鹿会避开狼。草木枯落和粪便补充肥力。大火烧掉植被并留下灰烬，暴雨可以扑火。留意春融、旱季、风暴潮和干雷暴。泉眼补水，盐泉渗盐，火山暖地在寒季仍有热量。</p>
+<p>先在地图点选地块，再进入研究站。野外采集和培养测量消耗课题预算，改变原野不会扣减预算。自主研究用当前原野进行取样，并在实验台上做干预。物候分布显示实际显现地点，理论偏差标出公式和原野不一致的地块。自然测试用提交时的原野快照，可能包含已采地块。独立验证请看随机培养盲测。</p>
+<p>滚轮缩放，拖动平移，点倍率复位。键盘方向键移动选区，回车使用工具，空格暂停或继续。回溯只恢复生态、纪事与地图时间，保留研究证据和探索成就。存档保存在此浏览器的本地存储，重建前请手动保存。旧版实验可从页顶打开。</p>
+</details>
+</main>
+<div id="toast" hidden role="status"></div>
+<dialog id="ask"><h2 id="question"></h2><p id="explain"></p><div class="row"><button id="yes" class="primary">确定</button><button id="no">取消</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), clamp=(v,l=0,h=1)=>Math.min(h,Math.max(l,v)), round=Math.round;
+const W=48,H=32,N=W*H, idx=(x,y)=>y*W+x, X=i=>i%W,Y=i=>Math.floor(i/W), pos=i=>'('+X(i)+', '+Y(i)+')';
+const ids=Array.from({length:N},(_,i)=>i),dirs=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+const around=ids.map(i=>dirs.map(([x,y])=>[x+X(i),y+Y(i)]).filter(([x,y])=>x>=0&&x<W&&y>=0&&y<H).map(([x,y])=>idx(x,y)));
+function hash(x){x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return (x^(x>>>16))>>>0}
+function rng(k){return ()=>hash(k=(k+0x9e3779b9)>>>0)/4294967296}
+const choice=(r,a)=>a[Math.floor(r()*a.length)],pct=v=>round(v*100)+'%', dist=(a,b)=>Math.hypot(X(a)-X(b),Y(a)-Y(b));
+function noise(x,y,k){
+ const i=Math.floor(x),j=Math.floor(y),f=t=>t*t*(3-2*t),a=f(x-i),b=f(y-j);
+ const v=(x,y)=>hash(k+Math.imul(x,73943)+Math.imul(y,19391))/4294967296;
+ return (v(i,j)*(1-a)+v(i+1,j)*a)*(1-b)+(v(i,j+1)*(1-a)+v(i+1,j+1)*a)*b;
+}
+const climates=[
+ {heat:0,rain:0,sea:0,slope:1},{heat:4,rain:.17,sea:.06,slope:.77},
+ {heat:6,rain:-.17,sea:-.045,slope:1.08},{heat:-7,rain:.04,sea:-.02,slope:1.21}
+];
+const names=['河口森林','季风泽国','赤岩旱谷','冰川松岭'],sites=['','淡水泉','盐泉','地热口'];
+let w,geo,land,clim,sel,studies,ach,found,seen,subject=0,tab=0,tool=0,undo=[],timer=null,job=null,view={x:0,y:0,z:1};
+const dayText=d=>'第 '+(1+Math.floor(d/96))+' 年 · '+'春夏秋冬'[Math.floor(d/24)%4]+' '+(d%24+1)+' 日';
+function weather(day){
+ const r=rng(w.seed^Math.imul(1+Math.floor(day/3),43189)),s=Math.sin((day-12)*Math.PI/48);
+ const q=r()-clim.rain-.06*s,kind=q<.075?'暴雨':q<.29?'细雨':q<.53?'多云':q<.84?'晴朗':q<.96?'干热风':'干雷暴';
+ const wind=Math.floor(r()*8),temp=round(18+12*s+clim.heat+6*(r()-.5)+({'暴雨':-4,'细雨':-2,'干热风':6,'干雷暴':4}[kind]||0));
+ return {kind,temp,wind,rain:kind==='暴雨'?.235:kind==='细雨'?.088:0,tide:.105+.055*Math.sin((day+2)*Math.PI/6)+clim.sea+(kind==='暴雨'?.06:0)};
+}
+function geography(){
+ const r=rng(w.seed^934561),p=r()*6.28,q=r()*6.28;
+ const river=x=>15+5*Math.sin(x*.147+p)+2.8*Math.sin(x*.32+q);
+ geo=ids.map(i=>{
+  const x=X(i),y=Y(i),d=Math.abs(y-river(x)),n=noise(x/8,y/8,w.seed),j=noise(x/3,y/3,w.seed+91);
+  const coast=5+2.4*Math.sin(y*.27+q)+2.2*Math.cos(y*.41+p);
+  const delta=x-coast,channel=d<.72+Math.max(0,14-x)*.08;
+  const z=clamp((.1+delta*.009+Math.min(d,10)*.022+(n-.45)*.42+(j-.5)*.09)*clim.slope);
+  const sea=delta<0,water=sea?2:channel?1:0;
+  return {z:sea?0:channel?.06+x*.005:clamp(Math.min(z,.055+delta*.053),.02,1),water,site:0,n:j,shore:delta,river:d};
+ });
+ land=ids.filter(i=>!geo[i].water);
+ for(const i of land){
+  const a=geo[i];a.low=around[i].filter(k=>geo[k].z<a.z).sort((k,l)=>geo[k].z-geo[l].z)[0]??i;
+  a.bank=around[i].some(k=>geo[k].water===1);
+ }
+ for(let site of [1,2,3,1,3]){
+  let spots=land.filter(i=>!geo[i].site&&geo[i].shore>4&&geo[i].river>2&&geo[i].river<13&&X(i)<46&&Y(i)>1&&Y(i)<30);
+  let i=choice(r,spots);geo[i].site=site;
+ }
+}
+function temperature(i,a){return w.sky.temp-geo[i].z*18+(geo[i].site===3?12:0)-3*a.f}
+function habitat(i){
+ const a=w.cells[i],g=geo[i];
+ return g.water===2?'外海':g.water?'河道':a.fire?'燃烧地':a.flood?'潮滩':a.snow>.18?'雪原':a.ash>.4?'火烧迹地':a.s>.45?'盐沼':a.f>.52?'密林':a.f>.25?'疏林':a.m>.77?'湿地':a.g>.36?'草甸':g.z>.72?'山岩':'旱土';
+}
+const risk=a=>a.flood||a.snow>.12?0:clamp((a.g*.64+a.f*.84)*(1.08-1.55*a.m)*(w.sky.kind==='干热风'?1.6:1.15));
+function log(text,i=-1){w.logs.unshift({day:w.day,text,i});w.logs.length=Math.min(80,w.logs.length)}
+function create(seed,preset){
+ w={seed,preset,day:0,logs:[],herd:[],data:[]};clim=climates[preset];geography();w.sky=weather(0);
+ const r=rng(seed^4312);
+ w.cells=geo.map((b,i)=>{
+  let m=clamp(.31+clim.rain*1.4+.34*b.n+.22*Math.exp(-b.river/4)-.25*b.z+(b.bank?.23:0));
+  let flood=!b.water&&b.shore<6&&b.z<w.sky.tide;
+  let f=clamp((noise(X(i)/5,Y(i)/5,seed^471)*1.5-.43)*clamp(m*2.2)*clamp(2-1.7*b.z));
+  let g=clamp((.24+.73*r())*(1-.72*f)*clamp(m*2));
+  let a={m:b.water||flood?1:m,s:b.water===2?1:b.shore<3?.52:0,n:.35+.46*r(),g:b.water||flood?0:g,f:b.water||flood?0:f,ash:0,fire:0,flood,snow:0};
+  if(!b.water&&temperature(i,a)<0)a.snow=clamp(-temperature(i,a)/22);
+  return a;
+ });
+ for(let j=0;j<37;j++)birth(choice(r,land.filter(i=>!w.cells[i].flood)),j>=32,r);
+ log('考察站建成。寻访泉眼、追踪鹿群，或进入研究站破译花期。');
+ recordDay();
+}
+function birth(i,wolf,r){w.herd.push({i,wolf,age:round(r()*34),energy:.64+r()*.29})}
+
+function animals(r){
+ const c=w.cells,live=[],occupied=new Set(),kills=[];
+ // Predators move first. Prey tracks the new predator positions.
+ const deer=w.herd.filter(a=>!a.wolf),wolves=w.herd.filter(a=>a.wolf);
+ const nearest=(i,group)=>group.reduce((d,v)=>v.dead?d:Math.min(d,dist(i,v.i)),9);
+ for(const a of [...wolves,...deer]){
+  if(a.dead)continue;
+  let best=-Infinity,next=a.i;
+  for(const i of [a.i,...around[a.i]]){
+   const t=c[i];if(geo[i].water||t.flood||t.fire||occupied.has(i))continue;
+   const score=r()*.35-.2*t.snow+(a.wolf?-nearest(i,deer)*.66:t.g+.1*t.m-.32*Math.max(0,4-nearest(i,wolves)));
+   if(score>best){best=score;next=i}
+  }
+  if(best===-Infinity&&(c[next].fire||c[next].flood))continue;
+  a.i=next;occupied.add(next);const t=c[next];a.age++;
+  if(a.wolf){
+   a.energy-=.042;
+   const prey=deer.find(b=>!b.dead&&dist(next,b.i)<=1.5);
+   if(prey&&a.energy<.68&&r()<.47){prey.dead=true;kills.push(next);a.energy+=.65;t.n=clamp(t.n+.12)}
+  }else{
+   const bite=Math.min(.145,t.g)*(1-.77*t.snow);
+   t.g-=bite;t.f*=.97;t.n=clamp(t.n+bite*.25);a.energy+=bite*.86-.066;
+  }
+  a.energy=Math.min(1.15,a.energy);
+  if(a.energy<=0||a.age>(a.wolf?180:135)){t.n=clamp(t.n+.14);continue}
+  live.push(a);
+  if(a.energy>.9&&a.age>14&&r()<(a.wolf?.035:.065)&&r()<(1-(a.wolf?wolves.length/15:deer.length/140))){
+   live.push({i:next,wolf:a.wolf,age:0,energy:.5});a.energy-=.4;
+  }
+ }
+ w.herd=live;
+ if(kills.length&&w.day%4===0)log('狼群猎获了鹿，残骸正在为土壤补充养分。',kills[0]);
+ // Open valley boundaries let small groups recolonize.
+ for(let wolf of [false,true]){
+  const n=live.filter(a=>a.wolf===wolf).length;
+  if(n<(wolf?2:9)&&(!wolf||live.length>19)&&w.day%12===0){
+   const edge=land.filter(i=>X(i)===W-1&&!c[i].fire&&c[i].g>.12);
+   if(edge.length){let i=choice(r,edge);for(let j=0;j<(wolf?1:4);j++)birth(choice(r,edge),wolf,r);log(wolf?'远山传来狼嚎，一匹狼进入流域。':'东侧山谷有新的鹿群迁入。',i)}
+  }
+ }
+}
+function evolve(){
+ const prev=w.sky,c=w.cells,active=Array(N);
+ for(const i of land){const x=read(i);active[i]=truths.map(k=>predict(k,x))}
+ w.day++;const sky=w.sky=weather(w.day),r=rng(w.seed^Math.imul(w.day,72497));
+ const runoff=new Float32Array(N),upwind=dirs[sky.wind];
+ if(sky.kind!==prev.kind&&['暴雨','干雷暴','干热风'].includes(sky.kind))log('天气转为'+sky.kind+'，'+({暴雨:'河水上涨，沿岸可能被淹。',干雷暴:'留意山火。',干热风:'水分加快蒸发。'})[sky.kind]);
+ if(w.day%24===0)log('进入'+('春夏秋冬'[Math.floor(w.day/24)%4])+'季。');
+ for(const i of land){
+  const a=c[i],g=geo[i],out=Math.max(0,a.m-.51)*.32;
+  runoff[g.low]+=out;runoff[i]-=out;
+ }
+ const next=c.slice();let fires=0,first=-1,floods=0,coast=-1;
+ for(const i of land){
+  const a=c[i],b=geo[i],ns=around[i],temp=temperature(i,a);
+  const sea=b.shore<6&&b.z<sky.tide,flood=sea||b.bank&&sky.kind==='暴雨'&&b.z<.32;
+  if(flood&&!a.flood){floods++;coast=i}
+  const melt=Math.min(a.snow,Math.max(0,temp)*.012);
+  const rain=temp>=0?sky.rain:0,snow=clamp(a.snow+sky.rain-rain-melt);
+  let moist=0,trees=0,flame=0;
+  for(const j of ns){
+   const u=c[j],wind=(X(i)-X(j))*upwind[0]+(Y(i)-Y(j))*upwind[1];
+   moist+=u.m-a.m;trees+=u.f*(wind>0?1.7:.7);
+   if(u.fire)flame+=wind>0?1.65:.48;
+  }
+  // Yesterday's phenology drives today's growth, decomposition and interception.
+  const [bloom,fungus,orchid]=active[i];
+  const dew=orchid&&temp>0&&sky.kind==='多云'?.027:0;
+  const evap=(.012+Math.max(0,temp)*.00155)*(1-.48*a.f)*(sky.rain?.35:1)*(sky.kind==='干热风'?1.6:1);
+  let m=flood?1:clamp(a.m+dew+rain+melt+runoff[i]+.029*moist+(b.bank?.054:0)+(b.site===1?.26:0)-evap*(.3+.7*a.m)-.008*a.g-.012*a.f+.012);
+  let s=sea?clamp(a.s+.23):clamp(a.s*(1-.012-.85*rain-.17*melt)+(b.site===2?.045:0));
+  const warmth=clamp((temp+3)/17)*clamp((45-temp)/16),fit=warmth*clamp(2.3*m)*clamp(1.6-m)*(1-s)*(1-snow)*(.37+.85*a.n);
+  const burn=a.fire>0&&rain<.18&&!flood;
+  let fire=burn?a.fire-1:0;
+  if(!a.fire&&!flood&&!rain&&r()<flame*risk(a)*.75){fire=2;fires++;first=i}
+  const grass=(bloom?1.32:1)*(.038+.16*a.g)*fit*(1-a.g)*(1-.83*a.f);
+  const capacity=clamp(.13+1.15*noise(X(i)/6,Y(i)/6,w.seed^471)-.38*Math.max(0,m-.74)-.3*b.z,.08,1);
+  const sapling=(trees*.0015+.00025+.066*a.f)*fit*Math.max(0,capacity-a.f)*clamp((m-.11)*4);
+  const stress=Math.max(0,.23-m)+s*.3+(flood?.45:0);
+  const loss=a.g*(.014+.24*stress+.019*(1-warmth)+.025*a.f);
+  const litter=a.f*(.005+.08*stress+.025*Math.max(0,a.f-capacity)+.025*Math.max(0,m-.86));
+  const g=burn?0:clamp(a.g+grass-loss),f=burn?a.f*.25:clamp(a.f+sapling-litter);
+  const ash=burn?1:clamp(a.ash-.032);
+  const n=clamp(a.n+.004*(1-a.n)+(.45+.31*fungus)*loss+(.73+.23*fungus)*litter+.009*ash-.26*grass-.45*sapling-.045*rain*(1-g));
+  next[i]={m,s,n,g,f,ash,fire,flood,snow};
+ }
+ w.cells=next;
+ if(sky.kind==='干雷暴'&&w.day%3===0){
+  const spots=land.filter(i=>risk(next[i])>.24);
+  if(spots.length){let i=choice(r,spots);next[i].fire=3;log('闪电击中干燥植被，山火开始蔓延。',i)}
+ }
+ if(fires>=5)log('火线随风扩散，新增 '+fires+' 处火点。',first);
+ if(floods>=8)log('潮水或河水淹没了 '+floods+' 块低地。',coast);
+ animals(r);recordDay();
+}
+function recordDay(){
+ let a={day:w.day,grass:0,trees:0,water:0,deer:0,wolf:0,fire:0};
+ for(const i of land){const t=w.cells[i];a.grass+=t.g;a.trees+=t.f;a.water+=t.m;a.fire+=+(t.fire>0)}
+ for(const k of ['grass','trees','water'])a[k]=round(a[k]*100/land.length);
+ for(const t of w.herd)a[t.wolf?'wolf':'deer']++;
+ if(w.data.at(-1)?.day===w.day)w.data.pop();
+ w.data.push(a);
+ if(w.data.length>3000)w.data.shift();
+}
+// Each station observes the same seven environmental indices as the simulator.
+const factors=['水分','温度指数','肥力','树冠','盐分','草量','坡地高度'];
+const life=[
+ {name:'蓝星花',color:'#83c8ff',hint:'花开时吸引传粉者，次日牧草生长量提高 32%。'},
+ {name:'琥珀菌',color:'#ffc061',hint:'菌盖成簇出现，促进草木枯落物分解，为土壤返还更多养分。'},
+ {name:'雾灯兰',color:'#f3acff',hint:'紫色花序能凝聚雾滴。次日多云且地温高于零度时，会向土壤补水。'}
+];
+function read(i){
+ const a=w.cells[i];
+ return [a.m,clamp((temperature(i,a)+12)/52),a.n,a.f,a.s,a.g,geo[i].z].map(x=>round(x*100));
+}
+const thresholds=[15,25,35,45,55,65,75,85];
+const terms=factors.flatMap((_,f)=>thresholds.flatMap(t=>[true,false].map(above=>({f,t,above}))));
+const bit=(t,x)=>t.above?x[t.f]>=t.t:x[t.f]<t.t;
+const phrase=t=>factors[t.f]+(t.above?' ≥ ':' < ')+t.t;
+const rules=[];
+for(const a of terms)for(const b of terms)if(a.f<b.f)rules.push([a,b]);
+const predict=(id,x)=>+(bit(rules[id][0],x)&&bit(rules[id][1],x));
+const formula=id=>rules[id].map(phrase).join(' 且 ');
+let truths;
+function mysteries(){
+ // Each species has its own family of environmental responses.
+ const r=rng(w.seed^Math.imul(w.preset+1,617341));
+ const pairs=[[[0,1],[0,3],[0,4],[0,6]],[[2,3],[0,2],[2,5],[2,6]],[[1,5],[3,6],[4,5],[1,3]]];
+ truths=pairs.map((pool,j)=>{
+  const [f,g]=choice(r,pool);
+  const family=rules.map((v,k)=>k).filter(k=>{
+   const [a,b]=rules[k];return a.f===f&&b.f===g&&a.above===(f!==4)&&b.above===(j===1?g===3:g===5&&j===2)&&a.t<=55&&b.t<=75&&!(g===2&&b.t<55)&&!(f===1&&a.t>45)&&!(g===1&&b.t<25);
+  });
+  return choice(r,family);
+ });
+}
+function study(){return {rows:[],loss:new Uint8Array(rules.length),model:null,changes:0,score:null,info:'先采集选中地块，或让研究员自行寻找有分歧的样本。'}}
+function measure(s,x,source){
+ const n=s.rows.length,r=rng(w.seed^(subject*7183+n*53657)^191031);
+ const y=predict(truths[subject],x)^+(r()<.05),old=s.model;
+ let min=999,best=0;
+ for(let k=0;k<rules.length;k++){
+  const err=s.loss[k]+=predict(k,x)^y;
+  if(err<min){best=k;min=err}
+ }
+ if(old!==null&&s.loss[old]===min)best=old;
+ s.model=best;if(old!==null&&best!==old)s.changes++;
+ s.rows.push({x,y,source});
+ s.info=source+'，读数为'+(y?'显现':'休眠')+'。'+(old===null?'形成第一个猜想。':predict(old,x)===y?'与此前预测相符。':'与此前预测冲突，已复核候选。');
+}
+function propose(s){
+ const n=s.rows.length,r=rng(w.seed^n*37847^subject*71731);
+ const min=s.model===null?0:s.loss[s.model],pool=[];
+ for(let k=0;k<rules.length;k++)if(s.loss[k]<=min+1)pool.push(k);
+ const voters=Array.from({length:90},()=>choice(r,pool));
+ let best,high=-Infinity;
+ const prev=s.rows.at(-1)?.x;
+ for(let j=0;j<72;j++){
+  const natural=j<24,i=natural?choice(r,land):-1,paired=j>=24&&j<52&&prev;
+  if(n%4===0&&!natural)break;
+  const x=natural?read(i):paired?prev.slice():factors.map(()=>Math.floor(r()*101));
+  let source=natural?'原野 '+pos(i):'独立培养';
+  if(paired){
+   const f=Math.floor(r()*7);x[f]=Math.floor(r()*101);
+   source='对照 · '+factors[f]+' '+prev[f]+' → '+x[f];
+  }
+  let yes=0,weight=0;
+  for(const k of voters){const weightK=s.loss[k]===min?1:.053;yes+=predict(k,x)*weightK;weight+=weightK}
+  const v=yes/weight;
+  const same=s.rows.filter(row=>row.x.every((a,l)=>Math.abs(x[l]-a)<7)).length;
+  const score=v*(1-v)-.36*same+(paired?.021:0)+r()*.009;
+  if(score>high){high=score;best={x,source,i}}
+ }
+ return best;
+}
+function evaluate(s){
+ const r=rng(w.seed^302941^subject*4421);
+ function report(xs){
+  let ok=0,pos=0,hit=0;
+  for(const x of xs){
+   const y=predict(truths[subject],x),p=predict(s.model,x);ok+=+(p===y);pos+=y;hit+=p*y;
+  }
+  return {acc:ok/xs.length,bal:pos&&pos<xs.length?(hit/pos+(ok-hit)/(xs.length-pos))/2:null,base:Math.max(pos,xs.length-pos)/xs.length};
+ }
+ return {day:w.day,blind:report(Array.from({length:640},()=>factors.map(()=>Math.floor(r()*101)))),real:report(land.map(read))};
+}
+// Canvas atlas
+const canvas=$('map'),ctx=canvas.getContext('2d'),T=24;
+const art=document.createElement('canvas'),ink=art.getContext('2d');
+art.width=canvas.width;art.height=canvas.height;
+let painted=true,frame=-1,markers=[],flames=[];
+const mix=(a,b,t)=>'rgb('+a.map((n,j)=>round(n+(b[j]-n)*clamp(t))).join(',')+')';
+const keys=[
+ [['#227d92','河海'],['#87ac61','草甸'],['#2c694b','树林'],['#e3f1ee','积雪'],['#ffce89','鹿'],['#b6adbd','狼'],['#74f6ed','泉眼 / 地热']],
+ [['#b9d48f','低地'],['#866756','高山']],
+ [['#ae754a','干燥'],['#43d6e5','饱和']],
+ [['#97d6f9','−12°C'],['#e5673b','40°C']],
+ [['#285d54','淡'],['#ffbcdd','咸']],
+ [['#5a4947','贫瘠'],['#a6e370','肥沃']],
+ [['#284747','低风险'],['#ff5028','高风险']],
+ [],[['#76c29a','正确显现'],['#ff9c47','漏判'],['#df8cf8','误判'],['#273e3e','正确休眠']]
+];
+function legend(items){return items.map(([color,name])=>'<span><i style="background:'+color+'"></i>'+name+'</span>').join('')}
+function rect(g,x,y,width,height,color){g.fillStyle=color;g.fillRect(round(x),round(y),width,height)}
+function pine(g,x,y,size,snow){
+ const dark=snow?'#476b69':'#1d503e',mid=snow?'#afccbf':'#317254',tip=snow?'#effafa':'#659e65';
+ rect(g,x-5,y-2,13,4,'#122f304d');rect(g,x-1,y-7,3,8,'#745335');
+ for(let h=0;h<3;h++){
+  const d=size-h*2,Y=y-4-h*4;
+  rect(g,x-d,Y-3,2*d+1,4,dark);rect(g,x-d+2,Y-6,2*d-3,4,mid);
+  rect(g,x-d+2,Y-4,d-1,3,tip);
+ }
+ rect(g,x-1,y-20,3,5,tip);
+}
+function crystal(g,x,y,color){
+ rect(g,x-1,y-7,3,15,'#102b33');rect(g,x-7,y-1,15,3,'#102b33');
+ for(let n=-5;n<=5;n++){let d=5-Math.abs(n);rect(g,x-d,y+n,2*d+1,1,color)}
+ rect(g,x-1,y-1,3,3,'#193742');
+}
+function paint(){
+ const g=ink,layer=$('layer').selectedIndex,s=studies[subject];
+ markers=[];flames=[];
+ $('legend').innerHTML=legend(layer===7?[[life[subject].color,life[subject].name+'显现'],['#233b3e','休眠']]:keys[layer]);
+ for(const i of ids){
+  const a=w.cells[i],b=geo[i],x=X(i)*T,y=Y(i)*T,r=rng(i*7789+w.seed);
+  let color;
+  if(b.water||(!layer&&a.flood)){
+   color=b.water===2?mix([19,78,107],[56,154,153],1+b.shore/9+b.n*.2):b.water?'#359ca5':'#63a69a';
+   rect(g,x,y,T,T,color);
+   for(let v=0;v<3;v++)rect(g,x+15*r(),y+21*r(),3+round(5*r()),1,'#b5ffef40');
+   if(geo[i+1]?.water===0&&X(i)<W-1)rect(g,x+21,y,3,24,'#a4e3cd99');
+   continue;
+  }
+  if(layer){
+   const t=read(i);
+   color=[null,mix([193,219,137],[115,81,79],b.z),mix([174,117,74],[51,208,220],a.m),mix([138,208,244],[232,91,46],t[1]/100),mix([40,93,84],[255,188,221],a.s),mix([90,73,71],[166,227,112],a.n),mix([40,71,71],[255,80,40],risk(a))][layer];
+   if(layer>=7){
+    const real=predict(truths[subject],t),guess=s.model===null?0:predict(s.model,t);
+    color=layer===7?(real?life[subject].color:'#233b3e'):keys[8][real?(guess?0:1):(guess?2:3)][0];
+   }
+   rect(g,x,y,T,T,color);rect(g,x,y,24,1,'#10242618');rect(g,x,y,1,24,'#10242618');
+   continue;
+  }
+  const season=Math.floor(w.day/24)%4;
+  const soil=a.s>.42?[191,170,143]:b.z>.68?[151,139,113]:[185,158,97];
+  const green=[[129,177,89],[109,161,73],[188,150,67],[123,142,99]][season];
+  color=mix(soil,green,clamp(a.g*1.35+.15+b.n*.19));
+  if(a.m>.72)color=mix(green,[65,135,108],(a.m-.72)*3.5);
+  if(a.f>.28)color=mix(green,[53,104,69],a.f*.95);
+  if(a.ash>.1)color=mix([146,131,101],[69,64,61],a.ash);
+  if(a.snow>.08)color=mix([173,191,170],[234,246,244],a.snow*1.9);
+  rect(g,x,y,T,T,color);
+  for(let k=0;k<8;k++)rect(g,x+20*r(),y+21*r(),2+round(2*r()),2,k%2?'#fff9bd26':'#203f3120');
+  if(a.g>.25&&a.snow<.18)for(let j=0;j<4*a.g;j++){
+   const xx=x+3+16*r(),yy=y+5+16*r();
+   rect(g,xx,yy-3,2,4,'#345e3966');rect(g,xx+2,yy-5,1,4,'#f1e7a266');
+  }
+  if(b.z>.68&&a.f<.43){
+   rect(g,x+3,y+14,16,4,'#55594e');rect(g,x+6,y+9,10,6,'#878879');rect(g,x+9,y+5,5,8,'#b9b5a2');
+   rect(g,x+8,y+8,5,2,'#e5e3d2');
+  }
+ }
+ if(layer===0)for(const i of land){
+  const a=w.cells[i],b=geo[i],x=X(i)*T,y=Y(i)*T,r=rng(w.seed^i*9137);
+  if(a.flood)continue;
+  if(a.f>.25&&r()<a.f*1.8){
+   if(a.f>.6)pine(g,x+6,y+16,6,a.snow>.15);
+   pine(g,x+10+round(r()*8),y+22,7,a.snow>.15);
+  }
+  if(a.fire)flames.push(i);
+  if(b.site){crystal(g,x+12,y+10,['','#74f6ed','#fff3dc','#ff9962'][b.site]);continue}
+  if(a.fire||a.snow>.32)continue;
+  if(r()<.21){
+   const t=read(i),k=life.findIndex((v,j)=>predict(truths[j],t)&&r()<.68);
+   if(k>=0){
+    for(let h=0;h<3;h++){let xx=x+3+round(r()*14),yy=y+5+round(r()*16);rect(g,xx,yy,2,4,'#33603a');rect(g,xx-1,yy-2,4,3,life[k].color);rect(g,xx,yy-3,2,2,'#fffbe1')}
+   }
+  }
+ }
+ if(layer===0)markers=ids.filter(i=>geo[i].water&&hash(i)%4===0);
+ painted=false;
+}
+function drawAnimal(a,phase){
+ const g=ctx,x=X(a.i)*T+12,y=Y(a.i)*T+15-(phase%6===a.i%6?2:0),wolf=a.wolf;
+ const body=wolf?'#656277':'#d68e49',hi=wolf?'#c1becd':'#ffd18c';
+ rect(g,x-8,y+2,16,4,'#15282560');
+ for(const k of [-5,3])rect(g,x+k,y,2,6,'#302f31');
+ rect(g,x-7,y-6,13,8,'#383133');rect(g,x-6,y-6,11,6,body);rect(g,x-5,y-6,9,2,hi);
+ rect(g,x+3,y-10,6,8,body);rect(g,x+4,y-12,2,4,'#463b36');rect(g,x+7,y-9,2,2,'#0d2027');
+ rect(g,x+7,y-6,4,3,hi);rect(g,x-9,y-7,wolf?5:3,3,hi);
+ if(!wolf){rect(g,x+1,y-15,2,6,'#f9e5c2');rect(g,x-1,y-13,4,2,'#f9e5c2')}
+}
+function draw(phase=0){
+ if(painted)paint();
+ const z=view.z,g=ctx;g.imageSmoothingEnabled=false;
+ g.setTransform(z,0,0,z,-view.x*z,-view.y*z);
+ g.drawImage(art,0,0);
+ for(const i of markers)rect(g,X(i)*T+(phase+i)%14,Y(i)*T+10,9,2,'#bafff975');
+ if(!$('layer').selectedIndex){
+  for(const a of w.herd)drawAnimal(a,phase);
+  for(const i of flames){
+   const x=X(i)*T+5,y=Y(i)*T+18;
+   rect(g,x,y-10,14,13,'#e84a1f');rect(g,x+5,y-16-(i+phase)%5,6,17,'#ff892c');rect(g,x+4,y-6,6,8,'#ffe779');
+  }
+  if(w.sky.rain){
+   const r=rng(185);for(let j=0;j<(w.sky.rain>.1?285:100);j++){
+    const x=r()*1152,y=(r()*768+phase*12)%768;
+    rect(g,x,y,2,w.sky.temp<=2?2:8,'#dbfbff77');
+   }
+  }
+ }
+ const x=X(sel)*T,y=Y(sel)*T;
+ g.strokeStyle='#172729';g.lineWidth=4/z;g.strokeRect(x,y,T,T);
+ g.strokeStyle='#fff1a1';g.lineWidth=2/z;g.strokeRect(x,y,T,T);
+ g.setTransform(1,0,0,1,0,0);
+}
+function camera(z,x=X(sel)*T+12,y=Y(sel)*T+12,fx=.5,fy=.5){
+ z=clamp(z,1,5);view={z,x:clamp(x-1152*fx/z,0,1152-1152/z),y:clamp(y-768*fy/z,0,768-768/z)};
+ $('zoom').textContent=z+'×';draw();
+}
+function screen(e){
+ const b=canvas.getBoundingClientRect(),fx=clamp((e.clientX-b.left)/b.width,0,.999999),fy=clamp((e.clientY-b.top)/b.height,0,.999999);
+ const x=fx*1152/view.z+view.x,y=fy*768/view.z+view.y;
+ return {x,y,fx,fy,i:idx(Math.floor(x/T),Math.floor(y/T))};
+}
+const kit=[
+ ['探查','M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0M14 14l6 6','点选地块查看环境。滚轮缩放，拖动平移。金框是当前样本。'],
+ ['降雨','M5 14a4 4 0 0 1 1-8 6 6 0 0 1 11 1 4 4 0 0 1 1 7ZM8 17l-1 3m6-3-1 3m6-3-1 3','局部补水，淋洗盐分，扑灭明火。'],
+ ['造林','M12 2 5 12h3l-4 6h16l-4-6h3ZM12 18v4','栽种小片树林。留意遮阴和土壤湿度的变化。'],
+ ['播草','M12 21Q11 8 2 8q0 10 10 10m0-3Q11 4 22 3q0 11-10 12','播种牧草，为鹿群提供食物。'],
+ ['堆肥','M3 17q9-14 18 0v3H3ZM12 10V4m0 4-5-4m5 4 5-4','增加土壤养分。观察肥力是否足以改变物候。'],
+ ['引盐','M12 2 4 12a8 8 0 0 0 16 0ZM9 14h6m-3-3v6','模拟海水倒灌。盐分会抑制植物生长。'],
+ ['引火','M12 2q8 8 8 13a8 8 0 0 1-16 0q0-4 3-7l2 4q4-3 3-10Z','在干燥地块引燃野火。火沿风势蔓延，烧后留下灰烬。'],
+ ['防火带','M3 7h18M3 17h18M7 7 3 14m10-7-6 10M19 7l-6 10m8-5-3 5','清除周围草木与明火，阻断火势。'],
+ ['放鹿','M7 8 3 4m4 4V2m10 6 4-4m-4 4V2M5 9h14l-4 11H9Z','在选中陆地放入三只鹿。'],
+ ['放狼','M4 3 10 8h4l6-5-1 12-7 6-7-6ZM8 12l2 1m6-1-2 1','在选中陆地放入一匹狼。']
+];
+$('tools').innerHTML=kit.map(([name,path])=>'<button><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+name+'</button>').join('');
+let toastId;
+function say(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,3400)}
+function ask(title,msg,action){
+ pause();stopLab();$('question').textContent=title;$('explain').textContent=msg;
+ $('yes').onclick=()=>{$('ask').close();action()};$('no').onclick=()=>$('ask').close();$('ask').showModal();
+}
+function chooseTool(n){
+ tool=n;[...$('tools').children].forEach((v,j)=>v.classList.toggle('on',n===j));$('toolnote').textContent=kit[n][2];
+}
+[...$('tools').children].forEach((v,j)=>v.onclick=()=>chooseTool(j));
+function snapshot(){
+ // Cell objects are replaced on the next day. Manual edits clone their targets.
+ undo.push({...w,herd:w.herd.map(a=>({...a})),cells:w.cells.slice(),logs:w.logs.slice(),data:w.data.slice()});
+ if(undo.length>48)undo.shift();
+}
+function intervene(i){
+ if(geo[i].water||w.cells[i].flood){say('请选择未被淹没的陆地。');return}
+ if(tool===6&&risk(w.cells[i])<.1){say('此处太湿或燃料不足。切到野火风险图，寻找橙红色区域。');return}
+ if(tool>=8&&(w.herd.length>=270||w.cells[i].fire)){say('动物容量已满或地块正在燃烧。');return}
+ snapshot();ach.tools++;
+ if(tool>=8){
+  const r=rng(w.day+w.seed+w.herd.length);
+  for(let j=0;j<(tool===8?3:1);j++)birth(i,tool===9,r);
+ }else for(const j of tool===6?[i]:[i,...around[i]]){
+  if(geo[j].water||w.cells[j].flood)continue;
+  const a=w.cells[j]={...w.cells[j]};
+  if(tool===1){a.m=1;a.s*=.4;a.fire=0}
+  if(tool===2)a.f=clamp(a.f+.48);
+  if(tool===3)a.g=clamp(a.g+.65);
+  if(tool===4)a.n=clamp(a.n+.5);
+  if(tool===5){a.s=clamp(a.s+.65);a.m=clamp(a.m+.29)}
+  if(tool===6)a.fire=3;
+  if(tool===7){a.fire=a.g=a.f=0}
+ }
+ log('人工干预 · '+kit[tool][0],i);recordDay();
+}
+function visit(i,center=false,act=false){
+ sel=i;
+ if(act&&tool)intervene(i);
+ const s=geo[i].site;
+ if(s&&!found.includes(s)){found.push(s);say('发现特殊地貌 · '+sites[s])}
+ if(!geo[i].water)life.forEach((l,j)=>{
+  if(predict(truths[j],read(i))&&!seen.includes(j)){seen.push(j);say('首次记录 · '+l.name)}
+ });
+ if(center||view.z>1&&(X(i)*T<view.x||Y(i)*T<view.y||(X(i)+1)*T>view.x+1152/view.z||(Y(i)+1)*T>view.y+768/view.z))camera(view.z);
+ if(act&&tab===2)switchTab(0);
+ refresh();
+}
+let drag=null;
+canvas.onpointerdown=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);drag={...view,px:e.clientX,py:e.clientY,moved:false};$('hover').style.display='none'};
+canvas.onpointermove=e=>{
+ const b=canvas.getBoundingClientRect();
+ if(drag){
+  const dx=e.clientX-drag.px,dy=e.clientY-drag.py;
+  if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
+  if(drag.moved)camera(view.z,drag.x-dx*1152/b.width/view.z,drag.y-dy*768/b.height/view.z,0,0);
+  return;
+ }
+ const {i}=screen(e),h=$('hover');h.style.display='block';h.textContent=pos(i)+' '+(sites[geo[i].site]||habitat(i))+' · 水分 '+pct(w.cells[i].m);
+ h.style.left=clamp(e.clientX-b.left+14,3,b.width-h.offsetWidth-3)+'px';h.style.top=Math.max(3,e.clientY-b.top-39)+'px';
+};
+canvas.onpointerup=e=>{if(drag&&!drag.moved)visit(screen(e).i,false,true);drag=null};
+canvas.onpointercancel=()=>drag=null;canvas.onpointerleave=()=>$('hover').style.display='none';
+canvas.onwheel=e=>{e.preventDefault();const a=screen(e);camera(view.z-Math.sign(e.deltaY),a.x,a.y,a.fx,a.fy)};
+$('plus').onclick=()=>camera(view.z+1);$('minus').onclick=()=>camera(view.z-1);$('zoom').onclick=()=>camera(1);
+canvas.onkeydown=e=>{
+ const k=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key);
+ if(k!==-1){e.preventDefault();const [x,y]=dirs[k*2];visit(idx(clamp(X(sel)+x,0,W-1),clamp(Y(sel)+y,0,H-1)))}
+ if(e.key==='Enter')visit(sel,false,true);
+};
+function switchTab(t){
+ tab=t;[...$('tabs').children].forEach((b,j)=>{b.classList.toggle('on',j===t);$(['field','lab','book'][j]).hidden=j!==t});
+ if(t!==1)stopLab();if(t===1)pause();refresh();
+}
+[...$('tabs').children].forEach((b,j)=>b.onclick=()=>switchTab(j));
+const meter=(title,v,color)=>'<div class="meter"><span>'+title+'</span><div class="track"><i style="display:block;width:'+pct(v)+';background:'+color+'"></i></div><output>'+pct(v)+'</output></div>';
+const stats=rows=>'<div class="metrics">'+rows.map(([value,title])=>'<div><b>'+value+'</b><small>'+title+'</small></div>').join('')+'</div>';
+function renderField(){
+ const a=w.cells[sel],g=geo[sel],t=read(sel),near=w.herd.filter(v=>dist(v.i,sel)<3.5),sprouts=life.filter((l,j)=>predict(truths[j],t));
+ const hint=g.site===1?'淡水从岩缝涌出，在旱季也能补给土壤。':g.site===2?'地下盐泉持续渗出，周围草木的生长受到抑制。':g.site===3?'地热让这里比同海拔的地块温暖 12°C。':a.fire?'正有明火！试试在下风方向开辟防火带。':a.flood?'海潮或暴雨暂时淹没这块低地。退水后留意盐分。':a.ash>.15?'灰烬正在补充养分。记录草木重新长出的时间。':a.snow>.12?'积雪储存了水分，回暖后会向低处汇流。':a.s>.4?'土壤盐分偏高，试试降雨淋洗。':a.m<.25?'地表缺水，留意野火风险和鹿群迁移。':a.f>.38?'树冠减慢水分蒸发，同时遮蔽了林下草地。':'附近草木为鹿群提供食物，狼群会追踪它们。';
+ const wildlife=near.filter(a=>a.wolf).length;
+ $('field').innerHTML='<div class="spread"><h2>'+(sites[g.site]||habitat(sel))+'</h2><small>样方 '+pos(sel)+'</small></div>'+
+ (g.water?'<p class="fine">'+(g.water===1?'河道是持续补水的淡水源。暴雨时附近低地可能被淹没。':'海水从西侧进入河口。潮水反复淹没低岸，盐分会逐渐积累。')+' 点选岸边陆地开始研究。</p>':
+ stats([[round(temperature(sel,a))+'°C','地表温度'],[round(g.z*1800)+' m','海拔'],[pct(risk(a)),'火险']])+
+ '<div>'+meter('土壤水分',a.m,'#64c6dd')+meter('肥力',a.n,'#c6ac77')+meter('盐分',a.s,'#e6a0c9')+meter('草量',a.g,'#b6d681')+meter('树冠',a.f,'#69c493')+meter('积雪',a.snow,'#cfedfc')+'</div>'+
+ '<p class="fine">'+hint+'</p>'+
+ '<div class="line spread"><span>附近动物</span><span class="gold">鹿 '+(near.length-wildlife)+'　狼 '+wildlife+'</span></div>'+
+ '<h3>物候记录</h3><div>'+life.map((l,j)=>'<div class="spread line"><span><i class="dot" style="background:'+l.color+'"></i>'+l.name+'　<small>'+(sprouts.includes(l)?'显现':'休眠')+'</small></span><button class="link" data-study="'+j+'">研究 →</button></div>').join('')+'</div>')+
+ '<div class="lead"><h3 class="mint">下一次考察</h3><p class="fine">'+(found.length<3?'寻找菱形标记的淡水泉、盐泉与地热口。观察三类地点怎样改变周围生态。':'比较不同地貌的生物分布，尝试在 96 次读数内找出显现规律。')+'</p><button class="small" data-find>追踪异象</button> <button class="small" data-book>探索进度</button></div>';
+}
+function anomaly(){
+ const current=studies[subject],matches=land.filter(i=>w.cells[i].fire),newSite=land.filter(i=>geo[i].site&&!found.includes(geo[i].site));
+ let group=newSite.length?newSite:matches.length?matches:land.filter(i=>current.model!==null&&predict(current.model,read(i))!==predict(truths[subject],read(i)));
+ if(!group.length)group=land.filter(i=>life.some((l,j)=>!seen.includes(j)&&predict(truths[j],read(i))));
+ if(!group.length)group=land.filter(i=>geo[i].site||w.cells[i].ash>.2||risk(w.cells[i])>.4);
+ let i=group.find(i=>i>sel)??group[0]??land[0];
+ pause();chooseTool(0);$('layer').selectedIndex=0;switchTab(0);visit(i,true);camera(Math.max(view.z,2));say('已定位 '+(sites[geo[i].site]||habitat(i))+' '+pos(i));
+}
+$('find').onclick=anomaly;
+function renderBook(){
+ const tasks=[
+ ['走遍三类泉源',found.length,3,'寻找菱形地标，点击记录。'],
+ ['三色物候志',seen.length,3,'查看物候分布，点选显现地块。'],
+ ['改变栖息地',ach.tools,3,'用地图工具做三次人工干预。'],
+ ['四季考察',ach.days,96,'让流域经历完整的一年。'],
+ ['破译物候',ach.solved.length,3,'三个课题的独立盲测平衡正确率均达到 95%。']
+ ];
+ $('book').innerHTML='<div class="spread"><h2>流域考察清单</h2><b class="mint">'+tasks.filter(t=>t[1]>=t[2]).length+' / 5</b></div><div>'+tasks.map(([name,n,total,msg])=>'<div class="task"><div class="spread"><b>'+name+'</b><span class="mint">'+(n>=total?'✓ 已完成':n+' / '+total)+'</span></div><small>'+msg+'</small></div>').join('')+'</div>'+
+ '<h3>特殊地貌</h3>'+sites.slice(1).map((v,j)=>'<div class="spread"><span>'+v+'</span>'+(found.includes(j+1)?'<button class="link" data-site="'+(j+1)+'">定位 ↗</button>':'<small>未发现</small>')+'</div>').join('')+
+ '<h3>物候图鉴</h3>'+life.map((l,j)=>'<div class="spread"><span style="color:'+l.color+'">'+l.name+'</span><small>'+(seen.includes(j)?'已见':'未见')+'</small><button class="link" data-study="'+j+'">'+(ach.solved.includes(j)?'已破译':'研究')+' →</button></div>').join('')+
+ '<div class="lead fine"><b>自由挑战 · 火后重生</b><p>在旱谷找一片高火险林地。分别尝试自然恢复与人工复绿，回溯到同一天比较两条路径。</p><button class="small" data-find>寻找异象</button></div>';
+}
+document.addEventListener('click',e=>{
+ const d=e.target.dataset;if(!d)return;
+ if('study'in d){changeSubject(+d.study);switchTab(1)}
+ if('find'in d)anomaly();if('book'in d)switchTab(2);
+ if('site'in d||'goto'in d){pause();chooseTool(0);switchTab(0);visit('goto'in d?+d.goto:land.find(i=>geo[i].site===+d.site),true);camera(Math.max(2,view.z))}
+});
+$('species').innerHTML=life.map(l=>'<option>'+l.name+'</option>').join('');
+$('sliders').innerHTML=factors.map(f=>'<label>'+f+'<input type="range" min="0" max="100"><output></output></label>').join('');
+const sliders=[...$('sliders').querySelectorAll('input')],values=()=>sliders.map(el=>+el.value);
+function preview(x=values()){
+ sliders.forEach((el,i)=>{el.value=x[i];el.nextElementSibling.textContent=x[i]});
+ const id=studies[subject].model;
+ $('prediction').textContent='温度指数 '+x[1]+' ≈ '+round(x[1]*.52-12)+'°C。'+(id===null?'暂无公式。':'当前公式预测'+(predict(id,x)?'显现':'休眠')+'。');
+}
+$('sliders').oninput=()=>preview();
+function changeSubject(j){
+ stopLab();subject=j;$('species').selectedIndex=j;preview(read(sel));painted=true;
+}
+$('species').onchange=()=>{changeSubject($('species').selectedIndex);refresh()};
+function renderLab(){
+ const s=studies[subject],l=life[subject],n=s.rows.length,done=!!s.score||n>=96;
+ $('intro').innerHTML='<span style="color:'+l.color+'">'+l.hint+'</span> 样方 '+pos(sel)+' · '+(geo[sel].water?'水域不可采集':predict(truths[subject],read(sel))?'显现':'休眠');
+ const model=s.model===null?'尚无假说':formula(s.model);
+ $('model').innerHTML=stats([[n+' / 96','已测量'],[s.changes,'修订'],[s.model===null?rules.length:s.loss.filter(x=>x===s.loss[s.model]).length,'并列最优']])+
+ '<div class="rule">'+model+'</div><small>全部指标取 0–100。'+(n?'当前公式与 '+s.loss[s.model]+' 条读数不符。':'猜想由两个条件组成。')+'</small>';
+ $('why').textContent=s.info;
+ $('auto').textContent=job?'停止':'自主研究 ×12';
+ for(const name of ['single','sample','test','auto','seal'])$(name).disabled=(name==='seal'?!!s.score||!n:done)&&!(job&&name==='auto')||!!job&&name!=='auto'||name==='sample'&&!!geo[sel].water;
+ $('history').innerHTML=s.rows.slice().reverse().map((v,j)=>'<div class="line">'+(n-j)+' · '+v.source+' → '+(v.y?'显现':'休眠')+'<br><small>'+v.x.map((x,i)=>factors[i]+x).join(' · ')+'</small></div>').join('');
+ const report=m=>pct(m.acc)+' · 平衡 '+(m.bal===null?'—':pct(m.bal))+' · 多数类 '+pct(m.base);
+ $('grade').innerHTML=s.score?'<b class="gold">真实规律</b><br>'+formula(truths[subject])+'<br>独立培养 640 组　'+report(s.score.blind)+'<br>第 '+s.score.day+' 天原野　'+report(s.score.real)+'<br><small>平衡正确率对显现和休眠等权，缺一类时显示 —。</small>':'提交后揭晓规律。可切换「理论偏差」找反例。';
+ preview();
+}
+function stopLab(){clearInterval(job);job=null}
+function runLab(mode){
+ const s=studies[subject];if(s.score||s.rows.length>=96)return;
+ const experiment=mode==='auto'?propose(s):mode==='field'?{x:read(sel),source:'选区 '+pos(sel)}:{x:values(),source:'人工培养'};
+ measure(s,experiment.x,experiment.source);
+ if(experiment.i>=0){sel=experiment.i;if(view.z>1)camera(view.z)}
+ preview(experiment.x);
+ if(s.rows.length>=96)stopLab();
+ refresh();
+}
+$('auto').onclick=()=>{
+ if(job){stopLab();renderLab();return}
+ pause();let n=0;job=setInterval(()=>{if(++n===12)stopLab();runLab('auto')},160);renderLab();
+};
+$('sample').onclick=()=>runLab('field');$('test').onclick=()=>runLab('manual');$('single').onclick=()=>runLab('auto');
+$('copy').onclick=()=>geo[sel].water?say('请先选择陆地。'):preview(read(sel));
+$('overlay').onclick=()=>{$('layer').selectedIndex=7;refresh()};
+$('seal').onclick=()=>ask('提交 '+life[subject].name+' 的理论？','当前公式将冻结并揭晓真相。你可以另开课题重新实验。',()=>{
+ const s=studies[subject];s.score=evaluate(s);if(s.score.blind.bal>=.95&&!ach.solved.includes(subject))ach.solved.push(subject);
+ log(life[subject].name+' 完成盲测，平衡正确率 '+pct(s.score.blind.bal)+'。');$('layer').selectedIndex=8;refresh();
+});
+$('restart').onclick=()=>ask('重做当前课题？','本课题的读数与公式将重置，生态和探索成就保留。',()=>{studies[subject]=study();$('layer').selectedIndex=7;refresh()});
+$('layer').onchange=()=>{if($('layer').selectedIndex===8&&studies[subject].model===null){say('还没有公式，请先在研究站测量。');$('layer').selectedIndex=7}refresh()};
+function trend(){
+ const colors=['#add37e','#56c299','#6dc8eb','#f3c384','#cdb6ea'],series=['grass','trees','water','deer','wolf'];
+ const d=w.data.slice(-96),last=d.at(-1),g=$('chart').getContext('2d');
+ $('trends').innerHTML=legend(['草量','树冠','水分','鹿','狼'].map((name,j)=>[colors[j],name+' '+last[series[j]]+(j<3?'%':'')]));
+ $('numbers').textContent='左轴为陆地均值，右轴为动物数量　·　火点 '+last.fire+'　·　世界种子 '+w.seed;
+ g.clearRect(0,0,720,150);g.font='14px Consolas';g.fillStyle='#94b4b2';
+ const peak=Math.max(60,Math.ceil(Math.max(...d.map(v=>v.deer),...d.map(v=>v.wolf))/20)*20);
+ for(let j=0;j<3;j++){const y=12+j*61;rect(g,44,y,636,1,'#2c4749');g.fillText((100-50*j)+'%',1,y+5);g.fillText(peak*(1-.5*j),686,y+5)}
+ for(let j=0;j<series.length;j++){
+  g.beginPath();g.strokeStyle=colors[j];g.lineWidth=2.4;
+  d.forEach((a,k)=>{const x=44+k*636/95,y=134-122*a[series[j]]/(j<3?100:peak);if(k)g.lineTo(x,y);else g.moveTo(x,y);if(k===d.length-1)rect(g,x-2,y-2,5,5,colors[j])});g.stroke();
+ }
+}
+function refresh(){
+ const sky=w.sky;
+ if($('layer').selectedIndex===8&&studies[subject].model===null)$('layer').selectedIndex=7;
+ $('region').textContent=names[w.preset];$('date').textContent=dayText(w.day);
+ $('weather').innerHTML='<i>'+({'暴雨':'☂','细雨':'☂','晴朗':'☀','干热风':'♨','干雷暴':'ϟ','多云':'☁'})[sky.kind]+'</i>'+(sky.rain&&sky.temp<1?'降雪':sky.kind)+' '+sky.temp+'°C　风向 '+'→↘↓↙←↖↑↗'[sky.wind];
+ $('tide').textContent='潮位 '+pct(sky.tide);$('forecast').textContent='未来三天　'+[1,2,3].map(j=>{const v=weather(w.day+j);return v.rain&&v.temp<1?'降雪':v.kind}).join(' / ');
+ $('coord').textContent=pos(sel)+'　'+habitat(sel)+'　·　'+(geo[sel].water?'水域':round(temperature(sel,w.cells[sel]))+'°C');
+ $('undo').disabled=!undo.length;
+ if(tab===0)renderField();else if(tab===1)renderLab();else renderBook();
+ $('events').innerHTML=w.logs.map(v=>'<div class="entry"><time>日 '+v.day+'</time><span>'+v.text+'</span>'+(v.i<0?'':'<button data-goto="'+v.i+'">'+pos(v.i)+' ↗</button>')+'</div>').join('');
+ trend();painted=true;draw();
+}
+function tick(){snapshot();evolve();ach.days=Math.max(ach.days,w.day);refresh()}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='▶ 演化'}
+function play(){
+ if(timer){pause();return}
+ stopLab();if(tab===1)renderLab();timer=setInterval(tick,+$('speed').value);$('play').textContent='Ⅱ 暂停';
+}
+$('play').onclick=play;$('step').onclick=()=>{pause();tick()};$('speed').onchange=()=>{if(timer){pause();play()}};
+$('undo').onclick=()=>{if(!undo.length)return;pause();stopLab();w=undo.pop();refresh();say('已回溯生态，保留课题和探索记录。')};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!$('ask').open&&['BODY','CANVAS'].includes(e.target.tagName)){e.preventDefault();play()}});
+function setup(){
+ pause();stopLab();undo=[];chooseTool(0);$('layer').selectedIndex=0;$('seed').value=w.seed;$('preset').selectedIndex=w.preset;
+ changeSubject(subject);view={x:0,y:0,z:1};$('zoom').textContent='1×';switchTab(0);
+}
+function start(seed,preset){
+ create(seed,preset);mysteries();sel=land.find(i=>X(i)===22&&Y(i)>11&&geo[i].bank)??land[0];
+ studies=life.map(study);subject=0;ach={days:0,tools:0,solved:[]};found=[];seen=[];setup();
+}
+function rebuild(random){
+ const seed=random?crypto.getRandomValues(new Uint32Array(1))[0]:Number($('seed').value)>>>0,preset=$('preset').selectedIndex;
+ const action=()=>start(seed,preset);
+ if(w.day||ach.tools||studies.some(s=>s.rows.length)||found.length||seen.length)ask('生成新世界？','当前进度将被替换。已有的本地存档会保留。',action);else action();
+}
+$('new').onclick=()=>rebuild(false);$('roll').onclick=()=>rebuild(true);
+const key='grid_scientist_v4_1';
+$('save').onclick=()=>{
+ const action=()=>{
+  try{
+   localStorage.setItem(key,JSON.stringify({w,sel,subject,studies:studies.map(({loss,...s})=>s),ach,found,seen}));
+   say('已保存 · '+names[w.preset]+' · '+dayText(w.day));
+  }catch{say('浏览器本地存储不可用或空间不足。')}
+ };
+ try{if(localStorage.getItem(key))ask('覆盖已有存档？','将当前世界和课题存入本地唯一的存档位。',action);else action()}catch{say('浏览器未开放本地存储。')}
+};
+$('load').onclick=()=>{
+ try{
+  const data=JSON.parse(localStorage.getItem(key));if(!data){say('尚无本地存档。');return}
+  ask('恢复 '+names[data.w.preset]+' · '+dayText(data.w.day)+'？','未保存的变化将被替换。',()=>{
+   ({w,sel,subject,studies,ach,found,seen}=data);clim=climates[w.preset];geography();mysteries();
+   for(const s of studies){s.loss=new Uint8Array(rules.length);for(const v of s.rows)for(let k=0;k<rules.length;k++)s.loss[k]+=predict(k,v.x)^v.y}
+   setup();say('已恢复存档。');
+  });
+ }catch{say('无法读取本地存档。')}
+};
+$('csv').onclick=()=>{
+ const rows=['seed,preset,day,grass_pct,canopy_pct,moisture_pct,deer,wolves,fire_cells',...w.data.map(v=>[w.seed,names[w.preset],v.day,v.grass,v.trees,v.water,v.deer,v.wolf,v.fire].join(','))];
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download='estuary-'+w.seed+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),8000);
+};
+start(42,0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden)draw(++frame)},220);
+</script>
+</body>
+</html>
