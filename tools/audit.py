@@ -19,7 +19,7 @@ for oid,name in objects.items():
  content=p.stdout.read(int(size));p.stdout.read(1)
  if kind!=b'blob':continue
  if deny.search(name) or len(content)>20_000_000:bad.add(name)
- if name.endswith(b'.jpg'):continue
+ if name.endswith((b'.jpg',b'.png')):continue
  for m in rx.finditer(content):
   if m[0].isdigit() and (name.endswith(b'.json') or name.startswith(b'history/')):continue # numerical traces
   bad.add(name);break

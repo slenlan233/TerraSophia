@@ -1,0 +1,12 @@
+v1|从 81 个格子开始。改动中心格旁边的几个格子，看看研究员会选哪一次实验来猜出变化规律。|Change a few neighbours on an 81-cell board and watch the scientist choose a test to uncover the rule.|只会在给定的规则里挑选。|It can only pick from the supplied rules.
+v2|让几种解释同时接受考验。观察结果和预想不同时，研究员会翻出旧记录，重新考虑其他可能。|Put rival explanations to the test. Surprises prompt a fresh look at earlier observations.|能想到的新解释仍然有限。|The range of new explanations is limited.
+v3|格子变成了有地形、风和雨季的原野。选一块地，看看昨天的天气怎样影响今天的生长。|The board becomes a landscape with wind and rainy seasons. Follow one patch to see how yesterday shapes today.|短期猜对了，也可能猜错原因。|A good short forecast can have the wrong explanation.
+v4|沿河走到海边，比较水分和盐分。研究员会主动去那些最能分辨两种猜想的地方取样。|Follow a river to the sea. The scientist samples sites where two ideas predict different outcomes.|附近的地块往往一起变化，很难分开判断。|Nearby sites often change together.
+v5|世界可以自己往前走了。测站持续收集读数，研究员开始自己选题，比较哪种预测更准。|Stations keep recording as the world runs. The scientist picks questions and compares forecasts.|遇到看不见的随机变化，主动选点也未必有用。|Picking sites carefully may not help with hidden randomness.
+v6|研究员会在地图上寻找反常的地方，再去附近多测几次，试着找出看不见的影响来自哪里。|Map unusual readings and revisit nearby sites to locate a hidden influence.|有时会漏掉真正的源头。|Some sources go undetected.
+v7|不给研究员看日历。让它观察气温、土壤和草木的变化，看看它能不能自己分辨季节。|Hide the calendar. Can the scientist recognise seasons from temperature, soil and vegetation?|几轮天气变化就可能被误当作季节。|Weather cycles can look like seasons.
+v8|跟着一滴水穿过地表和土壤。研究员能给流动的物质做标记，追踪它从哪里来、又去了哪里。|Follow water across land and through soil. Tracers help the scientist work out where material goes.|发现局部偏热，还不能确定地下有热源。|A warm patch alone cannot reveal a buried heat source.
+v9|一天里多看几次，就有机会发现早上流出去、晚上又流回来的物质。研究员也开始自己挑测量时机。|Look several times a day to catch flows that reverse before nightfall. The scientist chooses when to measure.|曾发生长时间运行事故，别让它无人看管地一直跑。|A long run failed. Avoid unattended sessions.
+v10-stage1|开始做跨年的实验。研究员能把旧记录分批存好，运行中断后可以从保存点接着探索。|Experiments now span years. Older records are stored in batches so work can resume from a checkpoint.|浏览器完全卡住时，页面也可能来不及自救。|A frozen browser can prevent recovery controls from responding.
+v10-stage2|把长时间计算交给本地计算站。你可以在不同年份留下记录，回来看看当初的预测后来怎样了。|Run longer studies at a local station. Save milestones and revisit earlier predictions years later.|需要单独配置计算站，复杂任务仍会拖慢时间推进。|Station setup takes extra work and heavy tasks can slow progress.
+v10|山海间有更多生物群落，地下也能放大细看。你可以一边看世界变化，一边追踪研究员如何修正自己的想法。|Explore richer communities and zoom into the subsurface. Watch the scientist revise its ideas as the world changes.|大地图比较吃内存，首次体验建议保留默认大小。|Large maps use more memory. Start with the default size.

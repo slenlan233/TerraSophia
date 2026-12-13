@@ -30,11 +30,11 @@ save('CHANGELOG.md',log)
 for i,name in enumerate(['README.md','README.en.md']):
  def t(a,b):return [a,b][i]
  intro=P('tools/intro.'+str(i)+'.md').read_text('utf8')
- table=t('|版本|世界与研究方法|结果与限制|','|Edition|World and method|Evidence and limits|')+'\n|---|---|---|\n'
+ table=t('|版本|世界与研究方法|','|Edition|World and method|')+'\n|---|---|\n'
  for v in data:
-  table+=f"|[{v['id']} · {v['title'][i]}]({url}{v['id']}.html)|{v['method'][i]}|{v['result'][i]} [↗](research/{v['report']}.md)|\n"
+  table+=f"|[{v['label']} · {v['display'][i]}]({url}{v['id']}.html)|{v['method'][i]}|\n"
  graph=' → '.join(v['title'][i] for v in data)
- flow='\n'.join('  E'+str(j)+'["'+v['title'][i]+'"]'+(' --> E'+str(j+1) if j+1<len(data) else '') for j,v in enumerate(data))
+ flow='\n'.join('  E'+str(j)+'["'+v['label']+' · '+v['display'][i]+'"]'+(' --> E'+str(j+1) if j+1<len(data) else '') for j,v in enumerate(data))
  save(name,f"""<img src="museum/mark.svg" width="60" alt="TerraSophia">
 
 # TerraSophia · 山海求知
@@ -46,7 +46,7 @@ for i,name in enumerate(['README.md','README.en.md']):
 
 {intro}
 
-## {t('演化图与证据','Evolution and evidence')}
+## {t('版本演化','Version history')}
 
 ```mermaid
 flowchart TD

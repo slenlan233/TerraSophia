@@ -20,7 +20,7 @@ def visit(p,url):
 errors=[]
 with sync_playwright() as pw:
  browser=pw.chromium.launch(channel='msedge' if sys.platform=='win32' else None)
- ctx=browser.new_context(viewport=dict(width=1440,height=950))
+ ctx=browser.new_context(viewport=dict(width=1920,height=1080),device_scale_factor=2)
  ctx.on('page',lambda p:p.on('pageerror',lambda e:errors.append((p.url,str(e)[:160]))))
  ctx.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
  if '--site' in sys.argv:
@@ -31,7 +31,11 @@ with sync_playwright() as pw:
   for i,k in enumerate(p.evaluate('versions.map(v=>v.id)')):
    p.locator('.rail button').nth(i).click()
    assert p.locator('.panel .cta').get_attribute('href')==k+'.html'
-   p.locator('.panel img').evaluate('(img)=>img.decode()')
+   assert p.locator('.panel img').evaluate('async img=>{await img.decode();return img.naturalWidth===3840 && img.naturalHeight===2160}')
+  for route,selector in [('about','article h2'),('records','.shelf a')]:
+   visit(p,base+'?'+route)
+   p.wait_for_selector(selector)
+  visit(p,base)
   for item in p.evaluate('Object.keys(library)'):
    visit(p,base+'?read='+item)
    p.wait_for_selector('article h1,article h2',timeout=5000)
@@ -50,11 +54,11 @@ with sync_playwright() as pw:
    k=row.split('|')[0]
    p=ctx.new_page()
    visit(p,base+k+'.html')
-   p.wait_for_timeout(5000 if k.startswith(('v10','v9','v8','v7')) else 900)
+   p.wait_for_timeout(6500 if k.startswith(('v10','v9','v8','v7')) else 900)
    print(k,p.title(),p.locator('body').inner_text()[:65],p.locator('canvas').count(),flush=True)
    assert p.locator('canvas').count() and p.locator('body').inner_text().strip()
    if '--live' in sys.argv: p.screenshot(path='_site/live-'+k+'.jpg')
-   if '--capture' in sys.argv:p.screenshot(path='museum/shots/'+k+'.jpg',quality=88)
+   if '--capture' in sys.argv:p.screenshot(path='museum/shots/'+k+'.png',scale='device')
    p.close()
  browser.close()
 print(errors)

@@ -1,6 +1,6 @@
 Could a researcher infer seasons from rain, temperature and soil moisture without a calendar? [Grid Scientist](research/ORIGIN.md) began with a small experimental world. As the environment changes, failed forecasts can change what the researcher measures next. The current scientist runs on algorithms alone, with no LLM or API key. Future architectures could compete under the same observation constraints.
 
-![Mountains and seas](museum/shots/v10.jpg)
+![Mountains and seas](museum/shots/v10.png)
 
 ## The observation boundary
 
