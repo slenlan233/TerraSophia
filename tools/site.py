@@ -14,7 +14,7 @@ for line in P('museum/versions.tsv').read_text('utf8').splitlines():
  label='v10-stage3' if k=='v10' else k
  title=['山海知微','Mountains, seas & microcosms'] if label.startswith('v10-stage') else [z,e]
  g=guide.get(k,[a,b,c,d])
- data.append(dict(label=label,display=title,story=g[:2],limit=g[2:],id=k,title=[z,e],method=[a,b],result=[c,d],report=doc,perf=perf,src=src.as_posix()))
+ data.append(dict(label=label,display=title,story=g[:2],limit=g[2:4],changes=g[4:6] or [a,b],id=k,title=[z,e],method=[a,b],result=[c,d],report=doc,perf=perf,src=src.as_posix()))
 docs={}
 for p in [*P('research').glob('*.md'),P('README_V10.md'),*P('docs').glob('*.md')]:
  docs[p.stem]=p.read_text('utf8').splitlines()[0].lstrip('# ')
