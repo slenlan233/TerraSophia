@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮汐原野 V · 未知之海</title>
+<style>
+:root{color-scheme:dark;--bg:#0a171a;--panel:#112427;--edge:#294044;--dim:#9bb7b6;--ink:#e5f2e9;--mint:#a3e5be;--gold:#f2cc85}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 25% 0,#152f30,transparent 65%),var(--bg);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1640px,97%);margin:auto;padding-bottom:28px}
+header,.row,.spread,nav,.controls,.tools,.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding:15px 0 13px}
+h1,h2,h3,p{margin:0}
+h1{font:600 23px Georgia,"SimSun",serif;letter-spacing:.08em}h1 em{color:var(--mint);font-size:18px}
+h2{font-size:17px}h3{font-size:14px}
+.brand{display:flex;align-items:center;gap:12px}.brand small{letter-spacing:.16em;font:11px Consolas;color:var(--mint)}
+button,input,select,a{color:inherit;font:inherit}
+button,select,input[type=number],a{border:1px solid #355054;border-radius:7px;padding:6px 11px;background:#183034;cursor:pointer;transition:background .14s}
+button:hover,select:hover,a:hover{background:#25464a;border-color:#619085}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gold)}
+button.on,.primary{color:#0c3027;font-weight:600;background:var(--mint);border-color:var(--mint)}
+button.primary:hover,button.on:hover{background:#c3f2d3;color:#10362b}nav button.on:hover{color:#10362b}
+button:disabled{opacity:.44;cursor:default}
+a{text-decoration:none}input[type=number]{width:82px;cursor:text}small,.muted,.key,label{font-size:12px;color:var(--dim)}
+b,output,.mono{font-variant-numeric:tabular-nums}
+.box{background:var(--panel);border:1px solid var(--edge);border-radius:13px;min-width:0}
+.controls{padding:10px 14px;margin-bottom:12px;gap:14px}
+.season{font-size:16px;font-weight:bold}.weather{display:flex;align-items:center;gap:9px}.weather i{font-style:normal;font-size:22px;color:var(--gold)}
+.grow{flex:1}.divide{height:26px;width:1px;background:var(--edge)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,29%,425px);gap:12px;align-items:start}
+.mapbox{padding:10px}.maphead{padding:0 2px 9px}.maphead button,.maphead select,.small{font-size:13px;padding:5px 9px}
+.stage{position:relative;overflow:hidden;border-radius:7px;background:#0c2022}
+#map{width:100%;height:auto;display:block;touch-action:none;image-rendering:pixelated;cursor:crosshair}
+.hud{position:absolute;font:12px/1.5 Consolas,"Microsoft YaHei",sans-serif;pointer-events:none;background:#0b2025df;border:1px solid #ffffff24;padding:4px 9px;border-radius:6px;bottom:9px;left:9px}
+#north{bottom:auto;top:10px;left:auto;right:10px;text-align:center;font-size:13px}
+#hover{display:none;position:absolute;background:#081c20ed;border:1px solid #537776;padding:6px 10px;border-radius:6px;pointer-events:none;font-size:12px}
+.key{padding:9px 3px;gap:12px}.key i,.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.tools{gap:5px;border-top:1px solid var(--edge);padding-top:10px}
+.tools button{padding:6px 9px;font-size:13px;display:flex;align-items:center;gap:5px}
+.tools svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#toolnote{padding:7px 2px 0;display:block}
+nav{padding:0 12px;border-bottom:1px solid var(--edge);gap:16px}
+nav button,nav button.on{padding:13px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--dim)}
+nav button.on{border-color:var(--mint);color:var(--mint)}
+.pane{padding:15px}.pane>*+*{margin-top:12px}
+.gold{color:var(--gold)}.mint{color:var(--mint)}.fine{font-size:13px;line-height:1.7;color:#b8ceca}
+.lead{background:linear-gradient(115deg,#1c3c38,#163033);border:1px solid #335651;border-radius:9px;padding:12px}
+.lead p{margin:6px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-block:1px solid var(--edge);padding:10px 0}
+.metrics b{font-size:19px;display:block;line-height:1.3;font-weight:500}
+.meter{display:grid;grid-template-columns:60px 1fr 45px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.track{background:#284145;height:6px;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;border-radius:8px}
+.meter output{text-align:right}
+.line,.entry,.task{padding:9px 0;border-bottom:1px solid var(--edge)}.line:last-child,.entry:last-child,.task:last-child{border:0}
+.entry{display:flex;align-items:baseline;gap:10px;font-size:13px}.entry time{white-space:nowrap;font-size:12px;color:var(--dim)}
+.entry button,.link{border:0;background:none;color:var(--mint);padding:0;font-size:12px;white-space:nowrap}
+.entry span{flex:1}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.bottom section{padding:15px}
+#chart{display:block;width:100%;height:130px;margin-top:6px}
+#events{max-height:192px;overflow:auto;padding-right:6px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mint)}details p{margin:8px 0}
+#manual{padding:12px 16px}
+#toast{position:fixed;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);background:#d8f2dc;color:#112c25;box-shadow:0 5px 32px #0006;padding:10px 20px;border-radius:10px;max-width:95%;width:max-content;pointer-events:none}
+.rule{border-left:3px solid var(--gold);background:#0b1c20;padding:10px 11px;font-size:14px;line-height:1.8}
+.sliders label{display:grid;grid-template-columns:65px 1fr 37px;gap:6px;margin:5px 0}.sliders input{width:100%;accent-color:var(--mint)}
+.sliders output{text-align:right}.task b{font-size:13px}
+dialog{width:min(450px,94%);border:1px solid #527674;border-radius:14px;background:#12282b;color:var(--ink);padding:22px}dialog::backdrop{background:#031014b0}dialog p{margin:12px 0 18px;white-space:pre-line}
+[hidden]{display:none!important}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.controls{gap:7px}.tools{gap:6px}.bottom{grid-template-columns:1fr}.divide{display:none}.brand{width:100%}.grow{flex:0}header{padding-top:10px}}
+@media(max-width:580px){main{width:96%}.row,.controls{gap:5px}button,select,a,input[type=number]{font-size:13px;padding:6px 8px}.mapbox{padding:6px}.tools button{padding:5px 7px}.key{gap:6px 10px}.maphead .row{gap:3px}.hud{font-size:10px;padding:2px 4px}#north{display:none}.season{font-size:14px}.controls{padding:9px}#forecast{width:100%}.pane{padding:12px}.maphead button{padding:5px 7px}}
+
+:root{--mint:#8ee5c0;--bg:#081617;--panel:#102327;--edge:#284044;--gold:#ffd286}
+html{scrollbar-gutter:stable}main{width:min(1580px,96%)}body{font-size:14px}
+header{padding:17px 0}.layout{grid-template-columns:minmax(0,1fr) clamp(370px,32%,482px)}
+h1 em{font-style:normal}.brand small{letter-spacing:.13em}.brand svg{width:46px}
+button,select,input[type=number],a{font-size:13px;padding:7px 10px}button{white-space:nowrap}
+.graphite{background:#0a1b1e;color:var(--dim);border-color:var(--edge)}
+.controls{gap:12px}.controls strong{font-weight:500}.controls .row{gap:5px}
+#map{width:100%;touch-action:none;image-rendering:auto}
+#inset{position:absolute;right:10px;bottom:10px;width:17%;border:1px solid #d6eee9;cursor:pointer;background:#0c3031}
+#north{top:8px}.maphead select{min-width:110px}
+#quick{display:flex;gap:5px;flex-wrap:wrap}#quick button{font-size:12px;padding:5px 9px}
+#tools button{font-size:12px;padding:5px 8px}
+aside{overflow:hidden}
+nav{justify-content:space-between;gap:4px}nav button{font-size:14px;padding:13px 1px}nav button.on,nav button:hover{color:var(--mint);background:none;border-bottom-color:var(--mint)}
+nav button.on:hover{background:none;color:var(--mint)}
+.pane{padding:15px 17px}.pane section+section,.panel>*+*,.block{margin-top:12px}
+.pane>.row{gap:6px}.lead{background:linear-gradient(135deg,#1c433a,#112f30)}
+.lead h2{font-size:20px;font-weight:600}.lead p{color:#c7e1d4}.lead .rule{font-family:Consolas,"Microsoft YaHei",sans-serif;font-size:14px;overflow-wrap:anywhere}
+.label{font:11px/1.6 Consolas,"Microsoft YaHei",sans-serif;color:var(--mint);letter-spacing:.1em}
+.chip{font-size:11px;color:var(--mint);border:1px solid #406758;padding:2px 7px;border-radius:5px}
+.pill{display:inline-block;border-radius:5px;background:#224339;color:#aef4cd;font-size:12px;padding:2px 6px}
+.warn{color:#ffbc98;background:#422e2c}.soft{color:#b2cdce;background:#253a40}
+.queue{display:grid;grid-template-columns:22px 1fr 60px;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--edge)}
+.queue b{font-size:13px}.queue small{display:block}.queue button{font-size:12px;padding:4px 7px}
+#queue{max-height:236px;overflow:auto;padding-right:4px}
+.mono,.rule{font-family:Consolas,"Microsoft YaHei",monospace;font-variant-numeric:tabular-nums}
+#trace{width:100%;height:78px;display:block;margin-top:5px}
+#progress{height:4px;background:#284544;border-radius:5px;margin-top:10px}#progress i{display:block;background:var(--mint);height:100%}
+#trend{display:block;width:100%;height:145px}
+#events{max-height:220px}.bottom{grid-template-columns:1.13fr 1fr}.bottom .box{overflow:hidden}
+#paper,#results{overflow-wrap:anywhere}.rule{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:6px 3px;text-align:right;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}th{font-weight:400;color:var(--dim)}
+#network{width:100%;display:block;background:#0a191d;border-radius:8px}#paperId{max-width:100%}
+#side input{width:76px}#side label{display:flex;align-items:center;gap:2px}
+#duo{width:100%;height:110px;display:block;image-rendering:pixelated}
+.scroll{max-height:220px;overflow:auto}
+dialog{max-height:90vh}dialog label{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+#note{color:var(--dim);font-size:12px;padding:8px 0}
+@media(max-width:1070px){.layout{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}aside{scroll-margin-top:10px}}
+@media(max-width:620px){.pane{padding:12px}#quick{display:none}.controls{gap:7px}nav button{font-size:13px}.brand{width:auto}.brand svg{width:32px}.brand small{font-size:9px}h1{font-size:19px}.maphead{gap:4px}.maphead select{min-width:75px}.maphead h3{display:none}.maphead button{font-size:12px}.controls .grow{display:none}header .row{flex-wrap:wrap}.metrics b{font-size:16px}}
+</style></head><body>
+<main>
+<header><div class="brand"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#92e4c3" stroke-width="1.45"><circle cx="24" cy="24" r="21"/><path d="M4 24q5-4 10-10l8 9 7-8 14 11M6 30q8-5 18 0t17 0M10 35q5-4 14 0t13 0M21 40q4-1 9 1"/><circle cx="24" cy="10" r="2.6" stroke="none" fill="#f5ca88"/></svg><div><h1>潮汐原野 <em>V</em>　未知之海</h1><small>GRID SCIENTIST　/　AUTONOMOUS OBSERVATORY</small></div></div>
+<div class="row"><small id="worldName"></small><button id="configure">世界设置</button><button id="save">存档</button><button id="load">读档</button><button id="help">指南</button><a href="grid_scientist_v4.html" target="_blank" rel="noopener">V4 ↗</a></div></header>
+<div class="box controls">
+<div class="row"><button class="primary" id="play">▶ 演化</button><button id="tick">+ 1 天</button><select id="speed" aria-label="演化速度"><option value="780">1×</option><option value="260">3×</option><option value="98">8×</option></select><button id="undo">↶ 回溯</button></div>
+<span class="divide"></span><b class="season" id="date"></b><span id="weather" class="weather"></span><span id="tide"></span><span class="grow"></span>
+<div class="row"><button id="round" title="登记一个问题并完成未来五天检验">研究一轮</button><button id="auto" class="primary">◎ 自主科研</button></div>
+</div>
+<div class="layout">
+<section class="box mapbox">
+<div class="spread maphead"><div class="row"><h3>流域图</h3><select id="layer" aria-label="观测图层"></select><button id="stations" title="显示公开与保留观测站">站点</button></div><div class="row"><button id="goto">异象 ↗</button><button id="minus">−</button><button id="zoom" title="恢复全图">1×</button><button id="plus">＋</button></div></div>
+<div class="stage"><canvas id="map" width="1280" height="960" tabindex="0" aria-label="可缩放地图，方向键移动选区"></canvas><span class="hud" id="coord"></span><span class="hud" id="north">▲ N</span><canvas id="inset" width="180" height="135" hidden></canvas><span id="hover"></span></div>
+<div class="key" id="legend"></div>
+<div class="tools" id="tools"></div><div id="toolnote" class="muted"></div>
+</section>
+<aside class="box" id="side">
+<nav id="tabs"><button>科学家</button><button>样方</button><button>分叉实验</button><button>知识库</button><button>评估</button></nav>
+<section class="pane" id="scientist">
+<div id="summary"></div><div class="lead" id="active"></div>
+<div class="spread"><h3>研究队列</h3><small id="survey"></small></div>
+<div id="queue"></div>
+<div class="row"><select id="target" aria-label="选择研究对象"></select><button id="start">登记课题</button></div>
+<details><summary>自行提出可检验公式</summary><p class="fine">预测目标为上方选定的次日读数。二元目标将结果限制在 0–1。</p><div class="row block"><input type="number" id="intercept" value="0" step=".01" aria-label="常数项"> + <input type="number" id="slope" value="1" step=".1" aria-label="系数"> × <select id="factor" aria-label="解释变量"></select></div><button id="manual" class="block">冻结人工预测</button></details>
+</section>
+<section class="pane" id="sample" hidden><div id="cell" class="panel"></div><div class="row"><button id="branchHere">在这里分叉</button><button id="locate">下一处地标</button></div><div id="ledger" class="fine"></div></section>
+<section class="pane" id="lab" hidden>
+<h2>同源对照实验</h2><p class="fine">复制当前世界两次。A 保持原样，B 只改选中的变量。两条路径按相同日期和坐标生成外部扰动。不会推进主世界。</p>
+<div class="row"><label>测量<select id="response"></select></label><label>干预<select id="action"></select></label></div>
+<div class="row"><label>设为<input id="dose" type="number" value="0.9" min="0" max="1" step=".05"></label><label>半径<select id="radius"><option>0</option><option>1</option><option>2</option><option>3</option></select></label></div>
+<div class="row"><button class="primary" id="fork">复制并干预</button><button id="oneDay">+ 1 天</button><button id="fiveDays">+ 5 天</button></div>
+<div id="experiment" class="panel"></div><canvas id="duo" width="480" height="155" hidden></canvas>
+<details><summary>分叉历史</summary><div id="trials" class="scroll"></div></details>
+</section>
+<section class="pane" id="library" hidden><div class="spread"><h2>证据与理论</h2><button id="export">导出档案 ↓</button></div>
+<canvas id="network" width="620" height="196"></canvas>
+<small>按登记时间排列。青色为本轮支持，橙色为失配，灰色为未解或待复核。连线表示模型实际引用。</small>
+<select id="paperId" aria-label="理论版本"></select><div id="paper" class="panel"></div><div id="curveBox"><small>五日验证 · <span class="mint">模型</span> / <span class="gold">实测</span>　局地目标取公开站均值</small><canvas id="trace" width="580" height="126"></canvas></div>
+<div class="row"><button id="errors">定位误差</button><button id="retry">重新检验</button></div>
+<div id="unsolved"></div></section>
+<section class="pane" id="bench" hidden>
+<h2>能力对照台</h2><p class="fine">独立的连续响应实验，比较三种取样与建模策略。每组共用前 12 个输入、噪声序列与盲测点。误差越小越好。</p>
+<div class="row"><label>种子数<input id="reps" type="number" value="6" min="2" max="40"></label><label>读数<select id="budget"><option>24</option><option selected>48</option><option>72</option></select></label></div>
+<div class="row"><button class="primary" id="batch">运行批量对照</button><button id="batchOut">导出明细 ↓</button></div>
+<div id="results" class="panel"></div><div id="liveScores"></div></section>
+</aside>
+</div>
+<div class="bottom"><section class="box"><div class="spread"><h3>流域脉搏　<small>最近 96 天</small></h3><div class="row"><select id="curve" aria-label="历史指标"></select><button class="link" id="csv">CSV ↓</button></div></div><canvas id="trend" width="780" height="175"></canvas><div id="numbers" class="key"></div></section>
+<section class="box"><div class="spread"><h3>考察纪事</h3><small id="resources"></small></div><div id="events"></div></section></div>
+<details id="manualGuide" class="box pane fine"><summary>观测指南与证据边界</summary>
+<p>初次进入时已自然演化 36 天，研究员从这些记录中选题。世界设置可以从零开始。演化只推进时间并完成已登记的验证。自主科研会持续选题、拟合、验证、再选题。研究一轮会推进到一次验证结束。每年 96 天。</p>
+<p>想复现知识复用实验，可在世界设置选择河口森林、轻量、复合、种子 9、预演 36 天。保持世界不受手动干预，连续点 11 次研究一轮，每次等到验证结束。到知识库对比第 1 与第 11 份记录。</p><p>先看地图，点选地块查看样方。滚轮缩放，拖动平移，点击缩略图跳转。海岸会受风暴和潮汐淹没。定位异象可访问淡水泉、盐泉、地热区与荧砂矿。蓝星花帮助传粉，琥珀菌促进分解，雾灯兰在多云时凝水。草地的耐旱型和速生型竞争，野火沿风扩散，鹿群择食，狼群追猎。</p>
+<p>研究员只能调用有限的当前与历史观测。局地目标在西部固定站拟合，最东侧 24% 留给评估器。全域标量没有跨区分数。每轮先按时间留出训练末段筛选候选，再冻结模型，连续 5 天用当日观测预测次日。周期模型额外在起点一次性预测未来 5 天。地图误差只覆盖有真实验证记录的站点。</p>
+<p>技能分 = 1 − 模型均方误差 / 持续性基线均方误差，基线直接沿用上一天。分数低于 0 说明模型更差。二元任务还看平衡准确率和 Brier 分数。基线没有误差或缺少正负样本时保留判断。短窗支持仅表示这段时期有预测价值。权重由筛选误差和复杂度折算，不是校准后的正确概率。</p>
+<p>直接干预主世界会中止未完成的前瞻验证。回溯恢复最近的生态和知识快照，关闭临时分叉。浏览器内有一个手动存档位，保留主世界与科研记录，不保存回溯栈、活动实验副本或对照台结果。长期留存请导出研究档案。重建前请先存档。</p>
+</details>
+</main>
+<dialog id="settings"><h2>生成陌生世界</h2><label>气候<select id="preset"></select></label><label>规模<select id="size"></select></label><label>规律结构<select id="mode"><option>基础 · 单频与阈值</option><option selected>复合 · 耦合与多频</option><option>隐场 · 地下效应</option></select></label><label>种子<input type="number" id="seed" min="0" max="4294967295" value="42"></label><label>初始观测<select id="warm"><option value="36">预演 36 天</option><option value="0">从零开始</option></select></label><p class="fine">将替换当前世界和未保存的研究进度，不影响本地存档。</p><div class="row"><button id="new" class="primary">生成世界</button><button id="dice">随机种子</button><button id="cancel">取消</button></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script>
+(()=>{
+'use strict'
+// State belongs to the simulator. Only sensors cross the experiment boundary.
+const sizes=[[64,48],[128,96],[192,128],[256,192]], climates=['河口森林','季风泽国','赤岩旱谷','冰川松岭']
+const clamp=(v,l=0,h=1)=>Math.min(h,Math.max(l,v)),round=Math.round,TAU=2*Math.PI
+function hash(x){x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return (x^(x>>>16))>>>0}
+function rng(k){return ()=>hash(k=(k+0x9e3779b9)>>>0)/4294967296}
+const choice=(r,a)=>a[Math.floor(r()*a.length)],pct=v=>round(v*100)+'%';
+function noise(x,y,k){
+ const i=Math.floor(x),j=Math.floor(y),f=t=>t*t*(3-2*t),a=f(x-i),b=f(y-j);
+ const v=(x,y)=>hash(k+Math.imul(x,73943)+Math.imul(y,19391))/4294967296;
+ return (v(i,j)*(1-a)+v(i+1,j)*a)*(1-b)+(v(i,j+1)*(1-a)+v(i+1,j+1)*a)*b;
+}
+
+const fields='m s snow g f n fire ash flood temp humid aquifer dust hardy organic'.split(' ')
+const labels={m:'水分',temp:'温度',humid:'湿度',aquifer:'地下水',s:'盐分',snow:'积雪',g:'牧草',f:'树冠',n:'肥力',hardy:'耐旱型频率',organic:'腐殖质',fire:'明火',flood:'淹没',ash:'灰烬',dust:'荧砂',blue:'蓝星花',amber:'琥珀菌',orchid:'雾灯兰',z:'海拔',rain:'降水',wind:'东向风',tide:'潮位',deer:'鹿群',wolf:'狼群',risk:'火险',water:'水域',day:'时间'}
+const species=['blue','amber','orchid']
+const actions={m:'补水',s:'引盐',g:'播草',f:'造林',n:'堆肥',dust:'投放荧砂',fire:'引火',clear:'防火带',deer:'放鹿',wolf:'放狼',rain:'降雨'}
+const arr=(n,Type=Float32Array)=>new Type(n)
+function climate(w,d){
+ const r=rng(w.seed^Math.imul(1+Math.floor(d/3),43189)),q=r()-[0,.17,-.16,.04][w.preset]
+ const kind=q<.066?'暴雨':q<.27?'细雨':q<.55?'多云':q<.86?'晴朗':q<.965?'干热风':'干雷暴'
+ const temp=16+12*Math.sin((d-12)*TAU/96)+3.2*Math.sin(d*TAU/517)+[0,4,7,-7][w.preset]+4*(r()-.5)+(kind==='干热风'?6:0)
+ const angle=TAU*d/43+1.3*r(),base=.117+[0,.04,-.03,-.015][w.preset]
+ const tide=base+.061*Math.sin(TAU*d/w.law.period+w.law.phase)+(w.mode===0?0:.016*Math.cos(TAU*d/29))
+ return {kind,temp,wind:Math.cos(angle),south:Math.sin(angle),rain:kind==='暴雨'?.23:kind==='细雨'?.088:0,tide}
+}
+class World{
+ constructor({seed=42,size=1,preset=0,mode=1}={}){
+  Object.assign(this,{seed:seed>>>0,size,preset,mode,day:0,animals:[],events:[],series:[],ledger:null})
+  const [W,H]=sizes[size],N=W*H,r=rng(this.seed^734231)
+  Object.assign(this,{W,H,N,law:{period:9+Math.floor(10*r()),phase:r()*TAU,decay:.007+.016*r(),diff:.09+.12*r(),wet:.26+.32*r(),low:.12+.24*r(),flip:r()<.5}})
+  this.sky=climate(this,0)
+  this.geo={};for(const k of ['z','porous','ridge','seaDist','water','bank','site','basin','heat','down','lat','wx'])this.geo[k]=arr(N,k==='down'?Int32Array:Float32Array)
+  this.a={};for(const k of fields)this.a[k]=arr(N)
+  this.land=[];this.sites=[];this.generate()
+  for(let j=0;j<N/59;j++)this.spawn(choice(r,this.land),j%7===0)
+  this.record()
+ }
+ config(){return {size:this.size,preset:this.preset,mode:this.mode,seed:this.seed}}
+ xy(i){return [i%this.W,Math.floor(i/this.W)]}
+ near(i){const W=this.W,x=i%W;return [x?i-1:i,x<W-1?i+1:i,i<W?i:i-W,i+W>=this.N?i:i+W]}
+ generate(){
+  const {W,H,geo:b,a,seed}=this,r=rng(seed^71231),p=r()*6,q=r()*6
+  const river=(x,j)=>.22+j*.47+.073*Math.sin(10*x+p+j)+.042*Math.sin(22*x+q)
+  for(let i=0;i<this.N;i++){
+   const x=(i%W)/W,y=Math.floor(i/W)/H,u=noise(x*8,y*8,seed),v=noise(x*24,y*23,seed+51)
+   const dist=x-(.125+.08*Math.cos(y*11+p)+.035*Math.sin(31*y+q)),isle=dist<-.035&&u>.64
+   let d=1,basin=0
+   for(let j=0;j<2;j++){
+    const main=river(x,j),dx=x-(.43+.16*j)
+    const gap=Math.min(Math.abs(y-main),dx>0?Math.abs(y-main-(j?1:-1)*.26*dx-.04*Math.sin(19*dx)):2)
+    if(gap<d){d=gap;basin=j}
+   }
+   const lake=Math.hypot((x-.61)*1.25,y-river(.61,1))<.049+.025*(v-.5)
+   const type=dist<0&&!isle?2:lake?3:d<Math.max(.006,.65/H)+.005*(1-x)&&!isle?1:0
+   const z=clamp(.08+.38*x+.24*Math.min(1,d*9)+.44*(u-.49)+.11*(v-.5)+.08*Math.cos(20*x+y*5))
+   b.z[i]=type===2?0:type?.07+.31*x:isle?.14+u*.16:clamp(Math.min(z,.045+dist*2.1,.1+.35*x+4*d),.025,1)
+   b.lat[i]=Math.abs(y-.48)*2;b.wx[i]=Math.sin(x*13+y*7+p);b.water[i]=type;b.seaDist[i]=dist
+   b.basin[i]=isle?3:basin+1;b.porous[i]=v;b.ridge[i]=u
+   if(!type)this.land.push(i)
+  }
+  for(let k=0;k<Math.max(6,W/10);k++){
+   let i=choice(r,this.land)
+   for(let t=0;t<90&&(b.site[i]||b.seaDist[i]<.15||this.sites.some(j=>this.distance(i,j)<5));t++)i=choice(r,this.land)
+   b.site[i]=1+k%4;this.sites.push(i)
+   if(b.site[i]===3)for(const j of this.disk(i,5))b.heat[j]+=27*Math.exp(-(this.distance(i,j)**2)/5)
+  }
+  for(let i=0;i<this.N;i++){
+   let down=i
+   for(const j of this.near(i)){if(b.water[j]&&b.water[j]!==2)b.bank[i]=1;if(b.z[j]<b.z[down])down=j}
+   b.down[i]=down
+   const m=clamp(.32+[0,.22,-.14,.025][this.preset]+.36*b.porous[i]-.19*b.z[i]+.29*b.bank[i])
+   a.temp[i]=this.sky.temp-16*b.z[i]-6*b.lat[i]+b.heat[i]
+   a.humid[i]=m;a.aquifer[i]=.7*m;a.m[i]=b.water[i]?1:m;a.s[i]=b.water[i]===2?1:b.seaDist[i]<.045?.52:.01
+   a.n[i]=.39+.38*r();a.organic[i]=.2+.43*r();a.hardy[i]=.18+.54*r()
+   if(b.water[i])continue
+   a.f[i]=clamp((b.ridge[i]*1.65-.44)*clamp(m*2.3)*clamp(2-1.75*b.z[i]))
+   a.g[i]=(.27+.68*r())*(1-.72*a.f[i])*clamp(m*2)
+   a.snow[i]=clamp(-a.temp[i]/20);a.dust[i]=b.site[i]===4?.6:0
+  }
+ }
+ distance(i,j){return Math.hypot(i%this.W-j%this.W,Math.floor(i/this.W)-Math.floor(j/this.W))}
+ disk(i,r){
+  const [x,y]=this.xy(i),out=[]
+  for(let v=Math.max(0,y-r);v<=Math.min(y+r,this.H-1);v++)for(let u=Math.max(0,x-r);u<=Math.min(x+r,this.W-1);u++)if((u-x)**2+(v-y)**2<=r*r)out.push(u+v*this.W)
+  return out
+ }
+ spawn(i,wolf){if(!this.geo.water[i])this.animals.push({i,wolf,age:0,e:.79,id:hash(i+this.animals.length*1399+this.day*719)})}
+ log(text,i=null){this.events.unshift({day:this.day,text,i});if(this.events.length>64)this.events.pop()}
+ clone(){
+  const w=Object.assign(Object.create(World.prototype),this)
+  w.a={};for(const k of fields)w.a[k]=this.a[k].slice()
+  w.animals=this.animals.map(v=>({...v}));w.events=this.events.slice();w.series=this.series.slice()
+  return w
+ }
+ risk(i){const a=this.a;return a.flood[i]||a.snow[i]>.08?0:clamp((.6*a.g[i]+a.f[i])*(1.18-1.6*a.m[i]))}
+ intervene(i,k,value,r=1){
+  const a=this.a
+  if(this.geo.water[i])throw Error('请选择陆地')
+  if(k==='wolf'||k==='deer'){
+   if(this.animals.length>this.N/8)throw Error('动物已达容量上限')
+   this.spawn(i,k==='wolf')
+  }else for(const j of this.disk(i,r)){
+   if(this.geo.water[j])continue
+   if(k==='clear')a.g[j]=a.f[j]=a.fire[j]=0
+   else if(k==='rain'){a.m[j]=clamp(a.m[j]+value);a.s[j]*=1-value*.7;a.fire[j]=0}
+   else if(k==='fire'){if(this.risk(j)>.06)a.fire[j]=3}
+   else a[k][j]=value
+  }
+  this.log(actions[k]+' · '+this.xy(i),i)
+ }
+ flags(i){
+  if(this.geo.water[i])return 0
+  const {a,law:l,geo:b,mode}=this,m=a.m[i],t=a.temp[i],g=a.g[i],f=a.f[i]
+  const blue=mode===0?m>l.wet&&t<16:m*(1-a.s[i])>l.wet&&Math.abs(t-12)<(l.flip?9:14)
+  const amber=mode===0?a.n[i]>.4&&f>l.low:mode===1?a.organic[i]*m+.12*f>l.low:a.aquifer[i]>.27&&a.ash[i]+a.organic[i]>.42
+  const orchid=mode===0?g>l.low&&f<.42:mode===1?(l.flip?g>l.low:f<.27)&&a.humid[i]>.42:a.dust[i]>.012||b.heat[i]>4&&m>l.low
+  return +blue+2*amber+4*orchid
+ }
+ step(){
+  const {W,N,geo:b,a,law:l}=this,s=climate(this,this.day+1),t={},storm=s.kind==='暴雨'
+  for(const k of fields)t[k]=arr(N)
+  let before=0,source=0,removed=0,after=0,fire=0,floods=0,first=-1
+  const move=arr(N,Float64Array),runoff=arr(N)
+  const dt=this.day+1,shock=hash(this.seed^Math.imul(dt,34117))
+  // All tracer transfers debit exactly one source. Edges reflect.
+  for(let i=0;i<N;i++){
+   const x=i%W,L=x?i-1:i,R=x<W-1?i+1:i,U=i<W?i:i-W,D=i+W<N?i+W:i
+   const c=a.dust[i],out=c*l.diff*.25,wind=s.wind+.3*b.wx[i],drift=.13*Math.abs(wind)*c
+   const input=b.site[i]===4?.045*(1+.86*Math.sin(dt*TAU/17)):0
+   const sink=c*l.decay;before+=c;removed+=sink;source+=input
+   move[i]+=c-sink+input-out*4-drift;move[L]+=out;move[R]+=out;move[U]+=out;move[D]+=out;move[wind>0?R:L]+=drift
+   if(!b.water[i]){
+    const flux=Math.max(0,a.m[i]-.57)*(.36-.12*b.porous[i])
+    runoff[b.down[i]]+=flux;runoff[i]-=flux
+   }
+  }
+  for(let i=0;i<N;i++){
+   const x=i%W,L=x?i-1:i,R=x<W-1?i+1:i,U=i<W?i:i-W,D=i+W<N?i+W:i
+   const avg=k=>(k[L]+k[R]+k[U]+k[D])*.25
+   const wind=s.wind+.3*b.wx[i],up=wind>0?L:R
+   const temp=.32*a.temp[i]+.12*avg(a.temp)+.56*(s.temp-16*b.z[i]-6*b.lat[i]+b.heat[i]-2.8*a.f[i]+(b.water[i]?3:0))
+   t.temp[i]=temp;t.dust[i]=move[i];after+=t.dust[i]
+   const humid=t.humid[i]=clamp(.49*a.humid[i]+.24*a.humid[up]+.11*avg(a.humid)+.16*a.m[i]+.28*s.rain-.011)
+   if(b.water[i]){t.m[i]=1;t.s[i]=a.s[i];continue}
+   const flags=this.flags(i),m=a.m[i],f=a.f[i],g=a.g[i],n=a.n[i]
+   const sea=b.seaDist[i]<.12&&b.z[i]<s.tide+(storm?.056:0)
+   const flood=t.flood[i]=+(sea||storm&&b.bank[i]&&b.z[i]<.38)
+   if(flood&&!a.flood[i])floods++
+   const rain=s.rain*(.74+.45*humid+.24*b.wx[i]),melt=Math.min(a.snow[i],Math.max(0,temp)*.015)
+   const snow=t.snow[i]=clamp(a.snow[i]+(temp<0?rain:0)-melt)
+   const recharge=m*.026*b.porous[i],spring=a.aquifer[i]*.022
+   t.aquifer[i]=clamp(.94*a.aquifer[i]+.038*avg(a.aquifer)+recharge+(b.site[i]===1?.1:0))
+   const evap=(.008+Math.max(0,temp)*.0019)*(1-.45*f)*(1-.45*humid)*(s.kind==='干热风'?1.7:1)
+   const dew=flags&4&&temp>0&&s.kind==='多云'?.028:0
+   const h=t.m[i]=flood?1:clamp(m+(temp>=0?rain:0)+melt+runoff[i]+.119*(avg(a.m)-m)+.05*b.bank[i]+(b.site[i]===1?.26:0)-evap*(.4+.6*m)-.009*g-.012*f+.009+spring-recharge+dew)
+   const salt=t.s[i]=sea?clamp(a.s[i]+.23):clamp(a.s[i]*(.99-.83*rain-.26*melt)+.024*(avg(a.s)-a.s[i])+(b.site[i]===2?.068:0))
+   const burn=a.fire[i]>0&&rain<.145&&!flood
+   const ignition=(hash(i^shock)/4294967296)<this.risk(i)*(s.kind==='干雷暴'?.003:0)
+   const exposure=avg(a.fire)*.97+a.fire[up]*.32+a.fire[s.south>0?U:D]*.15
+   t.fire[i]=burn?a.fire[i]-1:!a.fire[i]&&!flood&&rain<.03&&(ignition||hash(i^shock^733)/4294967296<this.risk(i)*exposure)?2:0
+   if(t.fire[i]){fire++;first=i}
+   const warmth=clamp((temp+4)/17)*clamp((44-temp)/16),fit=warmth*(1-salt)*(1-snow)*(.45+.83*n)
+   const p=a.hardy[i],dry=clamp((.39-h)*3.5),selection=.117*dry-.042*(1-dry)
+   // Two inherited ecotypes. Drought tolerance trades off against growth in wet soils.
+   t.hardy[i]=clamp(p+g*p*(1-p)*selection+.018*(avg(a.hardy)-p)+.0005*(1-2*p))
+   const stress=Math.max(0,.25-h)+salt*.32+.44*flood
+   const growth=(flags&1?1.29:1)*(.03+.16*g)*fit*(1-g)*(1-.8*f)*(clamp(h*2.4)*(1-p)+clamp(h*4)*p*.79)
+   const cap=clamp(.09+1.18*b.ridge[i]-.32*b.z[i]-.4*Math.max(0,h-.76),.06,1)
+   const sap=(.012*avg(a.f)+.002*a.f[up]+.00027+.061*f)*fit*clamp((h-.09)*3.4)*Math.max(0,cap-f)
+   const loss=g*(.014+.23*stress*(1-.45*p)+.02*(1-warmth)+.026*f)
+   const litter=f*(.005+.078*stress+.031*Math.max(0,h-.85))
+   t.g[i]=burn?0:clamp(g+growth-loss);t.f[i]=burn?f*.25:clamp(f+sap-litter)
+   t.ash[i]=burn?1:clamp(a.ash[i]-.031)
+   const decomp=a.organic[i]*(.012+.018*warmth)*(flags&2?1.6:1)
+   t.organic[i]=clamp(a.organic[i]+.8*(loss+litter)-decomp)
+   t.n[i]=clamp(n+.003*(1-n)+.72*decomp+.012*t.ash[i]-.29*growth-.36*sap-.041*rain*(1-g))
+  }
+  this.ledger={before,source,removed,after,residual:after-before-source+removed}
+  this.day++;this.a=t;this.sky=s
+  this.moveAnimals(shock)
+  if(fire&&(!this.series.at(-1)?.fire||fire>this.series.at(-1).fire*1.4))this.log('火线覆盖 '+fire+' 格',first)
+  if(floods>this.N*.006)this.log('新增淹没 '+floods+' 格')
+  this.record()
+ }
+ moveAnimals(shock){
+  const {a,geo:b,N}=this,byCell=new Map(),next=[],wolves=[],deer=[],taken=new Set()
+  for(const v of this.animals){(v.wolf?wolves:deer).push(v);if(!v.wolf)byCell.set(v.i,v)}
+  const threats=new Set()
+  for(const v of wolves)for(const i of this.disk(v.i,3))threats.add(i)
+  for(const v of [...wolves,...deer]){
+   if(v.dead)continue
+   const r=rng(v.id^shock),wolf=v.wolf
+   let best=-Infinity,target=-1
+   for(const i of this.disk(v.i,2)){
+    if(b.water[i]||a.flood[i]||a.fire[i]||taken.has(i))continue
+    const score=r()*.32-.09*a.snow[i]+(wolf?(byCell.has(i)?2:0):a.g[i]+.08*a.m[i]-(threats.has(i)?.5:0))
+    if(score>best){best=score;target=i}
+   }
+   if(target<0)continue
+   v.i=target;taken.add(target);v.age++
+   if(wolf){
+    v.e-=.032;const prey=byCell.get(target)
+    if(prey&&v.e<.8){prey.dead=true;v.e+=.55;a.n[target]=clamp(a.n[target]+.11)}
+   }else{
+    const bite=Math.min(.15,a.g[target])*(1-.74*a.snow[target])
+    a.g[target]-=bite;a.n[target]=clamp(a.n[target]+.2*bite);v.e+=bite*.86-.064
+   }
+   v.e=Math.min(1.15,v.e)
+   if(v.e<=0||v.age>(wolf?182:142))continue
+   next.push(v)
+   if(v.age>12&&v.e>.94&&r()<(wolf?.034:.058)*(1-(wolf?wolves.length*156:deer.length*18)/N)){
+    next.push({id:hash(v.id^shock),i:target,wolf,e:.55,age:0});v.e-=.38
+   }
+  }
+  this.animals=next
+  if(this.day%16===0)for(const wolf of [false,true])if((wolf?wolves:deer).length<N/(wolf?950:210)){
+   const r=rng(shock+Number(wolf))
+   for(let k=0;k<Math.ceil(N/(wolf?3600:860));k++)this.spawn(choice(r,this.land),wolf)
+   this.log(wolf?'有狼迁入流域':'鹿群迁入流域')
+  }
+ }
+ record(){
+  const row={day:this.day,tide:this.sky.tide,deer:0,wolf:0,g:0,f:0,m:0,hardy:0,fire:0,humid:0,dust:0}
+  for(const v of this.animals)row[v.wolf?'wolf':'deer']++
+  const a=this.a
+  for(const i of this.land){row.g+=a.g[i];row.f+=a.f[i];row.m+=a.m[i];row.hardy+=a.hardy[i];row.humid+=a.humid[i];row.dust+=a.dust[i];row.fire+=+(a.fire[i]>0)}
+  for(const k of ['g','f','m','humid','dust','hardy'])row[k]/=this.land.length
+  if(this.series.at(-1)?.day===row.day)this.series.pop()
+  this.series.push(row);if(this.series.length>2000)this.series.shift()
+ }
+}
+
+'use strict'
+const sum=a=>a.reduce((v,k)=>v+k,0),mean=a=>sum(a)/Math.max(1,a.length)
+const sq=x=>x*x,fmt=(x,d=4)=>x==null||!Number.isFinite(x)?'—':String(+x.toFixed(d))
+function moment(a){let m=mean(a);return {m,sd:Math.sqrt(mean(a.map(v=>sq(v-m))))}}
+function corr(a,b){
+ const x=mean(a),y=mean(b);let c=0,s=0,t=0
+ for(let i=0;i<a.length;i++){c+=(a[i]-x)*(b[i]-y);s+=sq(a[i]-x);t+=sq(b[i]-y)}
+ return c/Math.sqrt(1e-23+s*t)
+}
+const pretty=k=>k.startsWith('nb_')?'邻均'+pretty(k.slice(3)):k.startsWith('lag_')?'昨日'+pretty(k.slice(4)):k.startsWith('pre_')?'τ−2 '+pretty(k.slice(4)):labels[k]||k
+function termValue(t,x){
+ if(typeof t==='string')return x[t]??0
+ if(t.op==='ref')return predict(t.model,t.global?(x.regional||x):x)
+ const a=termValue(t.a,x),b=t.b?termValue(t.b,x):t.v
+ switch(t.op){
+  case 'mul':return a*b
+  case 'sub':return a-b
+  case 'hinge':return Math.max(0,a-b)
+  case 'step':return +(a>b)
+  case 'sin':return Math.sin(TAU*a/t.v)
+  case 'cos':return Math.cos(TAU*a/t.v)
+ }
+}
+function termText(t){
+ if(typeof t==='string')return pretty(t)
+ if(t.op==='ref')return '预测 #'+t.id
+ const a=termText(t.a),b=t.b?termText(t.b):fmt(t.v,3)
+ return ({mul:'('+a+' × '+b+')',sub:'('+a+' − '+b+')',hinge:'max(0, '+a+' − '+b+')',step:'['+a+' > '+b+']',sin:'sin(2πt/'+b+')',cos:'cos(2πt/'+b+')'})[t.op]
+}
+function treeVal(node,x){return node.k?treeVal(x[node.k]<node.v?node.lo:node.hi,x):node.y}
+function predict(m,x){
+ if(m.tree)return treeVal(m.tree,x)
+ let v=m.c+(m.offset?x[m.offset]:0)
+ for(let i=0;i<m.terms.length;i++)v+=m.beta[i]*termValue(m.terms[i],x)
+ return m.binary?clamp(v):v
+}
+function treeText(t){return t.k?'若 '+pretty(t.k)+' < '+fmt(t.v,3)+' 则 ('+treeText(t.lo)+') 否则 ('+treeText(t.hi)+')':fmt(t.y,2)}
+function formula(m){
+ if(m.tree)return treeText(m.tree)
+ return (m.offset?pretty(m.offset)+(m.c<0?' − ':' + '):'')+fmt(m.offset?Math.abs(m.c):m.c,5)+m.terms.map((t,j)=>(m.beta[j]<0?' − ':' + ')+(Math.abs(m.beta[j])<.00001?Math.abs(m.beta[j]).toExponential(2):fmt(Math.abs(m.beta[j]),5))+'·'+termText(t)).join('')
+}
+function fitOLS(cols,y){
+ const n=cols.length,ym=mean(y),mx=cols.map(mean),mat=[]
+ const dot=(u,v,a,b)=>{let s=0;for(let i=0;i<u.length;i++)s+=(u[i]-a)*(v[i]-b);return s}
+ for(let i=0;i<n;i++){
+  const row=cols.map((b,j)=>dot(cols[i],b,mx[i],mx[j]))
+  row[i]+=1e-9*(1+row[i]);row.push(dot(cols[i],y,mx[i],ym));mat.push(row)
+ }
+ for(let k=0;k<n;k++){
+  const u=mat[k],diag=u[k]
+  for(let j=k;j<=n;j++)u[j]/=diag
+  for(let i=0;i<n;i++)if(i!==k){const a=mat[i][k];for(let j=k;j<=n;j++)mat[i][j]-=a*u[j]}
+ }
+ const beta=mat.map(row=>row[n]);return {beta,c:ym-sum(mx.map((v,i)=>v*beta[i]))}
+}
+// CART split points are midpoints of observed values, not generator thresholds.
+function cart(rows,keys,depth){
+ const base=mean(rows.map(r=>r.y)),leaf={y:(base*rows.length+.5)/(rows.length+1)}
+ if(!depth||base===0||base===1||rows.length<12)return leaf
+ let best=0,split
+ for(const k of keys){
+  const a=rows.slice().sort((v,u)=>v.x[k]-u.x[k])
+  let n=0
+  for(let j=1;j<a.length;j++){
+   n+=a[j-1].y
+   if(j<4||a.length-j<4||a[j-1].x[k]===a[j].x[k])continue
+   const gain=sq(n-j*base)*a.length/(j*(a.length-j))
+   if(gain>best){best=gain;split={k,v:(a[j-1].x[k]+a[j].x[k])/2}}
+  }
+ }
+ if(!split||best<.48)return leaf
+ const l=[],h=[];for(let r of rows)(r.x[split.k]<split.v?l:h).push(r)
+ return {...split,lo:cart(l,keys,depth-1),hi:cart(h,keys,depth-1)}
+}
+function countTree(t){return t.k?1+countTree(t.lo)+countTree(t.hi):0}
+function losses(m,rows){return rows.map(r=>sq(predict(m,r.x)-r.y))}
+function rankModels(ms,valid){
+ const scale=moment(valid.map(r=>r.y)).sd**2+1e-10
+ for(const m of ms){
+  m.err=mean(losses(m,valid))
+  m.rank=Math.log(1e-10+m.err/scale)+m.cost*1.4/Math.max(15,valid.length)
+ }
+ ms.sort((a,b)=>a.rank-b.rank)
+ const top=ms.slice(0,4),p=top.map(m=>Math.exp(-clamp((m.rank-top[0].rank)*3,0,50)))
+ top.forEach((m,i)=>m.weight=p[i]/sum(p))
+ return top
+}
+function refIds(m){
+ const ids=new Set()
+ function visit(t){
+  if(!t||typeof t==='string')return
+  if(t.op==='ref')ids.add(t.id)
+  else{visit(t.a);visit(t.b)}
+ }
+ m.terms.forEach(visit);return [...ids]
+}
+function search(rows,{level=0,offset=null,binary=false,refs=[],periodic=false,exclude=[],interventions=[],maxTerms=4}={}){
+ const cut=Math.floor(rows.length*.76),train=rows.slice(0,cut),valid=rows.slice(cut)
+ const keys=Object.keys(train[0].x).filter(k=>typeof train[0].x[k]==='number'&&!exclude.includes(k)&&(!k.includes('_')||level>0||periodic))
+ // Reused intervention pairs never enter the chronological validation slice.
+ for(const row of interventions)train.push(row)
+ const y=train.map(r=>r.y-(offset?r.x[offset]:0)),ms=[]
+ const make=(terms,extra={})=>{
+  const cols=terms.map(t=>train.map(r=>termValue(t,r.x)))
+  const m={terms,...fitOLS(cols,y),cost:1+terms.length+terms.filter(t=>typeof t!=='string').length*.75,binary,offset,...extra}
+  ms.push(m);return m
+ }
+ make([])
+ if(periodic&&train.length>=16){
+  const periods=[]
+  for(let d=3;d<=Math.min(76,train.length*.75);d+=.25){
+   const m=make([{op:'sin',a:'day',v:d},{op:'cos',a:'day',v:d}],{period:d})
+   periods.push([m,mean(losses(m,train))]);ms.pop()
+  }
+  periods.sort((a,b)=>a[1]-b[1])
+  const admitted=[]
+  for(const [m] of periods){
+   if(admitted.every(v=>Math.abs(v-m.period)>.7)){ms.push(m);admitted.push(m.period)}
+   if(admitted.length===3)break
+  }
+  // Sequential spectral search. Fit the second oscillation to the residual.
+  if(train.length>=36){
+   const main=periods[0][0],res=train.map(r=>r.y-predict(main,r.x))
+   let best=Infinity,chosen
+   for(let d=3;d<=Math.min(96,train.length*.95);d+=.25){
+    if(Math.abs(d-main.period)<.8)continue
+    const pair=['sin','cos'].map(op=>({op,a:'day',v:d}))
+    const cols=pair.map(t=>train.map(r=>termValue(t,r.x)))
+    const sub={...fitOLS(cols,res),terms:pair}
+    const err=sum(train.map((r,j)=>sq(predict(sub,r.x)-res[j])))
+    if(err<best){best=err;chosen=pair}
+   }
+   if(chosen)make([...main.terms,...chosen],{period:main.period,secondary:chosen[0].v})
+  }
+ }
+ const ranked=keys.map(k=>({k,r:Math.abs(corr(train.map(r=>r.x[k]),y))})).sort((a,b)=>b.r-a.r)
+ const pool=keys.slice(),strong=ranked.slice(0,8).map(z=>z.k)
+ if(level>0){
+  for(const k of strong){
+   pool.push({op:'mul',a:k,b:k})
+   const values=train.map(r=>r.x[k]).sort((a,b)=>a-b)
+   for(const q of [.2,.5,.8])pool.push({op:'hinge',a:k,v:values[Math.floor(values.length*q)]})
+   if(level>=2)for(const l of strong)if(l>k)pool.push({op:'mul',a:k,b:l})
+  }
+  for(const k of keys)if(keys.includes('nb_'+k))pool.push({op:'sub',a:'nb_'+k,b:k})
+  for(const k of keys)if(keys.includes('lag_'+k))pool.push({op:'sub',a:k,b:'lag_'+k})
+ }
+ // Compare a forecast from an earlier study with today's observations.
+ // Only expose the best few derived contrasts to the fit, chosen on training rows.
+ for(const ref of refs){
+  const t={op:'ref',id:ref.id,model:ref.model,global:!!ref.global}
+  pool.push(t)
+  const pred=train.map(r=>termValue(t,r.x)),sub=[]
+  for(const k of keys.filter(k=>k!=='day'&&!k.includes('_'))){
+   const delta=train.map((r,i)=>pred[i]-r.x[k])
+   const binaryDelta=delta.map(v=>+(v>0))
+   if(binaryDelta.every(v=>v===binaryDelta[0]))continue
+   const diff={op:'sub',a:t,b:k}
+   sub.push({expr:{op:'step',a:diff,v:0},score:Math.abs(corr(binaryDelta,y))})
+   sub.push({expr:{op:'hinge',a:diff,v:0},score:Math.abs(corr(delta.map(v=>Math.max(0,v)),y))})
+  }
+  sub.sort((a,b)=>b.score-a.score)
+  for(const v of sub.slice(0,4))if(v.score>.04){pool.push(v.expr);make([v.expr])}
+ }
+ const columns=pool.map(t=>({t,z:train.map(r=>termValue(t,r.x))}))
+ let residual=y,chosen=[]
+ for(let pass=0;pass<maxTerms&&columns.length;pass++){
+  let score=0,index=-1
+  for(let j=0;j<columns.length;j++){
+   let gain=Math.abs(corr(columns[j].z,residual))
+   if(gain>score){score=gain;index=j}
+  }
+  if(index<0||score<.012)break
+  chosen.push(columns.splice(index,1)[0].t)
+  const m=make(chosen.slice())
+  residual=train.map(r=>r.y-predict(m,r.x))
+  if(mean(residual.map(sq))<1e-14)break
+ }
+ if(binary)for(let depth=1;depth<=Math.min(4,level+2);depth++){
+  const tree=cart(train,keys,depth)
+  if(tree.k)ms.push({tree,cost:countTree(tree)*2,binary,terms:[]})
+ }
+ return rankModels(ms,valid)
+}
+function metric(samples,binary){
+ if(!samples.length)return null
+ const err=mean(samples.map(a=>sq(a.p-a.y))),naive=mean(samples.map(a=>sq(a.base-a.y)))
+ const out={n:samples.length,rmse:Math.sqrt(err),base:Math.sqrt(naive),skill:naive>1e-12?1-err/naive:null}
+ if(binary){
+  const pos=samples.filter(a=>a.y===1),neg=samples.filter(a=>a.y===0)
+  out.brier=err;out.bal=pos.length&&neg.length?.5*(mean(pos.map(a=>+(a.p>=.5)))+mean(neg.map(a=>+(a.p<.5)))):null
+ }
+ return out
+}
+
+'use strict'
+const localKeys=['m','temp','s','g','f','n','humid','dust','hardy','organic','snow','fire','flood',...species]
+const globalKeys=['tide','deer','wolf']
+const binaryKeys=['fire','flood',...species]
+const topics=[...globalKeys,...localKeys]
+const globalTarget=k=>globalKeys.includes(k)
+const controls=['m','s','g','f','n','dust']
+const titleOf=k=>pretty(k)+' · 次日'+(binaryKeys.includes(k)?'概率':'数值')
+function sense(w,i){
+ const a=w.a,b=w.geo,h=w.sky,v=w.flags(i)
+ const out={day:w.day,z:b.z[i],tide:h.tide,wind:h.wind+.3*b.wx[i],rain:h.rain*(.74+.45*a.humid[i]+.24*b.wx[i])}
+ for(const k of localKeys)if(a[k])out[k]=k==='fire'?+(a[k][i]>0):a[k][i]
+ for(let j=0;j<3;j++)out[species[j]]=+(!!(v&(1<<j)))
+ const ns=w.near(i)
+ for(const k of ['m','s','temp','g','f','fire','dust','humid','hardy'])out['nb_'+k]=mean(ns.map(j=>a[k][j]))
+ return out
+}
+function withHistory(now,old){
+ const x={...now}
+ for(const k of ['m','temp','s','g','n','humid','dust','tide','rain','f','deer','wolf'])if(k in x)x['lag_'+k]=(old||now)[k]
+ return x
+}
+function globalObs(w){
+ const {day,deer,wolf,tide,m,g,f,humid,fire}=w.series.at(-1)
+ return {day,deer,wolf,tide,m,g,f,humid,fire}
+}
+function stationIds(w,hold){
+ const r=rng(hold?78119:327581),pool=w.land.filter(i=>((i%w.W)/w.W>=.76)===hold)
+ const n=hold?16:44,out=[]
+ for(let step=0;step<n;step++){
+  const special=step<4?pool.filter(i=>w.geo.site[i]):step<10?pool.filter(i=>w.geo.seaDist[i]<.11):[]
+  const pick=choice(r,special.length?special:pool)
+  if(!out.includes(pick))out.push(pick)
+ }
+ return out
+}
+function observeFrame(w,ids){return {day:w.day,global:globalObs(w),local:ids.map(i=>sense(w,i))}}
+function localInput(a,prev,i){return {...withHistory(a.local[i],prev.local[i]),regional:withHistory(a.global,prev.global)}}
+function toRows(frames,k){
+ const rows=[]
+ for(let j=0;j<frames.length-1;j++){
+  const a=frames[j],b=frames[j+1],prev=frames[j-1]||a
+  if(globalTarget(k))rows.push({x:withHistory(a.global,prev.global),y:b.global[k]})
+  else for(let i=0;i<a.local.length;i++)rows.push({x:localInput(a,prev,i),y:b.local[i][k]})
+ }
+ return rows
+}
+function detect(frames,book){
+ if(frames.length<3)return []
+ const latest=frames.slice(-18),rank=[]
+ for(const k of topics){
+  const global=globalTarget(k),rows=toRows(global?frames:latest,k),vals=rows.map(r=>r.y),{sd}=moment(vals)
+  if(sd<1e-7)continue
+  const delta=rows.map(r=>r.y-r.x[k]),err=moment(delta).sd
+  const signals=Object.keys(rows[0].x).filter(b=>b!=='day'&&b!=='regional'&&b!==k).map(b=>[b,corr(rows.map(r=>r.x[b]),delta)]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))
+  const anomaly=Math.max(...delta.map(Math.abs))/(sd+.00001)
+  let period=null,power=0
+  if(global&&frames.length>=18){
+   for(let lag=3;lag<=Math.min(55,Math.floor(vals.length*.6));lag++){
+    const v=corr(vals.slice(lag),vals.slice(0,-lag))
+    if(v>power+.006){power=v;period=lag}
+   }
+  }
+  const past=book.filter(r=>r.k===k),last=past.at(-1)
+  const uncertainty=last?.test?.failed?1.35:last?.status==='支持'?.36:last?1.17:1
+  const cost=global?.75:1.2
+  const value=(.47+Math.min(1.3,err/sd)+.22*Math.min(4,anomaly)+Math.abs(signals[0][1])+(power>.82?1.7:0))*uncertainty/cost
+  const diversity=last&&last.status==='证据不足'?.53:1
+  const recency=last?clamp((frames.at(-1).day-last.end)/38,.04,1):1
+  const score=diversity*value*recency/(1+past.length*.32)*(global&&frames.length<24?.27:1)
+  rank.push({k,score,period,power,err,sd,anomaly,signal:signals[0],reason:(period&&power>.82?'滞后 '+period+' 天相关 '+fmt(power,2)+'。':'')+'日变化与'+pretty(signals[0][0])+'的相关系数 '+fmt(signals[0][1],2)+'，最大变幅 '+fmt(anomaly,1)+'σ。'})
+ }
+ return rank.sort((a,b)=>b.score-a.score)
+}
+function learn(frames,k,book,manual=null){
+ const global=globalTarget(k),binary=binaryKeys.includes(k),prior=book.filter(e=>e.k===k)
+ const source=global?frames:frames.slice(-22)
+ const rows=toRows(source,k)
+ if(rows.length<8)throw Error('观测记录不足，请先推进时间')
+ const level=Math.min(2,prior.filter(e=>e.status!=='支持'||e.test?.failed).length)
+ const refs=[]
+ for(const e of book.slice().reverse()){
+  if(e.status==='支持'&&!e.stale&&!e.test?.failed&&(!global||globalTarget(e.k))&&e.k!==k&&!e.deps.length&&e.model.cost<7&&!refs.some(t=>t.k===e.k)){
+   refs.push({...e,global:globalTarget(e.k)})
+   if(refs.length===4)break
+  }
+ }
+ const trials=book.filter(p=>p.k===k&&p.test?.training).slice(-5)
+ const interventions=trials.flatMap(p=>p.test.training)
+ const models=search(rows,{level,binary,offset:global||binary?null:k,periodic:global,exclude:binary?[k,'lag_'+k]:[],refs,interventions,maxTerms:level+3})
+ const ablated=!manual&&refIds(models[0]).length?search(rows,{level,binary,offset:global||binary?null:k,periodic:global,exclude:binary?[k,'lag_'+k]:[],interventions,maxTerms:level+3})[0]:null
+ if(manual){
+  const model={terms:[manual.factor],beta:[manual.slope],c:manual.intercept,binary,cost:2,weight:null}
+  model.err=mean(losses(model,rows.slice(Math.floor(rows.length*.76))));models.unshift(model)
+ }
+ return {k,models,ablated,used:interventions.length,n:rows.length,level,first:source[0].day,day:source.at(-1).day}
+}
+function proposal(h,frame,prev,ids,history){
+ const {k,models}=h
+ if(globalTarget(k))return null
+ let best=null
+ for(let j=0;j<ids.length;j++){
+  const x=localInput(frame,prev,j)
+  const base=models.map(m=>predict(m,x))
+  for(const key of controls)for(const value of [.06,.45,.94]){
+   if(Math.abs(x[key]-value)<.15||key===k)continue
+   const modified={...x,[key]:value},effects=models.map((m,i)=>predict(m,modified)-base[i])
+   const disagree=moment(effects).sd
+   const count=history.filter(v=>v.key===key&&v.i===ids[j]).length
+   const score=(disagree+.13*Math.abs(effects[0])+.00001*Math.abs(x[key]-value))/(1+count)
+   if(!best||score>best.score)best={i:ids[j],key,value,before:x[key],score,disagree,forecast:effects[0],alternatives:effects}
+  }
+ }
+ return best
+}
+class Branches{
+ constructor(w,i,k){
+  this.a=w.clone();this.b=w.clone();this.i=i;this.k=k;this.start=w.day;this.history=[];this.edits=[]
+ }
+ intervene(key,value,r){
+  if(this.history.length)throw Error('实验已经开始')
+  if(this.edits.length>=4)throw Error('每次分叉最多四项干预')
+  this.b.intervene(this.i,key,value,r);this.b.record()
+  this.edits.push({key,value,r})
+ }
+ read(){
+  const get=w=>globalTarget(this.k)?globalObs(w)[this.k]:sense(w,this.i)[this.k]
+  const a=get(this.a),b=get(this.b);return {day:this.a.day,a,b,diff:b-a}
+ }
+ simulate(n){
+  if(this.history.length+n>16)throw Error('每次实验最多 16 天')
+  for(let i=0;i<n;i++){this.a.step();this.b.step();this.history.push(this.read())}
+  return this.read()
+ }
+ receipt(){return {i:this.i,k:this.k,start:this.start,edits:this.edits,history:this.history,cost:2*this.history.length}}
+}
+function blankBook(){return {papers:[],trials:[],spent:0,seq:0,invalid:[],totalSteps:0,notes:[]}}
+const cloneData=x=>JSON.parse(JSON.stringify(x))
+const toolSchema={
+ observe_region:['i','radius'],observe_history:['days'],detect_anomalies:[],fit_model:['k'],register_hypothesis:['k','factor','slope','intercept'],
+ predict:['id','i'],create_experiment:['i','k'],intervene:['key','value','radius'],simulate:['days'],measure:[],search_knowledge:[],plan_research:['k'],evaluate_hypothesis:['id']
+}
+function check(ok,msg='参数不在允许范围'){if(!ok)throw Error(msg)}
+const inRange=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi
+function applyBook(book,e){
+ book.papers.push(e)
+ for(const old of book.papers.slice(-50)){
+  if(old.k===e.k&&old.status==='支持'&&!old.stale&&old.id!==e.id&&e.previous?.id===old.id&&e.previous.skill<-.15){
+   old.stale=true
+   for(const v of book.papers)if(v.deps.includes(old.id))v.stale=true
+  }
+ }
+ if(e.status!=='支持'){
+  for(const old of book.papers)if(old.k===e.k&&old.id!==e.id&&old.status==='支持'&&formula(old.model)===formula(e.model)){
+   old.stale=true
+   for(const v of book.papers)if(v.deps.includes(old.id))v.stale=true
+  }
+ }
+ if(e.status==='失配')book.invalid.push({id:e.id,k:e.k,day:e.end,error:e.example})
+ if(book.invalid.length>100)book.invalid.shift()
+}
+// The policy receives this fixed message protocol. No callbacks into the simulator.
+class SymbolicScientist{
+ plan(call){
+  const shortlist=call('detect_anomalies',{})
+  if(!shortlist.length)throw Error('暂无可研究的变化')
+  return call('plan_research',{k:shortlist[0].k})
+ }
+}
+class Observatory{
+ #world
+ #hidden
+ #shadow
+ #branch
+ constructor(w,agent=new SymbolicScientist()){
+  this.#world=w;this.agent=agent;this.ids=stationIds(w,false);this.#hidden=stationIds(w,true)
+  this.frames=[observeFrame(w,this.ids)];this.#shadow=[observeFrame(w,this.#hidden)]
+  this.book=blankBook();this.pending=null;this.budget=12000;this.last=null
+ }
+ snapshot(){
+  return {frames:this.frames.slice(),shadow:this.#shadow.slice(),book:{...this.book,papers:this.book.papers.map(v=>({...v})),trials:this.book.trials.map(v=>({...v})),notes:this.book.notes.slice(),invalid:this.book.invalid.slice()},pending:structuredClone(this.pending),last:structuredClone(this.last)}
+ }
+ restore(buf){
+  this.frames=buf.frames.slice();this.#shadow=buf.shadow.slice();this.book=structuredClone(buf.book);this.pending=structuredClone(buf.pending);this.last=structuredClone(buf.last)
+  this.#branch=null
+ }
+ resample(){
+  const w=this.#world
+  w.record();this.frames[this.frames.length-1]=observeFrame(w,this.ids)
+  this.#shadow[this.#shadow.length-1]=observeFrame(w,this.#hidden)
+  if(this.pending){this.book.notes.push({day:w.day,k:this.pending.k,reason:'主世界干预，中止本轮验证'});this.pending=null}
+  this.#branch=null
+ }
+ charge(n){check(this.book.spent+n<=this.budget,'本次世界研究预算已用尽');this.book.spent+=n}
+ call(name,args={}){
+  try{
+   check(Object.hasOwn(toolSchema,name),'未知工具')
+   check(args&&typeof args==='object'&&!Array.isArray(args)&&Object.keys(args).every(k=>toolSchema[name].includes(k)))
+   const {i,radius=0,k,days=1,id,key,value}=args,w=this.#world
+   if(toolSchema[name].includes('i'))check(inRange(i,0,w.N-1)&&!w.geo.water[i]&&i%w.W<w.W*.76,'需要西部公开区的陆地坐标')
+   if(toolSchema[name].includes('k'))check(topics.includes(k))
+   check(inRange(radius,0,3))
+   const paper=this.book.papers.find(v=>v.id===id)
+   if(toolSchema[name].includes('id'))check(paper,'未知理论')
+   const fee=({fit_model:5,register_hypothesis:5,plan_research:6,create_experiment:2,simulate:2*days,observe_region:1+radius*radius})[name]??1
+   check(inRange(days,1,name==='observe_history'?60:16))
+   const before=this.book.spent;this.charge(fee)
+   let data
+   switch(name){
+    case 'observe_region':data=w.disk(i,radius).filter(j=>!w.geo.water[j]&&j%w.W<w.W*.76).map(j=>({i:j,x:sense(w,j)}));break
+    case 'observe_history':data={ids:this.ids,frames:this.frames.slice(-days)};break
+    case 'detect_anomalies':data=detect(this.frames,this.book.papers);break
+    case 'search_knowledge':data=this.book.papers.slice(-18).map(({example,points,hold,...e})=>e);break
+    case 'fit_model':data=learn(this.frames,k,this.book.papers);break
+    case 'register_hypothesis':{
+     const {factor,slope,intercept}=args
+     check(Object.hasOwn(globalTarget(k)?globalObs(w):sense(w,this.ids[0]),factor)&&[slope,intercept].every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))
+     data=this.register(k,{factor,slope,intercept});break
+    }
+    case 'plan_research':data=this.register(k);break
+    case 'evaluate_hypothesis':data={metric:paper.public,status:paper.status};break
+    case 'predict':{
+     const frame=this.frames.at(-2),index=this.ids.indexOf(i)
+     data=predict(paper.model,globalTarget(paper.k)?withHistory(globalObs(w),frame?.global):{...withHistory(sense(w,i),frame?.local[index]),regional:withHistory(globalObs(w),frame?.global)});break
+    }
+    case 'create_experiment':this.#branch=new Branches(w,i,k);data=this.#branch.read();break
+    case 'intervene':check(controls.includes(key)&&Number.isFinite(value)&&value>=0&&value<=1);check(this.#branch,'请先分叉')
+     check(this.#branch.b.disk(this.#branch.i,radius).every(j=>j%w.W<w.W*.76),'超出公开区域')
+     this.#branch.intervene(key,value,radius);data=this.#branch.read();break
+    case 'simulate':check(this.#branch,'请先分叉');data=this.#branch.simulate(days)
+     if(this.#branch.detail&&this.book.trials.includes(this.#branch.detail))Object.assign(this.#branch.detail,cloneData(this.#branch.receipt()))
+     else{this.logTrial(this.#branch.receipt());this.#branch.detail=this.book.trials.at(-1)}
+     break
+    case 'measure':check(this.#branch,'请先分叉');data=this.#branch.read();break
+   }
+   return {ok:true,data:cloneData(data),cost:this.book.spent-before,remaining:this.budget-this.book.spent}
+  }catch(e){return {ok:false,error:e.message,remaining:this.budget-this.book.spent}}
+ }
+ logTrial(t){this.book.trials.push(cloneData(t));if(this.book.trials.length>120)this.book.trials.shift()}
+ dispatch(name,args){const result=this.call(name,args);if(!result.ok)throw Error(result.error);return result.data}
+ plan(){return this.agent.plan(this.dispatch.bind(this))}
+
+ register(k,manual=null){
+  const w=this.#world,b=this.book
+  check(!this.pending,'已有进行中的验证')
+  check(this.frames.length>=10,'请先累积至少 10 天观测')
+  const h=learn(this.frames,k,b.papers,manual),m=h.models[0]
+  const candidate=detect(this.frames,b.papers).find(q=>q.k===k)
+  const e={id:++b.seq,k,day:w.day,first:h.first,n:h.n,used:h.used,level:h.level,model:m,withoutRefs:h.ablated,models:h.models.slice(1,4),
+   reason:manual?'人工登记':candidate?.reason||'手动指定课题',deps:refIds(m),
+   scope:globalTarget(k)?'全域序列':'西部站点',status:'前瞻中',steps:0,publicRows:[],holdRows:[],phase:'预测已冻结'}
+  if(!globalTarget(k)&&!manual){
+   const action=proposal(h,this.frames.at(-1),this.frames.at(-2),this.ids,b.trials)
+   this.charge(6)
+   const branch=new Branches(w,action.i,k)
+   branch.intervene(action.key,action.value,0)
+   const prev=this.frames.at(-2).local[this.ids.indexOf(action.i)]
+   const pair=[branch.a,branch.b].map(u=>({...withHistory(sense(u,action.i),prev),regional:withHistory(globalObs(u),this.frames.at(-2).global)}))
+   branch.simulate(3)
+   e.test={...action,...branch.receipt()};e.test.error=Math.abs(action.forecast-e.test.history[0].diff)
+   e.test.training=pair.map((x,j)=>({x,y:e.test.history[0][j?'b':'a']}))
+   e.test.failed=e.test.error>Math.max(.0001,2*Math.sqrt(m.err))&&e.test.error>Math.abs(e.test.history[0].diff)*.4
+   this.logTrial(e.test);this.last=e.test
+  }
+  if(m.period)e.future=Array.from({length:5},(_,j)=>predict(m,{day:w.day+j}))
+  this.pending=e
+  return {id:e.id,k,model:m,reason:e.reason,test:e.test??null}
+ }
+ step(){
+  const w=this.#world,frames=this.frames,shadow=this.#shadow,e=this.pending
+  // The predictions are computed before the state transition, including withheld stations.
+  const old=e?this.book.papers.findLast(p=>p.k===e.k&&p.status==='支持'&&!p.stale):null
+  const forecasts=(history,ids)=>{
+   const a=history.at(-1),b=history.at(-2)||a,global=globalTarget(e.k)
+   return (global?[a.global]:a.local).map((row,j)=>{
+    const x=global?withHistory(row,b.global):localInput(a,b,j)
+    return {p:predict(e.model,x),na:e.withoutRefs?predict(e.withoutRefs,x):null,prior:old?predict(old.model,x):null,base:x[e.k],i:global?null:ids[j],day:w.day+1}
+   })
+  }
+  const pub=e?forecasts(frames,this.ids):[],held=e&&!globalTarget(e.k)?forecasts(shadow,this.#hidden):[]
+  w.step();this.book.totalSteps++
+  frames.push(observeFrame(w,this.ids));shadow.push(observeFrame(w,this.#hidden))
+  if(frames.length>112){frames.shift();shadow.shift()}
+  if(!e)return
+  const fill=(records,frame)=>records.map((v,j)=>({...v,y:(v.i===null?frame.global:frame.local[j])[e.k]}))
+  e.publicRows.push(...fill(pub,frames.at(-1)));e.holdRows.push(...fill(held,shadow.at(-1)));e.steps++
+  if(e.steps===5)this.finish()
+ }
+ finish(){
+  const e=this.pending,binary=binaryKeys.includes(e.k),b=this.book
+  const old=b.papers.findLast(p=>p.k===e.k&&p.status==='支持'&&!p.stale)
+  if(e.withoutRefs)e.ablation=metric(e.publicRows.map(v=>({...v,p:v.na})),binary)
+  if(old)e.previous={id:old.id,...metric(e.publicRows.map(v=>({...v,p:v.prior})),binary)}
+  e.public=metric(e.publicRows,binary);e.hold=metric(e.holdRows,binary);e.end=this.#world.day
+  const m=e.public
+  e.status=m.skill===null||binary&&m.bal===null?'证据不足':m.skill>.09&&(!binary||m.bal>=.63)?'支持':m.skill<-.04?'失配':'未解'
+  e.points=e.publicRows.slice(-this.ids.length).concat(e.holdRows.slice(-this.#hidden.length))
+  e.example=e.publicRows.reduce((a,v)=>Math.abs(v.p-v.y)>Math.abs(a.p-a.y)?v:a)
+  e.evidence=e.publicRows.map(({day,p,y,i,na})=>[day,p,y,i,na])
+  if(e.future)e.multi=Math.sqrt(mean(e.publicRows.map((v,i)=>sq(e.future[i]-v.y))))
+  delete e.publicRows;delete e.holdRows;delete e.phase
+  applyBook(b,e);this.pending=null
+ }
+}
+
+'use strict'
+// Separate metrology fixture. Identical initial designs, disturbance tape and test draws.
+const strategies=['线性 · 随机','符号 · 随机','符号 · 分歧']
+const suites=['同参数新样本','边界外推','换参数冻结','隐藏驱动']
+function benchmark(seed,policy,n=48){
+ const gen=rng(seed^76131),design=rng(seed^817711),tape=rng(seed^1237)
+ const a=.25+.55*gen(),b=.12+.2*gen(),threshold=.25+.34*gen()
+ const point=(r,range=.72)=>({m:r()*range,s:r()*range,f:r()*range})
+ const oracle=(x,j,r)=>.12+(j===2?a*.48:a)*x.m-b*x.s+.39*x.f*x.m-.52*Math.max(0,x.m-threshold)+(j===3?.37*Math.sin(11*x.f+TAU*r()):0)
+ const rows=[],trajectory=[]
+ let models
+ for(let step=0;step<n;step++){
+  if(step>=12&&step%6===0)models=search(rows,{level:policy?2:0,maxTerms:policy?5:3})
+  const options=Array.from({length:22},()=>point(design));let x=options[0]
+  if(policy===2&&models){
+   let best=-1
+   for(const p of options){
+    const dis=moment(models.map(m=>predict(m,p))).sd
+    const novelty=Math.min(...rows.map(v=>Math.hypot(v.x.m-p.m,v.x.s-p.s,v.x.f-p.f)))
+    const gain=dis+.07*novelty
+    if(gain>best){best=gain;x=p}
+   }
+  }
+  const y=oracle(x,0,tape)+.025*(tape()-.5)
+  trajectory.push([step,x.m,x.s,x.f,y,models?predict(models[0],x):null])
+  rows.push({x,y})
+ }
+ const model=search(rows,{level:policy?2:0,maxTerms:policy?5:3})[0]
+ const metrics=suites.map((_,j)=>{
+  const r=rng(seed^90481),tests=[]
+  for(let i=0;i<240;i++){
+   const x=point(r);if(j===1)x.m=.72+r()*.28
+   const y=oracle(x,j,r),p=predict(model,x)
+   tests.push({p,y,base:mean(rows.map(v=>v.y))})
+  }
+  return metric(tests,false).rmse
+ })
+ return {seed,policy,n,cost:model.cost,model,metrics,trajectory}
+}
+function aggregate(records){
+ return strategies.map((name,j)=>{
+  const rows=records.filter(v=>v.policy===j)
+  return {name,n:rows.length,metrics:suites.map((_,u)=>{
+   const values=rows.map(r=>r.metrics[u]),{m,sd}=moment(values)
+   return {m,se:values.length>1?sd/Math.sqrt(values.length-1):null}
+  })}
+ })
+}
+function pack(w,obs,sel){
+ return {version:5,config:w.config(),day:w.day,a:w.a,animals:w.animals,events:w.events,series:w.series,ledger:w.ledger,science:obs.snapshot(),sel}
+}
+function unpack(data){
+ check(data.version===5,'不支持的存档版本')
+ const w=new World(data.config)
+ for(const k of fields)check(data.a[k] instanceof Float32Array&&data.a[k].length===w.N,'无效字段')
+ for(const k of ['day','a','animals','events','series','ledger'])w[k]=data[k]
+ w.sky=climate(w,w.day)
+ const obs=new Observatory(w);obs.restore(data.science)
+ return {w,obs,sel:data.sel}
+}
+
+'use strict'
+const $=id=>document.getElementById(id),canvas=$('map'),ctx=canvas.getContext('2d')
+let w,obs,sel,tab=0,tool=0,undo=[],timer=null,runMode='',branch=null,showSites=false,view={z:1,x:0,y:0},siteIndex=-1,batch=[],running=false
+const tags=['淡水泉','盐泉','地热口','荧砂矿'],keyNames=['inspect','rain','f','g','n','s','fire','clear','deer','wolf','dust']
+const layerNames={earth:'生态全景',z:'地势与水系',basin:'分水区',temp:'温度',humid:'湿度',wind:'东向风速',m:'土壤水分',aquifer:'地下水',s:'盐分',n:'肥力',organic:'腐殖质',snow:'积雪',g:'牧草',f:'树冠',hardy:'耐旱型频率',risk:'野火风险',dust:'荧砂浓度',blue:'蓝星花',amber:'琥珀菌',orchid:'雾灯兰',errors:'前瞻误差'}
+const pos=i=>'('+w.xy(i).join(', ')+')',site=i=>tags[w.geo.site[i]-1],date=d=>'第 '+(1+Math.floor(d/96))+' 年 · '+'春夏秋冬'[Math.floor(d/24)%4]+' '+(d%24+1)+' 日'
+const options=(el,keys,f)=>$(el).innerHTML=keys.map(k=>'<option value="'+k+'">'+f(k)+'</option>').join('')
+options('layer',Object.keys(layerNames),k=>layerNames[k])
+options('target',topics,pretty);options('response',topics,pretty);$('response').value='g'
+options('action',controls,pretty);options('curve',['tide','deer','wolf','g','f','m','hardy','humid','dust','fire'],pretty)
+options('size',[0,1,2,3],k=>['轻量','标准','大型','超大型'][k]+' · '+sizes[k].join(' × '))
+options('preset',[0,1,2,3],k=>climates[k])
+const kit=[
+ ['探查','M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0M14 14l6 6','点选地块查看环境。滚轮缩放，拖动平移。金框是当前样本。'],
+ ['降雨','M5 14a4 4 0 0 1 1-8 6 6 0 0 1 11 1 4 4 0 0 1 1 7ZM8 17l-1 3m6-3-1 3m6-3-1 3','局部补水，淋洗盐分，扑灭明火。'],
+ ['造林','M12 2 5 12h3l-4 6h16l-4-6h3ZM12 18v4','栽种小片树林。留意遮阴和土壤湿度的变化。'],
+ ['播草','M12 21Q11 8 2 8q0 10 10 10m0-3Q11 4 22 3q0 11-10 12','播种牧草，为鹿群提供食物。'],
+ ['堆肥','M3 17q9-14 18 0v3H3ZM12 10V4m0 4-5-4m5 4 5-4','增加土壤养分。观察肥力是否足以改变物候。'],
+ ['引盐','M12 2 4 12a8 8 0 0 0 16 0ZM9 14h6m-3-3v6','把局部盐分调至 90%。盐分会抑制植物生长。'],
+ ['引火','M12 2q8 8 8 13a8 8 0 0 1-16 0q0-4 3-7l2 4q4-3 3-10Z','在干燥地块引燃野火。火沿风势蔓延，烧后留下灰烬。'],
+ ['防火带','M3 7h18M3 17h18M7 7 3 14m10-7-6 10M19 7l-6 10m8-5-3 5','清除周围草木与明火，阻断火势。'],
+ ['放鹿','M7 8 3 4m4 4V2m10 6 4-4m-4 4V2M5 9h14l-4 11H9Z','在选中陆地放入一只鹿。'],
+ ['放狼','M4 3 10 8h4l6-5-1 12-7 6-7-6ZM8 12l2 1m6-1-2 1','在选中陆地放入一匹狼。']
+,['荧砂','M12 2 5 12l7 10 7-10ZM5 12h14','投放荧砂，沿下风向观察输运及衰减。']
+];
+$('tools').innerHTML=kit.map(([name,path])=>'<button><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+name+'</button>').join('');
+let toastId;
+function say(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,3400)}
+
+function chooseTool(n){
+ tool=n;[...$('tools').children].forEach((v,j)=>v.classList.toggle('on',n===j));$('toolnote').textContent=kit[n][2];
+}
+[...$('tools').children].forEach((v,j)=>v.onclick=()=>chooseTool(j));
+
+function safely(fn){try{return fn()}catch(e){pause();say(e.message);console.error(e)}}
+function cellName(i){
+ const a=w.a,b=w.geo
+ return site(i)||(['','河道','外海','湖泊'][b.water[i]])||(a.fire[i]?'燃烧地':a.flood[i]?'潮滩':a.snow[i]>.18?'雪地':a.ash[i]>.45?'火烧迹地':a.s[i]>.52?'盐沼':a.f[i]>.52?'密林':a.f[i]>.26?'疏林':a.m[i]>.73?'湿地':a.g[i]>.35?'草甸':b.z[i]>.65?'岩坡':'旱地')
+}
+const mix=(a,b,t)=>'rgb('+a.map((n,j)=>round(n+(b[j]-n)*clamp(t))).join(',')+')'
+function rect(g,x,y,width,height,color){g.fillStyle=color;g.fillRect(round(x),round(y),width,height)}
+function pine(g,x,y,size,snow){
+ const dark=snow?'#476b69':'#1d503e',mid=snow?'#afccbf':'#317254',tip=snow?'#effafa':'#659e65';
+ rect(g,x-5,y-2,13,4,'#122f304d');rect(g,x-1,y-7,3,8,'#745335');
+ for(let h=0;h<3;h++){
+  const d=size-h*2,Y=y-4-h*4;
+  rect(g,x-d,Y-3,2*d+1,4,dark);rect(g,x-d+2,Y-6,2*d-3,4,mid);
+  rect(g,x-d+2,Y-4,d-1,3,tip);
+ }
+ rect(g,x-1,y-20,3,5,tip);
+}
+function crystal(g,x,y,color){
+ rect(g,x-1,y-7,3,15,'#102b33');rect(g,x-7,y-1,15,3,'#102b33');
+ for(let n=-5;n<=5;n++){let d=5-Math.abs(n);rect(g,x-d,y+n,2*d+1,1,color)}
+ rect(g,x-1,y-1,3,3,'#193742');
+}
+
+function drawAnimal(a,phase){
+ const T=24,X=i=>i%w.W,Y=i=>Math.floor(i/w.W),g=ctx,x=X(a.i)*T+12,y=Y(a.i)*T+15-(phase%6===a.i%6?2:0),wolf=a.wolf;
+ const body=wolf?'#656277':'#d68e49',hi=wolf?'#c1becd':'#ffd18c';
+ rect(g,x-8,y+2,16,4,'#15282560');
+ for(const k of [-5,3])rect(g,x+k,y,2,6,'#302f31');
+ rect(g,x-7,y-6,13,8,'#383133');rect(g,x-6,y-6,11,6,body);rect(g,x-5,y-6,9,2,hi);
+ rect(g,x+3,y-10,6,8,body);rect(g,x+4,y-12,2,4,'#463b36');rect(g,x+7,y-9,2,2,'#0d2027');
+ rect(g,x+7,y-6,4,3,hi);rect(g,x-9,y-7,wolf?5:3,3,hi);
+ if(!wolf){rect(g,x+1,y-15,2,6,'#f9e5c2');rect(g,x-1,y-13,4,2,'#f9e5c2')}
+}
+
+const colors=['#80bfff','#ffbc5e','#efa2ff']
+const scales={temp:[[114,188,234],[230,97,61]],m:[[163,110,64],[72,201,205]],s:[[39,82,72],[255,181,220]],risk:[[44,81,76],[255,91,41]],dust:[[15,39,55],[97,255,213]],z:[[193,218,145],[117,87,78]],wind:[[111,185,248],[255,169,84]]}
+const ramp=(lo,hi)=>Array.from({length:101},(_,i)=>mix(lo,hi,i*.01))
+const palettes=Object.fromEntries(Object.entries(scales).map(([k,v])=>[k,ramp(...v)])),normal=ramp([37,68,74],[172,225,122])
+const sea=ramp([14,57,88],[44,146,154]),grass=ramp([196,158,93],[126,174,88]),forest=ramp([116,164,83],[35,102,73]),wet=ramp([136,172,97],[61,144,124]),snow=ramp([166,194,179],[238,248,242])
+const valueAt=(i,k)=>k==='z'?w.geo.z[i]:k==='wind'?w.sky.wind+.3*w.geo.wx[i]:k==='risk'?w.risk(i):w.a[k]?.[i]
+function terrainColor(i,layer){
+ const a=w.a,b=w.geo
+ if(b.water[i]&&layer!=='temp'&&layer!=='dust'&&layer!=='wind')return b.water[i]===2?sea[round(100*clamp(1+b.seaDist[i]*4+b.porous[i]*.1))]:b.water[i]===3?'#247d99':'#329ba8'
+ if(layer==='basin')return ['','#9cae61','#558e81','#c08c6c'][b.basin[i]]
+ if(layer==='errors')return '#213737'
+ if(species.includes(layer)){let j=species.indexOf(layer);return w.flags(i)&(1<<j)?colors[j]:'#203f3e'}
+ if(layer!=='earth'){
+  let v=valueAt(i,layer)
+  if(layer==='temp')v=(v+13)/52
+  if(layer==='wind')v=.5+.38*v
+  if(layer==='dust')v=Math.log1p(1000*v)/6
+  return (palettes[layer]||normal)[round(100*clamp(v))]
+ }
+ if(a.fire[i])return '#ff7939'
+ if(a.flood[i])return '#5ca5a0'
+ if(a.snow[i]>.075)return snow[round(100*clamp(a.snow[i]*1.7))]
+ if(a.ash[i]>.18)return '#6c6755'
+ if(a.s[i]>.37)return '#bdac8d'
+ if(a.f[i]>.25)return forest[round(100*a.f[i])]
+ if(a.m[i]>.69)return wet[round(100*clamp((a.m[i]-.69)*2.3))]
+ if(b.z[i]>.74)return '#a69c84'
+ return grass[round(100*clamp(a.g[i]+.08*b.porous[i]))]
+}
+function mapLegend(k){
+ const pair=scales[k]||[[37,68,74],[172,225,122]]
+ const items=k==='earth'?[['#359cad','河海'],['#97b563','草甸'],['#338761','树林'],['#ffa862','鹿'],['#aaa1c1','狼'],['#e6fdb3','特殊地貌']]:k==='errors'?[['#ffc374','高估'],['#d898ff','低估'],['#95d5b1','微小误差'],['#294647','未评估']]:k==='basin'?[['#9cae61','北支'],['#558e81','南支'],['#c08c6c','岛屿']]:species.includes(k)?[[colors[species.indexOf(k)],pretty(k)+'显现']]:[[mix(...pair,0),k==='temp'?'−13 °C':'低'],[mix(...pair,1),k==='temp'?'39 °C':'高']]
+ if(showSites)items.push(['#bcffde','公开站'],['#ffbd86','东部保留站'])
+ $('legend').innerHTML=items.map(([c,label])=>'<span><i style="background:'+c+'"></i>'+label+'</span>').join('')
+}
+function selectedPaper(){return obs.book.papers.find(e=>e.id===+$('paperId').value)||obs.book.papers.at(-1)}
+function draw(){
+ const {W,H,geo:b,a}=w,g=ctx,cell=canvas.width*view.z/W,k=$('layer').value,d=cell/24
+ const x0=Math.floor(view.x),y0=Math.floor(view.y),x1=Math.min(W,Math.ceil(view.x+W/view.z)),y1=Math.min(H,Math.ceil(view.y+H/view.z))
+ g.setTransform(d,0,0,d,-view.x*cell,-view.y*cell)
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+  const i=y*W+x,X=x*24,Y=y*24,h=hash(i^w.seed)
+  rect(g,X,Y,25,25,terrainColor(i,k))
+  if(k!=='earth')continue
+  if(b.water[i]||a.flood[i]){
+   if(h%3===0)rect(g,X+(w.day+h)%11,Y+9,11,2,'#bcf6ea66')
+   if(b.water[i]&&x<W-1&&!b.water[i+1])rect(g,X+21,Y,3,24,'#b7ebcd91')
+  }else{
+   if(cell>=7)rect(g,X+(h%14),Y+((h>>>4)%16),5,3,'#f3f6c52c')
+   if(cell>15)for(let j=0;j<5;j++)rect(g,X+((h>>>(j*3))%19),Y+((h>>>(j*5))%20),3,3,j%2?'#fff8b737':'#26432b2b')
+   if(b.z[i]>.7&&a.f[i]<.3&&h%3===0){rect(g,X+4,Y+12,16,7,'#666961');rect(g,X+7,Y+8,10,7,'#b4ae99')}
+   if(a.f[i]>.23&&h%100<a.f[i]*126){
+    if(cell>6)pine(g,X+11+h%4,Y+22,7,a.snow[i]>.12)
+    else rect(g,X+6,Y+5,13,14,'#235f47')
+   }
+   if(cell>13&&h%4===0){
+    const flags=w.flags(i)
+    for(let j=0;j<3;j++)if(flags&(1<<j))rect(g,X+3+j*6,Y+15+h%4,4,4,colors[j])
+   }
+   if(a.fire[i])rect(g,X+8,Y+5,7,15,'#ffdf68')
+  }
+ }
+ if(k==='earth'){
+  for(const animal of w.animals)drawAnimal(animal,w.day)
+  for(const i of w.sites){let [x,y]=w.xy(i);g.save();g.translate(x*24+12,y*24+12);g.scale(Math.max(1,20/cell),Math.max(1,20/cell));crystal(g,0,0,['','#73ffff','#ffebda','#ff8750','#ceff59'][b.site[i]]);g.restore()}
+ }
+ g.setTransform(1,0,0,1,0,0)
+ const mark=(i,c,r,square=false)=>{
+  if(i===null)return
+  const [x,y]=w.xy(i),u=(x-view.x+.5)*cell,v=(y-view.y+.5)*cell
+  g.beginPath();if(square)g.rect(u-r,v-r,r*2,r*2);else g.arc(u,v,r,0,TAU)
+  g.strokeStyle='#103337';g.lineWidth=5;g.stroke();g.strokeStyle=c;g.lineWidth=2.5;g.stroke()
+ }
+ if(showSites){
+  obs.ids.forEach(i=>mark(i,'#bcffde',5))
+  stationIds(w,true).forEach(i=>mark(i,'#ffbd86',5,true))
+ }
+ if(k==='errors'){
+  const p=selectedPaper()
+  if(p)for(const a of p.points){
+   const er=(a.p-a.y)/Math.max(.00001,p.public.rmse)
+   mark(a.i,Math.abs(er)<.18?'#95d5b1':er>0?'#ffc374':'#d898ff',clamp(5+4*Math.abs(er),5,17))
+  }
+ }
+ mark(sel,'#fff19a',Math.max(8,cell*.5),true)
+ $('coord').textContent=pos(sel)+' · '+cellName(sel)+'  '+(k==='errors'?'记录 #'+(selectedPaper()?.id||'—'):['earth','basin',...species].includes(k)?round(a.temp[sel])+'°C':fmt(valueAt(sel,k)))
+ $('zoom').textContent=view.z+'×';$('inset').hidden=view.z===1
+ if(view.z>1){
+  const mini=$('inset').getContext('2d')
+  for(let y=0;y<135;y+=2)for(let x=0;x<180;x+=2)rect(mini,x,y,2,2,terrainColor(Math.floor(x*W/180)+W*Math.floor(y*H/135),'earth'))
+  mini.strokeStyle='#ffe785';mini.lineWidth=2;mini.strokeRect(180*view.x/W,135*view.y/H,180/view.z,135/view.z)
+ }
+}
+function camera(z,x=sel%w.W+.5,y=Math.floor(sel/w.W)+.5,fx=.5,fy=.5){
+ z=clamp(z,1,10)
+ view={z,x:clamp(x-w.W*fx/z,0,w.W-w.W/z),y:clamp(y-w.H*fy/z,0,w.H-w.H/z)}
+ draw()
+}
+function focusCell(i){
+ if(!inRange(i,0,w.N-1))return
+ sel=i;camera(Math.max(3,view.z));refresh()
+}
+function coords(e){
+ const b=canvas.getBoundingClientRect(),fx=clamp((e.clientX-b.left)/b.width,0,.99999),fy=clamp((e.clientY-b.top)/b.height,0,.99999)
+ const x=view.x+fx*w.W/view.z,y=view.y+fy*w.H/view.z
+ return {x,y,fx,fy,i:Math.floor(x)+Math.floor(y)*w.W}
+}
+let drag=null
+canvas.onpointerdown=e=>{if(e.button===0){canvas.setPointerCapture(e.pointerId);drag={...view,px:e.clientX,py:e.clientY};$('hover').style.display='none'}}
+canvas.onpointermove=e=>{
+ const b=canvas.getBoundingClientRect(),{i}=coords(e)
+ if(drag){
+  const dx=e.clientX-drag.px,dy=e.clientY-drag.py
+  if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true
+  if(drag.moved)camera(view.z,drag.x-dx*w.W/b.width/view.z,drag.y-dy*w.H/b.height/view.z,0,0)
+ }else{
+  const h=$('hover');h.style.display='block';h.textContent=pos(i)+' '+cellName(i)+' · 水分 '+pct(w.a.m[i])
+  h.style.left=clamp(e.clientX-b.left+10,0,b.width-h.offsetWidth)+'px';h.style.top=Math.max(2,e.clientY-b.top-36)+'px'
+ }
+}
+canvas.onpointerleave=()=>$('hover').style.display='none'
+canvas.onpointerup=e=>{if(drag&&!drag.moved)selectCell(coords(e).i);drag=null}
+canvas.onpointercancel=()=>drag=null
+canvas.onwheel=e=>{e.preventDefault();const p=coords(e);camera(view.z-Math.sign(e.deltaY),p.x,p.y,p.fx,p.fy)}
+canvas.onkeydown=e=>{
+ const j=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].indexOf(e.key)
+ if(j>=0){e.preventDefault();sel=w.near(sel)[[1,0,2,3][j]];camera(view.z);refresh()}
+ if(e.key==='Enter')selectCell(sel)
+}
+$('inset').onclick=e=>{const b=e.target.getBoundingClientRect();camera(view.z,w.W*e.offsetX/b.width,w.H*e.offsetY/b.height)}
+$('minus').onclick=()=>camera(view.z-1);$('plus').onclick=()=>camera(view.z+1);$('zoom').onclick=()=>camera(1)
+$('stations').onclick=()=>{showSites=!showSites;$('stations').classList.toggle('on',showSites);refresh()}
+$('goto').onclick=$('locate').onclick=()=>{pause();chooseTool(0);$('layer').value='earth';switchTab(1);focusCell(w.sites[++siteIndex%w.sites.length])}
+$('layer').onchange=()=>{
+ if($('layer').value==='errors'&&!selectedPaper()?.hold){$('layer').value='earth';say('请先在知识库选中一份已验证的局地理论。')}
+ refresh()
+}
+
+const stats=rows=>'<div class="metrics">'+rows.map(([value,title])=>'<div><b>'+value+'</b><small>'+title+'</small></div>').join('')+'</div>'
+const meter=(title,v,color)=>'<div class="meter"><span>'+title+'</span><div class="track"><i style="width:'+pct(clamp(v))+';background:'+color+'"></i></div><output>'+pct(v)+'</output></div>'
+const status=e=>'<span class="pill '+(e.stale?'soft':e.status==='支持'?'':e.status==='失配'?'warn':'soft')+'">'+(e.stale?'待复核':e.status)+'</span>'
+const line=(name,value)=>'<div class="spread line"><span>'+name+'</span><span class="mono">'+value+'</span></div>'
+function plot(el,rows,keys,colors){
+ const g=el.getContext('2d'),W=el.width,H=el.height,values=keys.flatMap(k=>rows.map(v=>v[k])).filter(Number.isFinite)
+ const lo=Math.min(...values),hi=Math.max(...values)
+ g.clearRect(0,0,W,H);if(!values.length)return
+ g.font='16px Consolas';g.fillStyle='#9db5b3'
+ for(let i=0;i<=2;i++){const y=14+i*(H-28)/2;rect(g,74,y,W-82,1,'#355052');g.fillText(fmt(hi-i*(hi-lo)/2,3),1,y+5)}
+ keys.forEach((key,j)=>{
+  g.beginPath();g.strokeStyle=colors[j];g.lineWidth=2.8
+  rows.forEach((v,i)=>{
+   if(!Number.isFinite(v[key]))return
+   const x=75+i*(W-86)/Math.max(1,rows.length-1),y=14+(H-28)*(hi-v[key])/Math.max(1e-9,hi-lo)
+   g.lineTo(x,y);if(i===rows.length-1)rect(g,x-3,y-3,6,6,colors[j])
+  })
+  g.stroke()
+ })
+}
+function trend(){
+ const k=$('curve').value,v=w.series.at(-1)
+ plot($('trend'),w.series.slice(-96),[k],['#98e4bc'])
+ $('numbers').innerHTML=['鹿 '+v.deer,'狼 '+v.wolf,'树冠 '+pct(v.f),'牧草 '+pct(v.g),'耐旱型 '+pct(v.hardy),'火点 '+v.fire].map(t=>'<span>'+t+'</span>').join('')
+}
+$('curve').onchange=trend
+function trialSummary(t){
+ if(!t)return ''
+ const last=t.history.at(-1)
+ return '<div class="line fine"><b>'+pretty(t.k)+'</b>　<button class="link" data-i="'+t.i+'">'+pos(t.i)+' ↗</button>　D'+t.start+'<br>'+t.edits.map(v=>pretty(v.key)+' → '+fmt(v.value)+'，半径 '+v.r).join(' / ')+
+ (t.forecast!=null?'<br>次日差值预测 '+fmt(t.forecast)+'，实测 '+fmt(t.history[0].diff)+'<br>候选效应标准差 '+fmt(t.disagree)+(t.failed?' · 干预失配':''):'')+
+ (last?'<br>第 '+t.history.length+' 天 B − A = '+fmt(last.diff,6)+' · '+t.cost+' 分支日':'')+'</div>'
+}
+let queue=[],queueDay=-100
+function renderAgent(){
+ const b=obs.book,p=obs.pending,last=b.papers.at(-1),e=p||last
+ $('summary').innerHTML=stats([[b.papers.length,'已检验'],[b.papers.filter(v=>v.status==='支持'&&!v.stale).length,'短期支持'],[b.invalid.length,'失配记录']])
+ const compareOpen=$('compare')&&!$('compare').hidden
+ const text=p?'<span class="label">已冻结 · 前瞻验证 '+p.steps+' / 5</span>':last?status(last):'<span class="label">准备观测</span>'
+ $('active').innerHTML=e?'<div class="spread">'+text+'<small>#'+e.id+' · D'+e.day+'</small></div><h2>'+titleOf(e.k)+'</h2><p class="fine">'+e.reason+'</p><div class="rule">'+formula(e.model)+'</div>'+
+ (p?'<div id="progress"><i style="width:'+(p.steps*20)+'%"></i></div><p class="fine">'+p.n+' 个建模样本，复用 '+p.used+' 条分叉读数 · '+['基础变量','邻域、滞后与折线','双变量交互'][p.level]+'</p>':'<p class="fine">前瞻 RMSE '+fmt(e.public.rmse)+' · 基线 '+fmt(e.public.base)+'</p>')+
+ (e.test?trialSummary(e.test):'')+
+ '<div class="spread"><small>'+e.models.length+' 个竞争模型</small><button class="link" id="rivals">比较公式 ↓</button></div><div hidden id="compare">'+[e.model,...e.models].map((m,j)=>'<div class="line fine">'+(j?'竞争 '+j+' · ':'当前 · ')+formula(m)+'<br><small>筛选 RMSE '+fmt(Math.sqrt(m.err))+' · 相对权重 '+(m.weight==null?'人工':pct(m.weight))+'</small></div>').join('')+'</div>':
+ '<h2>建立观测序列</h2><p class="fine">已有 '+obs.frames.length+' 帧。启动自主科研后，研究员会从环境变化中选题并登记预测。</p>'
+ if(e&&compareOpen)$('compare').hidden=false
+ if(e)$('rivals').onclick=()=>$('compare').hidden=!$('compare').hidden
+ if(Math.abs(w.day-queueDay)>=5||queueDay<0){queue=detect(obs.frames,b.papers);queueDay=w.day}
+ $('survey').textContent='D'+queueDay+' · '+obs.ids.length+' 个公开站'
+ $('queue').innerHTML=queue.slice(0,9).map((v,i)=>'<div class="queue"><span class="label">0'+(i+1)+'</span><div><b>'+pretty(v.k)+'</b>　<small style="display:inline">优先度 '+fmt(v.score,2)+'</small><small>'+v.reason+'</small></div><button data-target="'+v.k+'">选题</button></div>').join('')||'<small>等待更多变化</small>'
+ for(const id of ['start','manual'])$(id).disabled=!!p||obs.frames.length<10
+}
+function renderCell(){
+ const a=w.a,b=w.geo,i=sel,near=w.animals.filter(v=>w.distance(v.i,i)<5),t=w.ledger
+ $('cell').innerHTML='<div class="spread"><h2>'+cellName(i)+'</h2><small>样方 '+pos(i)+'</small></div>'+stats([[round(a.temp[i])+'°C','温度'],[round(b.z[i]*1800)+' m','海拔'],[pct(w.risk(i)),'火险']])+
+ ['m','humid','aquifer','s','n','organic','g','f','hardy','snow'].map((k,j)=>meter(pretty(k),a[k][i],['#83d0e8','#a2d9e3','#76ccdf','#ecacca','#ddbb81','#eab78b','#c1db76','#73cf99','#f2c578','#daeff4'][j])).join('')+
+ line('荧砂浓度',fmt(a.dust[i],6))+line('附近动物','鹿 '+near.filter(v=>!v.wolf).length+'　狼 '+near.filter(v=>v.wolf).length)+
+ species.map((k,j)=>'<div class="spread line"><span style="color:'+colors[j]+'">'+pretty(k)+'</span><small>'+(w.flags(i)&(1<<j)?'显现':'休眠')+'</small><button class="link" data-target="'+k+'">研究 →</button></div>').join('')
+ $('ledger').innerHTML=t?'<h3>最近一步荧砂收支 · 全域</h3>'+line('期初 / 期末',fmt(t.before,6)+' / '+fmt(t.after,6))+line('矿源 / 衰减','+'+fmt(t.source,6)+' / −'+fmt(t.removed,6))+line('数值残差',t.residual.toExponential(2))+'<small>人工投放在下一步期初计入。水和养分采用开放边界近似。</small>':'等待第一次演化。'
+}
+function renderBranch(){
+ const t=branch?.receipt()||obs.last
+ $('oneDay').disabled=!branch||branch.history.length>=16;$('fiveDays').disabled=!branch||branch.history.length>11
+ $('trials').innerHTML=obs.book.trials.slice(-25).reverse().map(trialSummary).join('')||'还没有分叉实验。'
+ $('experiment').innerHTML='<small>当前选区 '+pos(sel)+' · '+cellName(sel)+'</small>'+(t?'<div class="lead">'+(branch?'手动分叉':'最近自主实验')+trialSummary(t)+'</div>':'')
+ $('duo').hidden=!branch
+ if(!branch)return
+ const {a,b,i,k}=branch,r=branch.read()
+ $('experiment').innerHTML+=stats([[fmt(r.a),'A 对照'],[fmt(r.b),'B 干预'],[fmt(r.diff),'B − A']])+'<small>左 A · 右 B　中心 15 × 15 样方的'+(globalTarget(k)?'地表水分':pretty(k))+'，亮色为高值。</small>'
+ if(t.history.length)$('experiment').innerHTML+='<details><summary>逐日效应</summary><table><tr><th>日期</th><th>A</th><th>B</th><th>差值</th></tr>'+t.history.map(h=>'<tr><td>'+h.day+'</td><td>'+fmt(h.a,6)+'</td><td>'+fmt(h.b,6)+'</td><td>'+fmt(h.diff,6)+'</td></tr>').join('')+'</table></details>'
+ const g=$('duo').getContext('2d'),[x,y]=w.xy(i)
+ g.clearRect(0,0,480,155)
+ for(const [j,u] of [a,b].entries())for(let v=-7;v<=7;v++)for(let d=-7;d<=7;d++){
+  if(x+d<0||x+d>=u.W||y+v<0||y+v>=u.H)continue
+  const p=x+d+(y+v)*u.W
+  let c=sense(u,p)[globalTarget(k)?'m':k]
+  if(k==='temp')c=(c+13)/52
+  rect(g,6+j*240+(d+7)*15,2+(v+7)*10,15,10,mix([23,55,68],[164,242,151],c))
+ }
+ g.strokeStyle='#ffd276';g.lineWidth=2;for(let j=0;j<2;j++)g.strokeRect(111+j*240,72,15,10)
+}
+function renderLibrary(){
+ const b=obs.book,rows=b.papers,old=$('paperId').value
+ options('paperId',rows.slice().reverse().map(v=>v.id),id=>{const v=rows.find(r=>r.id===id);return '#'+id+'　'+titleOf(v.k)+' · '+v.status})
+ if(rows.some(v=>v.id===+old))$('paperId').value=old
+ const p=selectedPaper(),g=$('network').getContext('2d')
+ g.clearRect(0,0,620,196);g.font='16px sans-serif';g.textAlign='center'
+ const nodes=rows.slice(-12).map((v,j)=>({v,x:57+(j%6)*101,y:40+Math.floor(j/6)*99}))
+ for(const {v,x,y} of nodes)for(const id of v.deps){
+  let src=nodes.find(n=>n.v.id===id);if(!src)continue
+  g.beginPath();g.strokeStyle='#83b9bd';g.moveTo(src.x,src.y);g.quadraticCurveTo((src.x+x)/2,96,x,y);g.stroke()
+ }
+ for(const {v,x,y} of nodes){
+  g.beginPath();g.arc(x,y,19,0,TAU);g.fillStyle=v.stale?'#92aaac':v.status==='支持'?'#8fe3c1':v.status==='失配'?'#fbac76':'#92aaac';g.fill()
+  if(p===v){g.lineWidth=3;g.strokeStyle='#fcf8d2';g.stroke()}
+  g.fillStyle='#13282b';g.fillText(v.id,x,y+5);g.fillStyle='#d7e6de';g.fillText(pretty(v.k),x,y+40)
+ }
+ $('network').onclick=ev=>{const a=ev.target.getBoundingClientRect(),n=nodes.find(v=>Math.hypot(v.x-ev.offsetX*620/a.width,v.y-ev.offsetY*196/a.height)<30);if(n){$('paperId').value=n.v.id;renderLibrary()}}
+ $('retry').disabled=!p;$('errors').disabled=!p?.hold
+ $('unsolved').innerHTML='<h3>未解与待复核</h3><div class="scroll">'+rows.filter(e=>e.status!=='支持'||e.stale).slice(-16).reverse().map(v=>line('#'+v.id+' '+pretty(v.k),status(v))).join('')+'</div>'
+ $('curveBox').hidden=!p
+ if(!p){$('paper').innerHTML='完成一轮前瞻检验后，这里会保留冻结公式和反例。';return}
+ const score=(m,name)=>'<div class="fine"><b>'+name+' · '+m.n+' 条</b>'+line('RMSE / 基线',fmt(m.rmse,6)+' / '+fmt(m.base,6))+line('技能分',fmt(m.skill,3))+(m.brier!=null?line('Brier / 平衡正确率',fmt(m.brier)+' / '+(m.bal==null?'—':pct(m.bal))):'')+'</div>'
+ const daily=Array.from({length:5},(_,j)=>{
+  const part=p.evidence.filter(r=>r[0]===p.day+1+j)
+  return {p:mean(part.map(r=>r[1])),y:mean(part.map(r=>r[2]))}
+ })
+ plot($('trace'),daily,['p','y'],['#8ee5c0','#ffd286'])
+ const v=p.example
+ $('paper').innerHTML='<div class="spread"><b>'+p.scope+' · D'+(p.day+1)+'–'+p.end+'</b>'+status(p)+'</div><div class="rule">'+formula(p.model)+'</div>'+(p.model.binary?'<small>输出按 0–1 截断，表示发生概率。</small>':'')+'<small>拟合资料 D'+p.first+'–'+p.day+' · 复杂度 '+p.model.cost+' · 复用 '+p.used+' 条分叉读数 · 引用 '+(p.deps.join(', ')||'无')+'</small>'+score(p.public,'未来五天')+(p.hold?score(p.hold,'东部留区'):'')+(p.ablation?line('去掉跨题引用后 RMSE',fmt(p.ablation.rmse,6)):'')+(p.previous?line('旧理论 #'+p.previous.id+' 同窗技能分',fmt(p.previous.skill,3)):'')+(p.multi!=null?line('冻结五步 RMSE',fmt(p.multi,6)):'')+
+ '<div class="fine">最大公开误差 · D'+v.day+' '+(v.i!==null?pos(v.i):'')+'，预测 '+fmt(v.p,6)+'，实测 '+fmt(v.y,6)+'</div>'+trialSummary(p.test)
+}
+function renderScores(){
+ const rows=obs.book.papers,experiments=rows.filter(v=>v.test)
+ $('liveScores').innerHTML='<h3>本世界研究记录</h3>'+line('对照实验 / 分支日',obs.book.trials.length+' / '+obs.book.trials.reduce((a,t)=>a+t.cost,0))+line('次日干预效应 MAE',experiments.length?fmt(mean(experiments.map(e=>e.test.error)),6):'—')+line('跨题引用 / 扩展检验',rows.filter(e=>e.deps.length).length+' / '+rows.filter(e=>e.level>0).length)+line('可用预算',obs.budget-obs.book.spent)
+}
+function refresh(){
+ $('worldName').textContent=climates[w.preset]+'　'+w.W+' × '+w.H+'　#'+w.seed
+ $('date').textContent=date(w.day)
+ $('weather').innerHTML='<i>'+(w.sky.rain?'☂':w.sky.kind==='晴朗'?'☀':'☁')+'</i>'+w.sky.kind+' '+round(w.sky.temp)+'°C'
+ $('tide').textContent='潮位 '+pct(w.sky.tide)+'　风 '+('→↘↓↙←↖↑↗'[(round(Math.atan2(w.sky.south,w.sky.wind)*4/Math.PI)+8)%8])
+ $('undo').disabled=!undo.length
+ draw();mapLegend($('layer').value);trend()
+ ;[renderAgent,renderCell,renderBranch,renderLibrary,renderScores][tab]()
+ $('resources').textContent='已用 '+obs.book.spent+' / '+obs.budget+' 单位'
+ const logs=[...w.events,...obs.book.notes,...obs.book.papers.map(e=>({day:e.end,text:'#'+e.id+' '+pretty(e.k)+' · '+e.status+'　技能分 '+fmt(e.public.skill,3),id:e.id}))]
+ $('events').innerHTML=logs.sort((a,b)=>b.day-a.day).slice(0,38).map(v=>'<div class="entry"><time>D'+v.day+'</time><span>'+(v.text||v.reason)+'</span>'+(v.i!=null?'<button data-i="'+v.i+'">'+pos(v.i)+' ↗</button>':v.id?'<button data-id="'+v.id+'">证据 →</button>':'')+'</div>').join('')||'<small>等待首轮观测。</small>'
+}
+function switchTab(j){
+ tab=j;[...$('tabs').children].forEach((v,i)=>{v.classList.toggle('on',j===i);$(['scientist','sample','lab','library','bench'][i]).hidden=j!==i})
+ if(j>=2)pause()
+ refresh()
+}
+;[...$('tabs').children].forEach((v,i)=>v.onclick=()=>switchTab(i))
+
+function checkpoint(){
+ // World snapshots share immutable terrain. Research frames are append-only.
+ undo.push({w:w.clone(),science:obs.snapshot(),sel})
+ if(undo.length>[32,18,12,7][w.size])undo.shift()
+}
+function selectCell(i){
+ sel=i
+ if(tool){
+  pause()
+  if(w.geo.water[i]){say('请在陆地操作。');return}
+  if(tool===6&&w.risk(i)<.06){say('燃料太少或地表过湿，试试火险图层。');return}
+  checkpoint()
+  safely(()=>{w.intervene(i,keyNames[tool],.9,tool===6?0:1);obs.resample();queueDay=-1})
+ }
+ if(tab!==2)switchTab(1);else refresh()
+}
+function pause(){
+ clearTimeout(timer);timer=null;runMode=''
+ $('play').textContent='▶ 演化';$('auto').textContent='◎ 自主科研';$('round').textContent='研究一轮'
+}
+function step(){
+ checkpoint()
+ if(runMode&&runMode!=='play'&&!obs.pending&&obs.frames.length>=10)obs.plan()
+ obs.step()
+ if(runMode==='round'&&!obs.pending&&obs.frames.length>10)pause()
+ refresh()
+}
+function loop(){
+ if(!runMode)return
+ safely(step)
+ if(runMode)timer=setTimeout(loop,runMode==='round'?70:+$('speed').value)
+}
+function run(k){
+ const same=runMode===k;pause();if(same)return
+ if(k!=='play')switchTab(0)
+ runMode=k;$(k).textContent='Ⅱ 暂停';loop()
+}
+for(const id of ['play','auto','round'])$(id).onclick=()=>run(id)
+$('tick').onclick=()=>{pause();safely(step)}
+$('undo').onclick=()=>{
+ pause();const s=undo.pop();if(!s)return
+ w=s.w;sel=s.sel;obs=new Observatory(w);obs.restore(s.science);branch=null;queueDay=-1;refresh()
+}
+function factors(){
+ const k=$('target').value
+ options('factor',Object.keys(globalTarget(k)?globalObs(w):sense(w,obs.ids[0])),pretty)
+ $('factor').value=k
+}
+$('target').onchange=factors
+function register(manual){
+ pause()
+ safely(()=>{
+  const k=$('target').value
+  checkpoint()
+  const e=manual?obs.dispatch('register_hypothesis',{k,factor:$('factor').value,slope:+$('slope').value,intercept:+$('intercept').value}):obs.dispatch('plan_research',{k})
+  say('已登记 #'+e.id+'。推进 5 天或点「研究一轮」检验。');refresh()
+ })
+}
+$('start').onclick=()=>register(false);$('manual').onclick=()=>register(true)
+$('paperId').onchange=()=>{renderLibrary();if($('layer').value==='errors'){$('layer').value=selectedPaper().hold?'errors':'earth';refresh()}}
+$('retry').onclick=()=>{const p=selectedPaper();$('target').value=p.k;factors();switchTab(0);if(!obs.pending)register(false);else say('已选题，请先完成当前验证。')}
+$('errors').onclick=()=>{$('layer').value='errors';camera(1);refresh()}
+$('branchHere').onclick=()=>switchTab(2)
+$('fork').onclick=()=>safely(()=>{
+ pause()
+ const value=+$('dose').value
+ check(!w.geo.water[sel]&&value>=0&&value<=1&&$('dose').value!=='','请选陆地，设定 0–1 的数值')
+ obs.charge(2);branch=new Branches(w,sel,$('response').value)
+ branch.intervene($('action').value,value,+$('radius').value);renderBranch()
+})
+function advanceLab(n){
+ safely(()=>{
+  const count=Math.min(n,16-branch.history.length)
+  obs.charge(2*count);branch.simulate(count)
+  const t=branch.receipt()
+  if(branch.saved&&obs.book.trials.includes(branch.saved)){Object.assign(branch.saved,cloneData(t))}
+  else{obs.logTrial(t);branch.saved=obs.book.trials.at(-1)}
+  refresh()
+ })
+}
+$('oneDay').onclick=()=>advanceLab(1);$('fiveDays').onclick=()=>advanceLab(5)
+document.addEventListener('click',ev=>{
+ const d=ev.target.dataset
+ if(!d)return
+ if('i'in d){pause();focusCell(+d.i)}
+ if('id'in d){switchTab(3);$('paperId').value=d.id;renderLibrary()}
+ if('target'in d){
+  pause();$('target').value=d.target;factors();switchTab(0)
+  say('已选 '+pretty(d.target)+(obs.pending?'。本轮结束后可登记。':'。点击「登记课题」开始。'))
+ }
+})
+function download(name,content,type='application/json'){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a')
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+$('csv').onclick=()=>{const keys=Object.keys(w.series[0]);download('world-'+w.seed+'.csv',[keys.join(','),...w.series.map(r=>keys.map(k=>r[k]).join(','))].join('\n'),'text/csv')}
+$('export').onclick=()=>download('science-'+w.seed+'-'+w.day+'.json',JSON.stringify({config:w.config(),day:w.day,ids:obs.ids,observations:obs.frames,book:obs.book,pending:obs.pending},null,1))
+$('batchOut').onclick=()=>batch.length?download('paired-evaluation.json',JSON.stringify({strategies,suites,batch})):say('请先运行对照')
+function renderBatch(){
+ const results=aggregate(batch)
+ $('results').innerHTML='<p class="fine">每列为独立 240 点的 RMSE，显示跨种子均值 ± 标准误。此处使用可控的数值响应台，测量建模和取样能力。</p>'+
+ '<table><thead><tr><th>检验</th>'+results.map(v=>'<th>'+v.name.replace(' · ','<br>')+'</th>').join('')+'</tr></thead><tbody>'+
+ suites.map((v,j)=>'<tr><td>'+v+'</td>'+results.map(r=>'<td>'+fmt(r.metrics[j].m)+'<br><small>± '+fmt(r.metrics[j].se)+'</small></td>').join('')+'</tr>').join('')+
+ '</tbody></table><small>换参数时冻结公式。隐藏驱动额外引入不可见的随机相位。对照结果不代表整套智能体的水平。</small>'
+}
+$('batch').onclick=async()=>{
+ if(running){running=false;return}
+ pause()
+ const n=+$('reps').value,budget=+$('budget').value
+ if(!inRange(n,2,40)){say('种子数应为 2–40 的整数。');return}
+ running=true;batch=[]
+ for(let i=0;i<n&&running;i++){
+  for(let j=0;j<3;j++)batch.push(benchmark(81001+i,j,budget))
+  renderBatch();$('batch').textContent='停止 '+(i+1)+' / '+n
+  await new Promise(resolve=>setTimeout(resolve,16))
+ }
+ running=false;$('batch').textContent='运行批量对照'
+}
+function storage(data){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('grid-scientist-v5',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('saves')
+  req.onerror=()=>reject(req.error)
+  req.onsuccess=()=>{
+   const db=req.result,tx=db.transaction('saves',data?'readwrite':'readonly'),s=tx.objectStore('saves')
+   const op=data?s.put(data,'world'):s.get('world')
+   tx.oncomplete=()=>{db.close();resolve(op.result)}
+   tx.onabort=()=>{db.close();reject(tx.error)}
+  }
+ })
+}
+$('save').onclick=async()=>{
+ pause()
+ try{
+  if(await storage()&&!confirm('覆盖本地已有存档？'))return
+  await storage(pack(w,obs,sel));say('世界与研究档案已保存 · D'+w.day)
+ }catch(e){say('存档失败。请检查浏览器本地存储。')}
+}
+$('load').onclick=async()=>{
+ pause()
+ try{
+  const data=await storage()
+  if(!data){say('没有本地存档');return}
+  if(!confirm('恢复 D'+data.day+'？当前未存进度会被替换。'))return
+  ;({w,obs,sel}=unpack(data));setup();say('已恢复 · D'+w.day)
+ }catch(e){say('读取失败 · '+e.message)}
+}
+function setup(){
+ pause();branch=null;undo=[];siteIndex=-1;queueDay=-1;chooseTool(0)
+ view={z:1,x:0,y:0};canvas.height=canvas.width*w.H/w.W
+ $('layer').value='earth';$('paperId').innerHTML='';$('target').value='tide';factors()
+ switchTab(0)
+}
+function start(config,warm){
+ w=new World(config);obs=new Observatory(w);sel=obs.ids.at(-1)
+ for(let j=0;j<warm;j++)obs.step()
+ if(warm>=10)obs.plan()
+ setup()
+}
+$('configure').onclick=()=>{pause();for(const k of ['seed','size','preset','mode'])$(k).value=w[k];$('settings').showModal()}
+$('dice').onclick=()=>$('seed').value=crypto.getRandomValues(new Uint32Array(1))[0]
+$('cancel').onclick=()=>$('settings').close()
+$('new').onclick=()=>{
+ if(!$('seed').value||!$('seed').checkValidity()){say('请输入有效种子');return}
+ const config={};for(const k of ['seed','size','preset','mode'])config[k]=+$(k).value
+ $('settings').close();safely(()=>start(config,+$('warm').value))
+}
+$('help').onclick=()=>{$('manualGuide').open=true;$('manualGuide').scrollIntoView({behavior:'smooth'})}
+start({seed:42,size:1,preset:0,mode:1},36)
+
+})();
+</script>
+</body></html>
