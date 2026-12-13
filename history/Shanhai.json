@@ -1,0 +1,43 @@
+{
+  "Clean": {
+    "name": "GridScientist_V10_Shanhai_Clean_20261213_202708.zip",
+    "files": 55,
+    "bytes": 439453,
+    "sha256": "4edf17aaed4461f8ea684687fcadf9872606b923f0af772ab9466e752d6087a6"
+  },
+  "Source": {
+    "name": "GridScientist_V10_Shanhai_Source_20261213_202708.zip",
+    "files": 299,
+    "bytes": 1480849,
+    "sha256": "c21385c45a3842f1e8bc21f1d6d0e03bea0409af44f4a94e1f3db7e817682df7"
+  },
+  "Evidence": {
+    "name": "GridScientist_V10_Shanhai_Evidence_20261213_202708.zip",
+    "files": 414,
+    "bytes": 126899171,
+    "sha256": "00508f8beef16632de402f96e86246974ce8da841651845c5eea2f90d49e2aa6"
+  },
+  "Archives": {
+    "name": "GridScientist_V10_Shanhai_Archives_20261213_202708.zip",
+    "files": 217,
+    "bytes": 1082419184,
+    "sha256": "c5058f121cee2bbdbf2c19b3e77e52abb7215c52147328714bbff0992fbc0ca4"
+  },
+  "portable": [
+    {
+      "file": "station10_shanhai31.sqlite-D1825-1797161881332.gs10all",
+      "sha256": "50143f06f5d55f28f306dd5435ff2ca024be6689f38900c2a904c9b52acaeced",
+      "bytes": 63503922
+    },
+    {
+      "file": "station10_shanhai31.sqlite-D3650-1797162183499.gs10all",
+      "sha256": "205ce31e95b1c1611e4a0c923e3312a71b5b94d4fb41025358ff72fe410963c6",
+      "bytes": 115294274
+    },
+    {
+      "file": "station10_shanhai31.sqlite-D730-1797161702458.gs10all",
+      "sha256": "5080e6c3dfea9edccbb6e09bed6cdd07f0b4ad7c96058a2d74e08c6043ebc307",
+      "bytes": 32600949
+    }
+  ]
+}

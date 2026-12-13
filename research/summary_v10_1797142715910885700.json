@@ -1,0 +1,391 @@
+{
+  "runtime": {
+    "station365": {
+      "n": 365,
+      "meanMs": 278.6138084931512,
+      "worstBlockP95Ms": 2271.705900000001,
+      "worstBlockP99Ms": 4410.325700000001,
+      "maxRSSMiB": 379.7109375,
+      "maxHeapMiB": 96.71548461914062,
+      "spent": 7379,
+      "hotBytes": 14564033,
+      "coldBytes": 117528,
+      "maxError": {
+        "water": 4.33719833381474e-08,
+        "energy": 1.1926204024348408e-08,
+        "carbon": 2.1724190446548164e-07,
+        "nitrogen": 6.1762577274748764e-09,
+        "mud": 4.113560606101105e-08,
+        "saltBudget": 3.1252511689672247e-10
+      }
+    },
+    "station485": {
+      "n": 120,
+      "meanMs": 190.03281750000002,
+      "worstBlockP95Ms": 1034.5517999999997,
+      "worstBlockP99Ms": 3937.8726000000006,
+      "maxRSSMiB": 415.265625,
+      "maxHeapMiB": 67.99566650390625,
+      "spent": 10070,
+      "hotBytes": 14228200,
+      "coldBytes": 2322004,
+      "maxError": {
+        "water": 3.3409378374926746e-08,
+        "energy": 9.466020856052637e-09,
+        "carbon": 1.5310979506466538e-07,
+        "nitrogen": 4.3041552544309525e-09,
+        "mud": 4.7170410778819025e-08,
+        "saltBudget": 3.73063357983483e-10
+      }
+    },
+    "1": {
+      "n": 365,
+      "meanMs": 270.0953315068493,
+      "worstBlockP95Ms": 1168.0494000000035,
+      "worstBlockP99Ms": 3425.8554000000004,
+      "maxRSSMiB": 311.13671875,
+      "maxHeapMiB": 70.93531799316406,
+      "papers": 71,
+      "active": 71,
+      "groups": 109,
+      "spent": 6956,
+      "paths": 16,
+      "forecasts": 15
+    },
+    "2": {
+      "n": 365,
+      "meanMs": 241.07613287671217,
+      "worstBlockP95Ms": 1099.7129000000132,
+      "worstBlockP99Ms": 4189.723499999993,
+      "maxRSSMiB": 298.5546875,
+      "maxHeapMiB": 52.134056091308594,
+      "papers": 144,
+      "active": 96,
+      "groups": 206,
+      "spent": 14429,
+      "paths": 34,
+      "forecasts": 28
+    },
+    "3": {
+      "n": 365,
+      "meanMs": 247.23523315068513,
+      "worstBlockP95Ms": 1084.3718999999692,
+      "worstBlockP99Ms": 4139.38890000002,
+      "maxRSSMiB": 306.7578125,
+      "maxHeapMiB": 53.48127746582031,
+      "papers": 217,
+      "active": 96,
+      "groups": 428,
+      "spent": 21406,
+      "paths": 52,
+      "forecasts": 43
+    },
+    "4": {
+      "n": 365,
+      "meanMs": 249.2801783561622,
+      "worstBlockP95Ms": 1068.0731000000378,
+      "worstBlockP99Ms": 3838.0687000000034,
+      "maxRSSMiB": 316.4921875,
+      "maxHeapMiB": 53.48216247558594,
+      "papers": 290,
+      "active": 96,
+      "groups": 699,
+      "spent": 28966,
+      "paths": 69,
+      "forecasts": 58
+    },
+    "5": {
+      "n": 365,
+      "meanMs": 255.54231890410946,
+      "worstBlockP95Ms": 1159.1423000000068,
+      "worstBlockP99Ms": 4254.847999999998,
+      "maxRSSMiB": 318.65234375,
+      "maxHeapMiB": 54.91020202636719,
+      "papers": 363,
+      "active": 96,
+      "groups": 1061,
+      "spent": 36168,
+      "paths": 87,
+      "forecasts": 71
+    },
+    "6": {
+      "n": 365,
+      "meanMs": 263.99531315068367,
+      "worstBlockP95Ms": 1095.5467000000062,
+      "worstBlockP99Ms": 4558.2098000000115,
+      "maxRSSMiB": 316.8359375,
+      "maxHeapMiB": 55.069793701171875,
+      "papers": 436,
+      "active": 96,
+      "groups": 1651,
+      "spent": 43852,
+      "paths": 104,
+      "forecasts": 87
+    },
+    "7": {
+      "n": 365,
+      "meanMs": 267.50138739726077,
+      "worstBlockP95Ms": 1210.402299999958,
+      "worstBlockP99Ms": 4265.755599999917,
+      "maxRSSMiB": 318.671875,
+      "maxHeapMiB": 55.58711242675781,
+      "papers": 509,
+      "active": 96,
+      "groups": 2450,
+      "spent": 51583,
+      "paths": 121,
+      "forecasts": 102
+    }
+  },
+  "guard": {
+    "monitor_v10_1797139846725648800.jsonl": {
+      "program": "test_station_v10.js",
+      "config": [],
+      "capMiB": 888,
+      "maxPeakMiB": 162,
+      "minAvailableMiB": 5470,
+      "minCommitMiB": 9581,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141203101043800.jsonl": {
+      "program": "station_v10.js",
+      "config": [
+        "trial2",
+        "365",
+        "189781",
+        "science"
+      ],
+      "capMiB": 888,
+      "maxPeakMiB": 395,
+      "minAvailableMiB": 5211,
+      "minCommitMiB": 9340,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141339260682900.jsonl": {
+      "program": "station_v10.js",
+      "config": [
+        "trial2",
+        "485",
+        "189781",
+        "science"
+      ],
+      "capMiB": 888,
+      "maxPeakMiB": 431,
+      "minAvailableMiB": 5185,
+      "minCommitMiB": 9357,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141379108180300.jsonl": {
+      "program": "station_v10.js",
+      "config": [
+        "trial2",
+        "485",
+        "189781",
+        "science",
+        "export"
+      ],
+      "capMiB": 888,
+      "maxPeakMiB": 479,
+      "minAvailableMiB": 5495,
+      "minCommitMiB": 9594,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141381746306800.jsonl": {
+      "program": "test_decade_v10.js",
+      "config": [],
+      "capMiB": 888,
+      "maxPeakMiB": 406,
+      "minAvailableMiB": 4850,
+      "minCommitMiB": 9138,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141522764488900.jsonl": {
+      "program": "test_interact_v10.js",
+      "config": [
+        "485"
+      ],
+      "capMiB": 1312,
+      "maxPeakMiB": 1199,
+      "minAvailableMiB": 4599,
+      "minCommitMiB": 8373,
+      "exit": null,
+      "tripped": true
+    },
+    "monitor_v10_1797141657016578200.jsonl": {
+      "program": "test_station_v10.js",
+      "config": [],
+      "capMiB": 888,
+      "maxPeakMiB": 230,
+      "minAvailableMiB": 5407,
+      "minCommitMiB": 9491,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141694957428800.jsonl": {
+      "program": "station_v10.js",
+      "config": [
+        "trial2",
+        "485",
+        "189781",
+        "science",
+        "export"
+      ],
+      "capMiB": 888,
+      "maxPeakMiB": 390,
+      "minAvailableMiB": 5480,
+      "minCommitMiB": 9584,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141733724305800.jsonl": {
+      "program": "test_interact_v10.js",
+      "config": [
+        "485"
+      ],
+      "capMiB": 1312,
+      "maxPeakMiB": 986,
+      "minAvailableMiB": 4982,
+      "minCommitMiB": 8647,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141795908048800.jsonl": {
+      "program": "test_interact_v10.js",
+      "config": [
+        "1825"
+      ],
+      "capMiB": 1312,
+      "maxPeakMiB": 1174,
+      "minAvailableMiB": 4986,
+      "minCommitMiB": 8647,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797141846866941600.jsonl": {
+      "program": "test_interact_v10.js",
+      "config": [
+        "3650"
+      ],
+      "capMiB": 1312,
+      "maxPeakMiB": 1015,
+      "minAvailableMiB": 4924,
+      "minCommitMiB": 8574,
+      "exit": 0,
+      "tripped": false
+    },
+    "monitor_v10_1797142033765742600.jsonl": {
+      "program": "decade_v10.js",
+      "config": [
+        "3650",
+        "247159",
+        "stage2"
+      ],
+      "capMiB": 888,
+      "maxPeakMiB": 389,
+      "minAvailableMiB": 5036,
+      "minCommitMiB": 8781,
+      "exit": null,
+      "tripped": false
+    }
+  },
+  "desktop": {
+    "interact_v10_1797141522860.json": {
+      "edge": "158.0.4370.61",
+      "passed": false,
+      "stages": [
+        {
+          "d": 485,
+          "hash": "0f86f017212308a213142f4e36e9a96577cf4d9124a5a839d7ce91bdd21c0e31",
+          "start": null,
+          "end": null,
+          "restored": null,
+          "archive": null,
+          "graph": null,
+          "parents": null,
+          "drag": {},
+          "panels": 0
+        }
+      ]
+    },
+    "interact_v10_1797141733820.json": {
+      "edge": "158.0.4370.61",
+      "passed": true,
+      "stages": [
+        {
+          "d": 485,
+          "hash": "a445f8ce3007ff2c04ad7056d50f2199746f6d416fcd5ebce6097242f054e54c",
+          "start": "26730 可用  /  已用 10070",
+          "end": "26579 可用  /  已用 10221",
+          "restored": "26579 可用  /  已用 10221",
+          "archive": null,
+          "graph": null,
+          "parents": null,
+          "drag": {
+            "inputs": 72,
+            "n": 103,
+            "fps": 156.87480775146113,
+            "p95": 6.100000001490116,
+            "long": []
+          },
+          "panels": 15
+        }
+      ]
+    },
+    "interact_v10_1797141796006.json": {
+      "edge": "158.0.4370.61",
+      "passed": true,
+      "stages": [
+        {
+          "d": 1825,
+          "hash": "4191f1bc6079a7a2dd749a6c8dc41f16abc974d362206d3d5f6fd7b41f92838b",
+          "start": "30797 可用  /  已用 41203",
+          "end": "31337 可用  /  已用 41463",
+          "restored": "31337 可用  /  已用 41463",
+          "archive": null,
+          "graph": null,
+          "parents": null,
+          "drag": {
+            "inputs": 72,
+            "n": 112,
+            "fps": 159.94236311239194,
+            "p95": 6.100000001490116,
+            "long": []
+          },
+          "panels": 15
+        }
+      ]
+    },
+    "interact_v10_1797141846956.json": {
+      "edge": "158.0.4370.61",
+      "passed": true,
+      "stages": [
+        {
+          "d": 3650,
+          "hash": "b6f309b4e653dd2f1bcb639b9eea19b24b1e380af56971a1b0508f52c0567ac2",
+          "start": "35822 可用  /  已用 84978",
+          "end": "36175 可用  /  已用 85425",
+          "restored": "36175 可用  /  已用 85425",
+          "archive": null,
+          "graph": null,
+          "parents": null,
+          "drag": {
+            "inputs": 72,
+            "n": 118,
+            "fps": 159.96718621821174,
+            "p95": 6.399999998509884,
+            "long": []
+          },
+          "panels": 15
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "engine": "fcaff96e665d45bffc156b44902fc7b2d36933b70651dad2afe064ea461e80cf",
+  "latest": 2555
+}

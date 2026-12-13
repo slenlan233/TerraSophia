@@ -1,0 +1,1586 @@
+[
+  {
+    "seed": 1023,
+    "mode": 0,
+    "policy": "ranked",
+    "topics": [
+      "tide",
+      "wolf",
+      "deer",
+      "flood",
+      "m",
+      "humid",
+      "wolf",
+      "blue",
+      "temp",
+      "tide"
+    ],
+    "spent": 263,
+    "exam": {
+      "day": 86,
+      "n": 21,
+      "coverage": 2,
+      "score": -0.013604646883404372,
+      "results": [
+        {
+          "k": "m",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00647929377068824,
+          "base": 0.00647929377068824,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "temp",
+          "id": 9,
+          "n": 105,
+          "rmse": 1.8831309182480753,
+          "base": 1.6990723834413524,
+          "skill": -0.22839281031221015,
+          "bounded": -0.10249216801241408
+        },
+        {
+          "k": "s",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00001635528607839991,
+          "base": 0.00001635528607839991,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "g",
+          "id": null,
+          "n": 105,
+          "rmse": 0.023880107380092407,
+          "base": 0.023880107380092407,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "f",
+          "id": null,
+          "n": 105,
+          "rmse": 0.001425108934204815,
+          "base": 0.001425108934204815,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "n",
+          "id": null,
+          "n": 105,
+          "rmse": 0.006831537412978429,
+          "base": 0.006831537412978429,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "humid",
+          "id": 6,
+          "n": 105,
+          "rmse": 0.0099067673619437,
+          "base": 0.008583591319002132,
+          "skill": -0.3320663749296442,
+          "bounded": -0.14239147588886464
+        },
+        {
+          "k": "dust",
+          "id": null,
+          "n": 105,
+          "rmse": 8.779861279703724e-23,
+          "base": 8.779861279703724e-23,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "hardy",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0006743474508040097,
+          "base": 0.0006743474508040097,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "organic",
+          "id": null,
+          "n": 105,
+          "rmse": 0.003873583478140101,
+          "base": 0.003873583478140101,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "vapor",
+          "id": null,
+          "n": 105,
+          "rmse": 0.004426678797898113,
+          "base": 0.004426678797898113,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "pressure",
+          "id": null,
+          "n": 105,
+          "rmse": 0.06111643310665325,
+          "base": 0.06111643310665325,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "snow",
+          "id": null,
+          "n": 105,
+          "rmse": 0.005054772432916675,
+          "base": 0.005054772432916675,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "fire",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "flood",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "blue",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "amber",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": 1,
+          "bounded": 0
+        },
+        {
+          "k": "orchid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.13801311186847084,
+          "base": 0.13801311186847084,
+          "skill": 0,
+          "brier": 0.01904761904761905,
+          "bal": 0.9863013698630136,
+          "bounded": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 1023,
+    "mode": 0,
+    "policy": "random-topic",
+    "topics": [
+      "temp",
+      "snow",
+      "blue",
+      "humid",
+      "amber",
+      "tide",
+      "amber",
+      "vapor",
+      "humid",
+      "dust"
+    ],
+    "spent": 287,
+    "exam": {
+      "day": 86,
+      "n": 21,
+      "coverage": 2,
+      "score": -0.02285506048421963,
+      "results": [
+        {
+          "k": "m",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00647929377068824,
+          "base": 0.00647929377068824,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "temp",
+          "id": null,
+          "n": 105,
+          "rmse": 1.6990723834413524,
+          "base": 1.6990723834413524,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "s",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00001635528607839991,
+          "base": 0.00001635528607839991,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "g",
+          "id": null,
+          "n": 105,
+          "rmse": 0.023880107380092407,
+          "base": 0.023880107380092407,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "f",
+          "id": null,
+          "n": 105,
+          "rmse": 0.001425108934204815,
+          "base": 0.001425108934204815,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "n",
+          "id": null,
+          "n": 105,
+          "rmse": 0.006831537412978429,
+          "base": 0.006831537412978429,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "humid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.008583591319002132,
+          "base": 0.008583591319002132,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "dust",
+          "id": 10,
+          "n": 105,
+          "rmse": 0.0000014628712347564587,
+          "base": 8.779861279703724e-23,
+          "skill": null,
+          "bounded": -0.6815278763295423
+        },
+        {
+          "k": "hardy",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0006743474508040097,
+          "base": 0.0006743474508040097,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "organic",
+          "id": null,
+          "n": 105,
+          "rmse": 0.003873583478140101,
+          "base": 0.003873583478140101,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "vapor",
+          "id": 8,
+          "n": 105,
+          "rmse": 0.0033556255776884115,
+          "base": 0.004426678797898113,
+          "skill": 0.42536645996053835,
+          "bounded": 0.27013678761358895
+        },
+        {
+          "k": "pressure",
+          "id": null,
+          "n": 105,
+          "rmse": 0.06111643310665325,
+          "base": 0.06111643310665325,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "snow",
+          "id": null,
+          "n": 105,
+          "rmse": 0.005054772432916675,
+          "base": 0.005054772432916675,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "fire",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "flood",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "blue",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "amber",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": 1,
+          "bounded": 0
+        },
+        {
+          "k": "orchid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.13801311186847084,
+          "base": 0.13801311186847084,
+          "skill": 0,
+          "brier": 0.01904761904761905,
+          "bal": 0.9863013698630136,
+          "bounded": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 1405,
+    "mode": 1,
+    "policy": "ranked",
+    "topics": [
+      "tide",
+      "deer",
+      "wolf",
+      "amber",
+      "flood",
+      "tide",
+      "humid",
+      "snow",
+      "m",
+      "temp"
+    ],
+    "spent": 277,
+    "exam": {
+      "day": 86,
+      "n": 21,
+      "coverage": 2,
+      "score": -0.07817964157918646,
+      "results": [
+        {
+          "k": "m",
+          "id": null,
+          "n": 105,
+          "rmse": 0.000575126241925216,
+          "base": 0.000575126241925216,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "temp",
+          "id": null,
+          "n": 105,
+          "rmse": 0.4887970777799148,
+          "base": 0.4887970777799148,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "s",
+          "id": null,
+          "n": 105,
+          "rmse": 0.000017132483279880756,
+          "base": 0.000017132483279880756,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "g",
+          "id": null,
+          "n": 105,
+          "rmse": 0.021588919469355854,
+          "base": 0.021588919469355854,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "f",
+          "id": null,
+          "n": 105,
+          "rmse": 0.001689323181487721,
+          "base": 0.001689323181487721,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "n",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0058459397971910194,
+          "base": 0.0058459397971910194,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "humid",
+          "id": 7,
+          "n": 105,
+          "rmse": 0.011390014600806277,
+          "base": 0.007392358085068097,
+          "skill": -1.3740101410437573,
+          "bounded": -0.4072335518133989
+        },
+        {
+          "k": "dust",
+          "id": null,
+          "n": 105,
+          "rmse": 6.304894409011188e-25,
+          "base": 6.304894409011188e-25,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "hardy",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0006130917239892284,
+          "base": 0.0006130917239892284,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "organic",
+          "id": null,
+          "n": 105,
+          "rmse": 0.003465755081658091,
+          "base": 0.003465755081658091,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "vapor",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00347201829789043,
+          "base": 0.00347201829789043,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "pressure",
+          "id": null,
+          "n": 105,
+          "rmse": 0.07335099170836461,
+          "base": 0.07335099170836461,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "snow",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "fire",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "flood",
+          "id": 5,
+          "n": 105,
+          "rmse": 0.017180094786729872,
+          "base": 0,
+          "skill": null,
+          "brier": 0.0002951556568810229,
+          "bal": null,
+          "bounded": -0.9999999966119573
+        },
+        {
+          "k": "blue",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "amber",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "orchid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.19518001458970666,
+          "base": 0.19518001458970666,
+          "skill": 0,
+          "brier": 0.0380952380952381,
+          "bal": 0.9692307692307692,
+          "bounded": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 1405,
+    "mode": 1,
+    "policy": "random-topic",
+    "topics": [
+      "s",
+      "deer",
+      "g",
+      "temp",
+      "amber",
+      "m",
+      "dust",
+      "wolf",
+      "g",
+      "pressure"
+    ],
+    "spent": 289,
+    "exam": {
+      "day": 86,
+      "n": 21,
+      "coverage": 2,
+      "score": -0.06327768854971388,
+      "results": [
+        {
+          "k": "m",
+          "id": null,
+          "n": 105,
+          "rmse": 0.000575126241925216,
+          "base": 0.000575126241925216,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "temp",
+          "id": null,
+          "n": 105,
+          "rmse": 0.4887970777799148,
+          "base": 0.4887970777799148,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "s",
+          "id": null,
+          "n": 105,
+          "rmse": 0.000017132483279880756,
+          "base": 0.000017132483279880756,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "g",
+          "id": 9,
+          "n": 105,
+          "rmse": 0.024877475871346925,
+          "base": 0.021588919469355854,
+          "skill": -0.3278554936910856,
+          "bounded": -0.14084013989590624
+        },
+        {
+          "k": "f",
+          "id": null,
+          "n": 105,
+          "rmse": 0.001689323181487721,
+          "base": 0.001689323181487721,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "n",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0058459397971910194,
+          "base": 0.0058459397971910194,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "humid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.007392358085068097,
+          "base": 0.007392358085068097,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "dust",
+          "id": 7,
+          "n": 105,
+          "rmse": 0.000023280099567035034,
+          "base": 6.304894409011188e-25,
+          "skill": null,
+          "bounded": -0.9981582539989439
+        },
+        {
+          "k": "hardy",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0006130917239892284,
+          "base": 0.0006130917239892284,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "organic",
+          "id": null,
+          "n": 105,
+          "rmse": 0.003465755081658091,
+          "base": 0.003465755081658091,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "vapor",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00347201829789043,
+          "base": 0.00347201829789043,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "pressure",
+          "id": null,
+          "n": 105,
+          "rmse": 0.07335099170836461,
+          "base": 0.07335099170836461,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "snow",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "fire",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "flood",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "blue",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "amber",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "orchid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.19518001458970666,
+          "base": 0.19518001458970666,
+          "skill": 0,
+          "brier": 0.0380952380952381,
+          "bal": 0.9692307692307692,
+          "bounded": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 6123,
+    "mode": 2,
+    "policy": "ranked",
+    "topics": [
+      "tide",
+      "deer",
+      "dust",
+      "wolf",
+      "orchid",
+      "m",
+      "snow",
+      "deer",
+      "flood",
+      "tide"
+    ],
+    "spent": 270,
+    "exam": {
+      "day": 86,
+      "n": 21,
+      "coverage": 0,
+      "score": 0,
+      "results": [
+        {
+          "k": "m",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0014288304697723752,
+          "base": 0.0014288304697723752,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "temp",
+          "id": null,
+          "n": 105,
+          "rmse": 0.21345528625808854,
+          "base": 0.21345528625808854,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "s",
+          "id": null,
+          "n": 105,
+          "rmse": 0.000008758656848289293,
+          "base": 0.000008758656848289293,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "g",
+          "id": null,
+          "n": 105,
+          "rmse": 0.017007687099244648,
+          "base": 0.017007687099244648,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "f",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0014463083680181837,
+          "base": 0.0014463083680181837,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "n",
+          "id": null,
+          "n": 105,
+          "rmse": 0.007705011226125995,
+          "base": 0.007705011226125995,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "humid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.017563791886004723,
+          "base": 0.017563791886004723,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "dust",
+          "id": null,
+          "n": 105,
+          "rmse": 1.0895340873113214e-7,
+          "base": 1.0895340873113214e-7,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "hardy",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0007534713645586987,
+          "base": 0.0007534713645586987,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "organic",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0021391192355165777,
+          "base": 0.0021391192355165777,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "vapor",
+          "id": null,
+          "n": 105,
+          "rmse": 0.004505026319340642,
+          "base": 0.004505026319340642,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "pressure",
+          "id": null,
+          "n": 105,
+          "rmse": 0.06864613380615521,
+          "base": 0.06864613380615521,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "snow",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "fire",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "flood",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "blue",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": 1,
+          "bounded": 0
+        },
+        {
+          "k": "amber",
+          "id": null,
+          "n": 105,
+          "rmse": 0.13801311186847084,
+          "base": 0.13801311186847084,
+          "skill": 0,
+          "brier": 0.01904761904761905,
+          "bal": 0.8571428571428572,
+          "bounded": 0
+        },
+        {
+          "k": "orchid",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 6123,
+    "mode": 2,
+    "policy": "random-topic",
+    "topics": [
+      "humid",
+      "vapor",
+      "flood",
+      "amber",
+      "vapor",
+      "snow",
+      "tide",
+      "deer",
+      "orchid",
+      "organic"
+    ],
+    "spent": 288,
+    "exam": {
+      "day": 86,
+      "n": 21,
+      "coverage": 4,
+      "score": -0.06902483527178072,
+      "results": [
+        {
+          "k": "m",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0014288304697723752,
+          "base": 0.0014288304697723752,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "temp",
+          "id": null,
+          "n": 105,
+          "rmse": 0.21345528625808854,
+          "base": 0.21345528625808854,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "s",
+          "id": null,
+          "n": 105,
+          "rmse": 0.000008758656848289293,
+          "base": 0.000008758656848289293,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "g",
+          "id": null,
+          "n": 105,
+          "rmse": 0.017007687099244648,
+          "base": 0.017007687099244648,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "f",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0014463083680181837,
+          "base": 0.0014463083680181837,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "n",
+          "id": null,
+          "n": 105,
+          "rmse": 0.007705011226125995,
+          "base": 0.007705011226125995,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "humid",
+          "id": 1,
+          "n": 105,
+          "rmse": 0.02264449088551677,
+          "base": 0.017563791886004723,
+          "skill": -0.662220204261331,
+          "bounded": -0.24874734343725197
+        },
+        {
+          "k": "dust",
+          "id": null,
+          "n": 105,
+          "rmse": 1.0895340873113214e-7,
+          "base": 1.0895340873113214e-7,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "hardy",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0007534713645586987,
+          "base": 0.0007534713645586987,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "organic",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0021391192355165777,
+          "base": 0.0021391192355165777,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "vapor",
+          "id": 5,
+          "n": 105,
+          "rmse": 0.0035415897634611254,
+          "base": 0.004505026319340642,
+          "skill": 0.3819809782502074,
+          "bounded": 0.2360794041870258
+        },
+        {
+          "k": "pressure",
+          "id": null,
+          "n": 105,
+          "rmse": 0.06864613380615521,
+          "base": 0.06864613380615521,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "snow",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "fire",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "flood",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "blue",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": 1,
+          "bounded": 0
+        },
+        {
+          "k": "amber",
+          "id": 4,
+          "n": 105,
+          "rmse": 0.1743919698102586,
+          "base": 0.13801311186847084,
+          "skill": -0.5966593545508625,
+          "brier": 0.030412559134302145,
+          "bal": 0.923469387755102,
+          "bounded": -0.22977960258556968
+        },
+        {
+          "k": "orchid",
+          "id": 9,
+          "n": 105,
+          "rmse": 0.0014044943820224727,
+          "base": 0,
+          "skill": null,
+          "brier": 0.0000019726044691326877,
+          "bal": null,
+          "bounded": -0.9999994930562571
+        }
+      ]
+    }
+  },
+  {
+    "seed": 7784,
+    "mode": 2,
+    "policy": "ranked",
+    "topics": [
+      "tide",
+      "wolf",
+      "deer",
+      "m",
+      "flood",
+      "orchid",
+      "temp",
+      "snow",
+      "humid",
+      "wolf"
+    ],
+    "spent": 274,
+    "exam": {
+      "day": 86,
+      "n": 21,
+      "coverage": 1,
+      "score": -0.023497280366528598,
+      "results": [
+        {
+          "k": "m",
+          "id": null,
+          "n": 105,
+          "rmse": 0.018284724384365892,
+          "base": 0.018284724384365892,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "temp",
+          "id": 7,
+          "n": 105,
+          "rmse": 1.4315830655848663,
+          "base": 0.9116495071885599,
+          "skill": -1.4659104538840246,
+          "bounded": -0.42295104659751476
+        },
+        {
+          "k": "s",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00002469913697830873,
+          "base": 0.00002469913697830873,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "g",
+          "id": null,
+          "n": 105,
+          "rmse": 0.014691612408569239,
+          "base": 0.014691612408569239,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "f",
+          "id": null,
+          "n": 105,
+          "rmse": 0.001905431994314618,
+          "base": 0.001905431994314618,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "n",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00607126713953089,
+          "base": 0.00607126713953089,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "humid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.014310380672831201,
+          "base": 0.014310380672831201,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "dust",
+          "id": null,
+          "n": 105,
+          "rmse": 1.1750064958723578e-34,
+          "base": 1.1750064958723578e-34,
+          "skill": null,
+          "bounded": 0
+        },
+        {
+          "k": "hardy",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0006554365276940385,
+          "base": 0.0006554365276940385,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "organic",
+          "id": null,
+          "n": 105,
+          "rmse": 0.002586233714175378,
+          "base": 0.002586233714175378,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "vapor",
+          "id": null,
+          "n": 105,
+          "rmse": 0.004619232240902736,
+          "base": 0.004619232240902736,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "pressure",
+          "id": null,
+          "n": 105,
+          "rmse": 0.06922569098548438,
+          "base": 0.06922569098548438,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "snow",
+          "id": null,
+          "n": 105,
+          "rmse": 0.010064236146877455,
+          "base": 0.010064236146877455,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "fire",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "flood",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "blue",
+          "id": null,
+          "n": 105,
+          "rmse": 0.19518001458970666,
+          "base": 0.19518001458970666,
+          "skill": 0,
+          "brier": 0.0380952380952381,
+          "bal": 0.8583172147001934,
+          "bounded": 0
+        },
+        {
+          "k": "amber",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "orchid",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 7784,
+    "mode": 2,
+    "policy": "random-topic",
+    "topics": [
+      "dust",
+      "amber",
+      "deer",
+      "humid",
+      "tide",
+      "flood",
+      "wolf",
+      "dust",
+      "s",
+      "tide"
+    ],
+    "spent": 274,
+    "exam": {
+      "day": 86,
+      "n": 21,
+      "coverage": 2,
+      "score": -0.09252156835230635,
+      "results": [
+        {
+          "k": "m",
+          "id": null,
+          "n": 105,
+          "rmse": 0.018284724384365892,
+          "base": 0.018284724384365892,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "temp",
+          "id": null,
+          "n": 105,
+          "rmse": 0.9116495071885599,
+          "base": 0.9116495071885599,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "s",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00002469913697830873,
+          "base": 0.00002469913697830873,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "g",
+          "id": null,
+          "n": 105,
+          "rmse": 0.014691612408569239,
+          "base": 0.014691612408569239,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "f",
+          "id": null,
+          "n": 105,
+          "rmse": 0.001905431994314618,
+          "base": 0.001905431994314618,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "n",
+          "id": null,
+          "n": 105,
+          "rmse": 0.00607126713953089,
+          "base": 0.00607126713953089,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "humid",
+          "id": null,
+          "n": 105,
+          "rmse": 0.014310380672831201,
+          "base": 0.014310380672831201,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "dust",
+          "id": 8,
+          "n": 105,
+          "rmse": 0.0000014101553227447298,
+          "base": 1.1750064958723578e-34,
+          "skill": null,
+          "bounded": -0.6653882304543459
+        },
+        {
+          "k": "hardy",
+          "id": null,
+          "n": 105,
+          "rmse": 0.0006554365276940385,
+          "base": 0.0006554365276940385,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "organic",
+          "id": null,
+          "n": 105,
+          "rmse": 0.002586233714175378,
+          "base": 0.002586233714175378,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "vapor",
+          "id": null,
+          "n": 105,
+          "rmse": 0.004619232240902736,
+          "base": 0.004619232240902736,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "pressure",
+          "id": null,
+          "n": 105,
+          "rmse": 0.06922569098548438,
+          "base": 0.06922569098548438,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "snow",
+          "id": null,
+          "n": 105,
+          "rmse": 0.010064236146877455,
+          "base": 0.010064236146877455,
+          "skill": 0,
+          "bounded": 0
+        },
+        {
+          "k": "fire",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "flood",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        },
+        {
+          "k": "blue",
+          "id": null,
+          "n": 105,
+          "rmse": 0.19518001458970666,
+          "base": 0.19518001458970666,
+          "skill": 0,
+          "brier": 0.0380952380952381,
+          "bal": 0.8583172147001934,
+          "bounded": 0
+        },
+        {
+          "k": "amber",
+          "id": 2,
+          "n": 105,
+          "rmse": 0.0941422594142259,
+          "base": 0,
+          "skill": null,
+          "brier": 0.008862765007615405,
+          "bal": null,
+          "bounded": -0.9999999998871684
+        },
+        {
+          "k": "orchid",
+          "id": null,
+          "n": 105,
+          "rmse": 0,
+          "base": 0,
+          "skill": null,
+          "brier": 0,
+          "bal": null,
+          "bounded": 0
+        }
+      ]
+    }
+  }
+]

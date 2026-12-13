@@ -1,0 +1,581 @@
+{
+  "panel": "methods3_v10_1797163107548",
+  "code": "1d8420821d186a1a21571f5ebdf7f136eae9c275240f4d32bdf9b8c9a2b999c3",
+  "history": {
+    "9119": {
+      "priorCost": 84978,
+      "contexts": {
+        "low": 32
+      }
+    },
+    "247159": {
+      "priorCost": 74806,
+      "contexts": {
+        "low": 32
+      }
+    },
+    "31042_D730": {
+      "priorCost": 14210,
+      "contexts": {
+        "low": 32
+      }
+    },
+    "31042_D1825": {
+      "priorCost": 36152,
+      "contexts": {
+        "low": 32
+      }
+    },
+    "31042_D3650": {
+      "priorCost": 72829,
+      "contexts": {
+        "low": 32
+      }
+    }
+  },
+  "domains": {
+    "water": {
+      "policy": {
+        "sentinel": 2,
+        "hourly": 22
+      },
+      "different": {
+        "E vs D prefer": 6,
+        "E vs D trained": 0,
+        "E vs D branch": 0,
+        "E vs D windows": 0,
+        "E vs D links": 0,
+        "E vs B prefer": 6,
+        "E vs B trained": 6,
+        "E vs B branch": 0,
+        "E vs B windows": 0,
+        "E vs B links": 0,
+        "E vs F prefer": 12,
+        "E vs F trained": 12,
+        "E vs F branch": 0,
+        "E vs F windows": 0,
+        "E vs F links": 0,
+        "E vs young prefer": 0,
+        "E vs young trained": 6,
+        "E vs young branch": 0,
+        "E vs young windows": 0,
+        "E vs young links": 0,
+        "E vs middle prefer": 0,
+        "E vs middle trained": 6,
+        "E vs middle branch": 0,
+        "E vs middle windows": 0,
+        "E vs middle links": 0
+      },
+      "E": 0.05775640987070342,
+      "G": 0.05609266737737585,
+      "paired": [
+        {
+          "seed": 1478032191,
+          "diff": 0.0056760479416002735,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1478040544,
+          "diff": 0.00041717629462561384,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478048897,
+          "diff": 0.002669123741467612,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478057250,
+          "diff": -0.0013562395451992004,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478065603,
+          "diff": 0.01150366746937418,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1478073956,
+          "diff": 0.00016028315701954038,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478082309,
+          "diff": 0.0015750015307931242,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478090662,
+          "diff": 0.0035004890375785747,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478099015,
+          "diff": 0.002284366671594422,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478107368,
+          "diff": 0.0005559676205509623,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478115721,
+          "diff": -8.097341848284367e-07,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478124074,
+          "diff": -0.0010150306553897287,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478132427,
+          "diff": 0.004271744579087869,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478140780,
+          "diff": 0.00039363345419993895,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478149133,
+          "diff": 0.0005850994466074788,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478157486,
+          "diff": 0.0003237847729057053,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478165839,
+          "diff": -0.0019119156767111178,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478174192,
+          "diff": 0.000547634465476371,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478182545,
+          "diff": 0.0008775421676088871,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478190898,
+          "diff": 0.004875221430657661,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478199251,
+          "diff": 0.001320959361276193,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478207604,
+          "diff": 0.0005144112077917623,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478215957,
+          "diff": 0.00038817005846086827,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478224310,
+          "diff": 0.0017734910426695366,
+          "policy": "hourly",
+          "context": "high"
+        }
+      ]
+    },
+    "nitrogen": {
+      "policy": {
+        "hourly": 19,
+        "sentinel": 5
+      },
+      "different": {
+        "E vs D prefer": 6,
+        "E vs D trained": 0,
+        "E vs D branch": 0,
+        "E vs D windows": 0,
+        "E vs D links": 0,
+        "E vs B prefer": 6,
+        "E vs B trained": 6,
+        "E vs B branch": 0,
+        "E vs B windows": 0,
+        "E vs B links": 0,
+        "E vs F prefer": 12,
+        "E vs F trained": 12,
+        "E vs F branch": 0,
+        "E vs F windows": 0,
+        "E vs F links": 0,
+        "E vs young prefer": 0,
+        "E vs young trained": 6,
+        "E vs young branch": 0,
+        "E vs young windows": 0,
+        "E vs young links": 0,
+        "E vs middle prefer": 0,
+        "E vs middle trained": 6,
+        "E vs middle branch": 0,
+        "E vs middle windows": 0,
+        "E vs middle links": 0
+      },
+      "E": 0.0774247366534544,
+      "G": 0.07995072802209643,
+      "paired": [
+        {
+          "seed": 1478809910,
+          "diff": -0.00766387141008551,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478818263,
+          "diff": 0.0021898637858481125,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478826616,
+          "diff": 0.006131424845115668,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478834969,
+          "diff": -0.10524523820874124,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1478843322,
+          "diff": 0.008009034488523345,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478851675,
+          "diff": 0.009414869566041102,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478860028,
+          "diff": 0.0024660149841134876,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478868381,
+          "diff": -0.02527400040505766,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1478876734,
+          "diff": 0.0038528432741150587,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478885087,
+          "diff": 0.00815900549033256,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478893440,
+          "diff": 0.0010600947807599959,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478901793,
+          "diff": -0.013494016337316762,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1478910146,
+          "diff": 0.01194529835113925,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478918499,
+          "diff": 0.006831771987314061,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478926852,
+          "diff": 0.001965614825214998,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478935205,
+          "diff": -0.01602969328160618,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478943558,
+          "diff": 0.016817061601368893,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478951911,
+          "diff": 0.006603050172796627,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478960264,
+          "diff": 0.0017444804600521557,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1478968617,
+          "diff": 0.0011016567550024628,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1478976970,
+          "diff": 0.011752253796149845,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1478985323,
+          "diff": 0.0044217064999691955,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1478993676,
+          "diff": 0.0004900718616256683,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1479002029,
+          "diff": 0.0021269092699160753,
+          "policy": "sentinel",
+          "context": "high"
+        }
+      ]
+    },
+    "offset": {
+      "policy": {
+        "hourly": 18,
+        "sentinel": 6
+      },
+      "different": {
+        "E vs D prefer": 6,
+        "E vs D trained": 0,
+        "E vs D branch": 0,
+        "E vs D windows": 0,
+        "E vs D links": 0,
+        "E vs B prefer": 6,
+        "E vs B trained": 6,
+        "E vs B branch": 0,
+        "E vs B windows": 0,
+        "E vs B links": 0,
+        "E vs F prefer": 12,
+        "E vs F trained": 12,
+        "E vs F branch": 0,
+        "E vs F windows": 0,
+        "E vs F links": 0,
+        "E vs young prefer": 0,
+        "E vs young trained": 6,
+        "E vs young branch": 0,
+        "E vs young windows": 0,
+        "E vs young links": 0,
+        "E vs middle prefer": 0,
+        "E vs middle trained": 6,
+        "E vs middle branch": 0,
+        "E vs middle windows": 0,
+        "E vs middle links": 0
+      },
+      "E": 0.09768526573238578,
+      "G": 0.08120786562282727,
+      "paired": [
+        {
+          "seed": 1479587629,
+          "diff": 0.07350845160542419,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1479595982,
+          "diff": 0.007597591306041596,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1479604335,
+          "diff": 0.015511311207295472,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1479612688,
+          "diff": 0.0048842165892926045,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1479621041,
+          "diff": 0.016616237561674255,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1479629394,
+          "diff": 0.01876784280582587,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1479637747,
+          "diff": 0.006501313253847035,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1479646100,
+          "diff": 0.0236940099439924,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1479654453,
+          "diff": 0.023854431825881053,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1479662806,
+          "diff": 0.011886965552025307,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1479671159,
+          "diff": 0.0057672200112247884,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1479679512,
+          "diff": 0.016301076647177178,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1479687865,
+          "diff": 0.018160845551780352,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1479696218,
+          "diff": 0.008368242598103752,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1479704571,
+          "diff": 0.020278744220734835,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1479712924,
+          "diff": 0.01195112397429416,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1479721277,
+          "diff": 0.008509112066219196,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1479729630,
+          "diff": 0.012938297120229286,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1479737983,
+          "diff": 0.008189609601616063,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1479746336,
+          "diff": 0.0025037159012568366,
+          "policy": "sentinel",
+          "context": "high"
+        },
+        {
+          "seed": 1479754689,
+          "diff": 0.02299701759271923,
+          "policy": "hourly",
+          "context": "high"
+        },
+        {
+          "seed": 1479763042,
+          "diff": 0.008588059767923317,
+          "policy": "hourly",
+          "context": "low"
+        },
+        {
+          "seed": 1479771395,
+          "diff": 0.01629363286893283,
+          "policy": "hourly",
+          "context": "medium"
+        },
+        {
+          "seed": 1479779748,
+          "diff": 0.03178853305589277,
+          "policy": "sentinel",
+          "context": "high"
+        }
+      ]
+    }
+  }
+}
