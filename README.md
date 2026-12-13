@@ -6,7 +6,9 @@ Grid Scientist is an offline browser lab for studying how an autonomous agent di
 
 ## 开始实验
 
-下载并解压仓库，双击 [index.html](index.html) 选择一代，或直接打开 [grid_scientist_v9.html](grid_scientist_v9.html) 运行 V9。GitHub 文件页展示源码，请在本地浏览器打开下载的文件。
+下载并解压仓库，双击 [index.html](index.html) 选择一代，或直接打开 [grid_scientist_v10.html](grid_scientist_v10.html) 运行 V10。GitHub 文件页展示源码，请在本地浏览器打开下载的文件。
+
+第一次体验建议先开「演化」，观察测站如何积累数据。暂停演化，只开「自主科研」，看看哪些预测还在等待证据。再推进日期，回到「科学史」核对结果。详见 [山海知微运行指南](README_V10.md)。
 
 ## 演化史
 
@@ -21,9 +23,10 @@ Grid Scientist is an offline browser lab for studying how an autonomous agent di
 | `v7` | [四时无历](grid_scientist_v7.html) | 没有日历，怎样从观测中辨认季节？ |
 | `v8` | [循流寻律](grid_scientist_v8.html) | 追踪物质的去向，能否找出守恒关系？ |
 | `v9` | [溯源之径](grid_scientist_v9.html) | 只在一天结束时采样，会漏掉哪些中途的回流？ |
+| `v10` | [山海知微](grid_scientist_v10.html) | 在多尺度生态系统里，哪些理论经得住未来观测的检验？ |
 
 本仓库按留存的版本快照逐代重建。每个标签包含当代和此前的网页，提交日期是整理日期。大型实验存档、运行数据库与缓存另存。
 
 ## 从源码构建
 
-V1 至 V4 的源码就在 HTML 内。V5 起，每代的模块位于对应的版本目录。在仓库根目录运行 `node build_v9.js` 可重新生成 V9 的独立网页。
+V1 至 V4 的源码就在 HTML 内。V5 起，每代的模块位于对应的版本目录。在仓库根目录运行 `node build_v10.js` 可重新生成 V10 的独立网页。
